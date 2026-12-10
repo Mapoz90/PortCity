@@ -285,7 +285,7 @@ if (game_over) {
     draw_set_color(c_red);
     draw_text_transformed(gw / 2, gh / 2 - 30, "GAME OVER", 3, 3, 0);
     draw_set_color(c_white);
-    draw_text_transformed(gw / 2, gh / 2 + 20, "Uccisioni: " + string(kills) + "    Soldi: $" + string(cash), 1.4, 1.4, 0);
+    draw_text_transformed(gw / 2, gh / 2 + 20, "Uccisioni: " + string(kills) + "    Soldi: $" + string(cash) + "    Lavori: " + string(jobs_done), 1.4, 1.4, 0);
     draw_text_transformed(gw / 2, gh / 2 + 50, "Premi R per ricominciare", 1.4, 1.4, 0);
 }
 draw_set_halign(fa_left);

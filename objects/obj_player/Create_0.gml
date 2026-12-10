@@ -77,3 +77,4 @@ paused = false;
 muted = false;
 audio_master_gain(1);
 swat_seen = false;
+jobs_done = 0;
