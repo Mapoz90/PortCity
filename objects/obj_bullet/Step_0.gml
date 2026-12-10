@@ -70,7 +70,7 @@ if (solid_hit || ped != noone || car != noone) {
         if (car != noone) {
             car.health -= damage;
             if (car.ai) car.panic = 60 * 6;
-            if (instance_exists(obj_player) && !car.is_police) {
+            if (instance_exists(obj_player)) {
                 obj_player.wanted_level = min(6, obj_player.wanted_level + 1);
                 obj_player.wanted_cool = 0;
             }
