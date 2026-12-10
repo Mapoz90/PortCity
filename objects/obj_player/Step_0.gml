@@ -94,6 +94,26 @@ if (!in_vehicle) {
             var pf = instance_create_layer(best.x, best.y, "Instances", obj_fx);
             pf.sprite_index = spr_spark;
             pf.fx_life = 6;
+        }
+        // Punches also hit officers.
+        var best_cop = noone;
+        var best_cd = 40;
+        with (obj_cop) {
+            var dc = point_distance(other.x, other.y, x, y);
+            if (dc < best_cd && abs(angle_difference(point_direction(other.x, other.y, x, y), aim)) < 70) {
+                best_cop = id;
+                best_cd = dc;
+            }
+        }
+        if (best_cop != noone) {
+            best_cop.health -= 15;
+            wanted_level = min(6, wanted_level + 1);
+            wanted_cool = 0;
+            var cf = instance_create_layer(best_cop.x, best_cop.y, "Instances", obj_fx);
+            cf.sprite_index = spr_spark;
+            cf.fx_life = 6;
+        }
+        if (best != noone) {
             if (best.health <= 0) {
                 var stain = instance_create_layer(best.x, best.y, "Instances", obj_fx);
                 stain.sprite_index = spr_blood;
