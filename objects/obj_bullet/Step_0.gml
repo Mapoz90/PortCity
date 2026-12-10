@@ -72,6 +72,17 @@ if (kind == "flame" && instance_exists(obj_player) && owner != obj_player.id) {
 }
 
 // Police bullets hurt the player; player bullets hurt officers.
+// Police bullets also damage the car the player is driving.
+if (instance_exists(obj_player) && owner != obj_player.id && kind != "flame" && obj_player.in_vehicle && instance_exists(obj_player.current_vehicle)) {
+    if (point_distance(x, y, obj_player.current_vehicle.x, obj_player.current_vehicle.y) < 22) {
+        obj_player.current_vehicle.health -= damage;
+        var spark = instance_create_layer(x, y, "Instances", obj_fx);
+        spark.sprite_index = spr_spark;
+        spark.fx_life = 6;
+        instance_destroy();
+        exit;
+    }
+}
 if (instance_exists(obj_player) && owner != obj_player.id && kind != "flame") {
     var ppx = obj_player.x;
     var ppy = obj_player.y;
