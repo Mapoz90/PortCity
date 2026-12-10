@@ -5,6 +5,7 @@ if (keyboard_check_pressed(ord("P")) && !game_over) {
     paused = !paused;
     if (paused) {
         instance_deactivate_all(true);
+        instance_activate_object(obj_city);
         audio_pause_all();
     } else {
         instance_activate_all();

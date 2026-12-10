@@ -1,3 +1,4 @@
+if (instance_exists(obj_player) && obj_player.paused) exit;
 // Steam rising from some manholes.
 steam_cd--;
 if (steam_cd <= 0 && array_length(manholes) > 0) {
