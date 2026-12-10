@@ -2,6 +2,16 @@
 /// Explosion: visual, damages pedestrians, cars and the player nearby.
 function scr_explode(_x, _y, _r) {
     audio_play_sound(snd_explosion, 5, false);
+    for (var db = 0; db < 7; db++) {
+        var bit = instance_create_layer(_x, _y, "Instances", obj_fx);
+        bit.sprite_index = spr_spark;
+        bit.image_blend = choose(make_color_rgb(60, 55, 50), make_color_rgb(120, 110, 100), c_orange);
+        bit.image_angle = irandom(360);
+        bit.direction = irandom(360);
+        bit.speed = 2 + random(3);
+        bit.fx_life = 18 + irandom(12);
+        bit.fx_fade = true;
+    }
     var boom = instance_create_layer(_x, _y, "Instances", obj_fx);
     boom.sprite_index = spr_explosion;
     boom.image_angle = irandom(360);
