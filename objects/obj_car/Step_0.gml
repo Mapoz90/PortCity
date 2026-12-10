@@ -73,6 +73,7 @@ var driven = (instance_exists(obj_player) && driver == obj_player.id && obj_play
 if (driven) {
     var accel_input = keyboard_check(vk_up) - keyboard_check(vk_down);
     var turn_input = keyboard_check(vk_right) - keyboard_check(vk_left);
+    signal = turn_input;
     var handbrake = keyboard_check(vk_space);
     if (accel_input != 0) vel = clamp(vel + accel_input * accel, -max_speed * 0.45, max_speed);
     else vel *= handbrake ? 0.93 : 0.96;

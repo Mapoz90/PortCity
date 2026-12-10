@@ -79,3 +79,15 @@ if (night && abs(vel) > 0.3 && !braking) {
     }
     draw_set_color(c_white);
 }
+
+// Orange indicators blink on the side the player is steering towards.
+if (signal != 0 && driver != noone && (current_time div 250) mod 2 == 0) {
+    var ix = x - lengthdir_x(20, image_angle);
+    var iy = y - lengthdir_y(20, image_angle);
+    draw_set_color(c_orange);
+    draw_circle(ix + lengthdir_x(9 * signal, image_angle + 90), iy + lengthdir_y(9 * signal, image_angle + 90), 2.2, false);
+    var fx2 = x + lengthdir_x(22, image_angle);
+    var fy2 = y + lengthdir_y(22, image_angle);
+    draw_circle(fx2 + lengthdir_x(9 * signal, image_angle + 90), fy2 + lengthdir_y(9 * signal, image_angle + 90), 2.2, false);
+    draw_set_color(c_white);
+}
