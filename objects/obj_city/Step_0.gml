@@ -67,3 +67,41 @@ if (instance_exists(obj_player) && obj_player.alive && instance_number(obj_pedes
     var on_screen = pedx > camera_get_view_x(vcam) - 40 && pedx < camera_get_view_x(vcam) + camera_get_view_width(vcam) + 40 && pedy > camera_get_view_y(vcam) - 40 && pedy < camera_get_view_y(vcam) + camera_get_view_height(vcam) + 40;
     if (!on_screen && !position_meeting(pedx, pedy, obj_building)) instance_create_layer(pedx, pedy, "Instances", obj_pedestrian);
 }
+
+// Replace destroyed traffic with new cars on the roads, away from the player's view.
+if (instance_exists(obj_player) && obj_player.alive && irandom(120) == 0) {
+    var traffic = 0;
+    with (obj_car) if (ai && !is_police) traffic++;
+    if (traffic < 26) {
+        var stride = 520;
+        var origin = 180;
+        var street_c = irandom(5);
+        var street_r = irandom(4);
+        var horizontal = irandom(1) == 0;
+        var cx, cy, ang;
+        if (horizontal) {
+            cx = origin + street_c * stride + irandom(200);
+            cy = 511 + street_r * stride + 26;
+            ang = 0;
+        } else {
+            cx = 45 + street_c * stride - 26;
+            cy = origin + street_r * stride + irandom(200);
+            ang = 90;
+        }
+        var vcam = view_camera[0];
+        var on_screen = cx > camera_get_view_x(vcam) - 80 && cx < camera_get_view_x(vcam) + camera_get_view_width(vcam) + 80 && cy > camera_get_view_y(vcam) - 80 && cy < camera_get_view_y(vcam) + camera_get_view_height(vcam) + 80;
+        if (!on_screen && cx > 20 && cy > 20 && cx < room_width - 20 && cy < room_height - 20 && !position_meeting(cx, cy, obj_car) && !position_meeting(cx, cy, obj_building)) {
+            var car = instance_create_layer(cx, cy, "Instances", obj_car);
+            car.image_angle = ang;
+            car.direction = ang;
+            var kind = irandom(8);
+            if (kind == 0) { car.sprite_index = spr_car_sports; car.max_speed = 7; }
+            else if (kind == 1 || kind == 6) { car.sprite_index = spr_car_taxi; car.max_speed = 6; }
+            else if (kind == 2) { car.sprite_index = spr_car_van; car.max_speed = 5; }
+            else if (kind == 4) { car.sprite_index = spr_car_truck; car.max_speed = 4.4; }
+            else if (kind == 7) { car.sprite_index = spr_car_bus; car.max_speed = 4.2; }
+            else if (kind == 3) car.sprite_index = spr_car_sedan_blue;
+            else if (kind == 5) car.sprite_index = spr_car_sedan_white;
+        }
+    }
+}
