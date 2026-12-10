@@ -251,3 +251,17 @@ if (game_over) {
 draw_set_halign(fa_left);
 draw_set_color(c_white);
 draw_text(16, gh - 28, "Frecce muovi/guida   Invio auto   Mouse spara   Tab arma   Ctrl pugno   Spazio freno a mano   F telefono   H clacson   Shift corri");
+
+// Crosshair at the mouse position.
+if (alive && !in_vehicle && !game_over) {
+    var cx = mouse_x - camera_get_view_x(view_camera[0]);
+    var cy = mouse_y - camera_get_view_y(view_camera[0]);
+    cx *= gw / camera_get_view_width(view_camera[0]);
+    cy *= gh / camera_get_view_height(view_camera[0]);
+    draw_set_color(c_white);
+    draw_circle(cx, cy, 9, true);
+    draw_line(cx - 13, cy, cx - 5, cy);
+    draw_line(cx + 5, cy, cx + 13, cy);
+    draw_line(cx, cy - 13, cx, cy - 5);
+    draw_line(cx, cy + 5, cx, cy + 13);
+}

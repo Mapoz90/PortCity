@@ -67,3 +67,4 @@ hurt_flash = 0;
 cam_lead_x = 0;
 cam_lead_y = 0;
 invuln = 0;
+window_set_cursor(cr_none);
