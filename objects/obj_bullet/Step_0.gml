@@ -118,6 +118,7 @@ if (owner != obj_player.id) {
     var cop_hit = instance_place(x, y, obj_cop);
     if (cop_hit != noone) {
         cop_hit.health -= damage;
+        if (kind == "flame") cop_hit.on_fire = 150;
         instance_destroy();
         exit;
     }

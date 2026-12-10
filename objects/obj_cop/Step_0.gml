@@ -1,3 +1,18 @@
+// Burning from the flamethrower.
+if (on_fire > 0 && health > 0) {
+    on_fire--;
+    if (on_fire mod 20 == 0) health -= 3;
+    if (on_fire mod 8 == 0) {
+        var fl = instance_create_layer(x + irandom_range(-5, 5), y + irandom_range(-5, 5), "Instances", obj_fx);
+        fl.sprite_index = spr_fire;
+        fl.image_xscale = 0.5;
+        fl.image_yscale = 0.5;
+        fl.fx_life = 12;
+        fl.fx_rise = 0.6;
+        fl.fx_fade = true;
+        fl.depth = depth - 1;
+    }
+}
 if (health <= 0) {
     var stain = instance_create_layer(x, y, "Instances", obj_fx);
     stain.sprite_index = spr_blood;

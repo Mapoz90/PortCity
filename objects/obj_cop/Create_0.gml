@@ -5,3 +5,4 @@ walk_speed = 1.9;
 shoot_cd = 30 + irandom(30);
 prev_x = x;
 prev_y = y;
+on_fire = 0;
