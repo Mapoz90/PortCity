@@ -78,6 +78,11 @@ if (in_vehicle && instance_exists(current_vehicle)) {
     draw_set_color(c_white);
     draw_rectangle(gw - 116, 198, gw - 16, 208, true);
 }
+if (wanted_flash > 0 && (wanted_flash div 6) mod 2 == 0) {
+    draw_set_halign(fa_right);
+    draw_set_color(c_red);
+    draw_text(gw - 16, 140, "RICERCATO!");
+}
 if (arrest_timer > 0) {
     draw_set_halign(fa_center);
     draw_set_color(c_red);

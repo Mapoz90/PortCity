@@ -60,3 +60,5 @@ kills = 0;
 // Day cycle: 0 day, rising toward night. Full cycle about 4 minutes.
 day_time = 0;
 rain_snd = -1;
+prev_wanted = 0;
+wanted_flash = 0;

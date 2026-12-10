@@ -467,3 +467,7 @@ if (raining) {
     audio_stop_sound(rain_snd);
     rain_snd = -1;
 }
+
+if (wanted_level > prev_wanted) wanted_flash = 40;
+prev_wanted = wanted_level;
+if (wanted_flash > 0) wanted_flash--;
