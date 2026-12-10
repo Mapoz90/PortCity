@@ -155,3 +155,16 @@ for (var k = 0; k < array_length(kits); k++) {
     kit.weapon = "health";
     kit.sprite_index = spr_pick_health;
 }
+
+// Parked cars along the kerbs, empty so they can be taken freely.
+var parked = [[spr_car_sedan_white, 0], [spr_car_van, 1], [spr_car_taxi, 0], [spr_car_sports, 2], [spr_car_sedan_blue, 1], [spr_car_truck, 0]];
+for (var q = 0; q < 12; q++) {
+    var pc2 = q mod cols;
+    var pr2 = (q * 2) mod rows;
+    var pk_car = instance_create_layer(127 + pc2 * stride - 16, 150 + pr2 * stride + (q mod 3) * 60, "Instances", obj_car);
+    pk_car.sprite_index = parked[q mod array_length(parked)][0];
+    pk_car.ai = false;
+    pk_car.vel = 0;
+    pk_car.image_angle = 90;
+    pk_car.direction = 90;
+}
