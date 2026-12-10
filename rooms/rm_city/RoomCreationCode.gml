@@ -114,7 +114,8 @@ var phones = [
     {xx: origin + 4 * stride - 70, yy: origin + 0 * stride + 240, kind: "deliver", gang: "east", text: "Est: porta un'auto al punto giallo.", gx: origin + 1 * stride - 40, gy: origin + 0 * stride + 250, limit: 60 * 45},
     {xx: origin + 0 * stride - 70, yy: origin + 3 * stride + 240, kind: "hit", gang: "west", text: "Ovest: elimina il bersaglio rosso.", gx: 0, gy: 0, limit: 60 * 40},
     {xx: origin + 3 * stride - 70, yy: origin + 0 * stride + 240, kind: "survive", gang: "centre", text: "Centro: resta vivo mentre la polizia ti cerca.", gx: 0, gy: 0, limit: 60 * 30},
-    {xx: origin + 1 * stride - 70, yy: origin + 2 * stride + 240, kind: "frenzy", gang: "east", text: "Est: Kill Frenzy! Elimina 8 persone prima dello scadere.", gx: 0, gy: 0, limit: 60 * 40}
+    {xx: origin + 1 * stride - 70, yy: origin + 2 * stride + 240, kind: "frenzy", gang: "east", text: "Est: Kill Frenzy! Elimina 8 persone prima dello scadere.", gx: 0, gy: 0, limit: 60 * 40},
+    {xx: origin + 1 * stride - 70, yy: origin + 4 * stride + 240, kind: "steal", gang: "west", text: "Ovest: ruba l'auto gialla e portala al punto.", gx: origin + 4 * stride + 40, gy: origin + 1 * stride + 250, limit: 60 * 60}
 ];
 
 for (var i = 0; i < array_length(phones); i++) {
