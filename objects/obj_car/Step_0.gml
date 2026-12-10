@@ -269,3 +269,18 @@ if (skid && tyre_smoke_cd <= 0) {
     puff.fx_fade = true;
     puff.depth = 60;
 }
+
+// Exhaust puffs while accelerating.
+if (exhaust_cd > 0) exhaust_cd--;
+if (vel > prev_vel + 0.02 && abs(vel) > 0.5 && exhaust_cd <= 0) {
+    exhaust_cd = 10;
+    var ex = instance_create_layer(x - lengthdir_x(24, image_angle), y - lengthdir_y(24, image_angle), "Instances", obj_fx);
+    ex.sprite_index = spr_smoke;
+    ex.image_xscale = 0.3;
+    ex.image_yscale = 0.3;
+    ex.image_alpha = 0.45;
+    ex.fx_life = 18;
+    ex.fx_grow = 0.02;
+    ex.fx_fade = true;
+    ex.depth = 60;
+}
