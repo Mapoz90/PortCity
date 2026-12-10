@@ -1,8 +1,13 @@
 // Shadow, down and to the right like the buildings.
 draw_sprite_ext(sprite_index, image_index, x + 5, y + 6, image_xscale, image_yscale, image_angle, c_black, 0.3);
 draw_self();
-// Headlights on the car the player is driving.
-if (driver != noone && instance_exists(obj_player) && driver == obj_player.id) {
+// Headlights on the car the player is driving, and on moving traffic at night.
+var night = false;
+if (instance_exists(obj_player)) {
+    var phase = obj_player.day_time / (60 * 240);
+    night = clamp((0.5 - 0.5 * cos(phase * 2 * pi)) * 1.3 - 0.25, 0, 0.55) > 0.15;
+}
+if ((driver != noone && instance_exists(obj_player) && driver == obj_player.id) || (night && abs(vel) > 0.3)) {
     var fx = x + lengthdir_x(24, image_angle);
     var fy = y + lengthdir_y(24, image_angle);
     gpu_set_blendmode(bm_add);
