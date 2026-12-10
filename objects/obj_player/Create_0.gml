@@ -69,3 +69,4 @@ cam_lead_y = 0;
 invuln = 0;
 window_set_cursor(cr_none);
 lightning = 0;
+cam_zoom = 1;
