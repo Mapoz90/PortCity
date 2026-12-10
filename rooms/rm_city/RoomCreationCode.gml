@@ -30,7 +30,7 @@ for (var c = 0; c < cols; c++) {
 instance_create_layer(0, 0, "Instances", obj_city);
 
 // Traffic on the streets (the gaps between blocks).
-for (var i = 0; i < 18; i++) {
+for (var i = 0; i < 26; i++) {
     var street_c = irandom(cols);
     var street_r = irandom(rows - 1);
     var horizontal = (i mod 2 == 0);
@@ -84,10 +84,17 @@ for (var p = 0; p < 4; p++) {
 }
 
 // Pedestrians on sidewalks.
-for (var n = 0; n < 28; n++) {
+for (var n = 0; n < 60; n++) {
     var pc = irandom(cols - 1);
     var pr = irandom(rows - 1);
-    instance_create_layer(origin + pc * stride + 80 + irandom(80), by1 + pr * stride + 18, "Instances", obj_pedestrian); // sidewalk south of the block
+    // Spread people over the four sidewalks around each block.
+    var side = n mod 4;
+    var pedx, pedy;
+    if (side == 0) { pedx = origin + pc * stride + irandom(230); pedy = by1 + pr * stride + 18; }
+    else if (side == 1) { pedx = origin + pc * stride + irandom(230); pedy = by1 + pr * stride - 258; }
+    else if (side == 2) { pedx = origin + pc * stride - 72; pedy = by1 + pr * stride - 240 + irandom(240); }
+    else { pedx = origin + pc * stride + 202; pedy = by1 + pr * stride - 240 + irandom(240); }
+    instance_create_layer(pedx, pedy, "Instances", obj_pedestrian);
 }
 
 // Three phone jobs.
