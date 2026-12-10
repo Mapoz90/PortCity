@@ -409,7 +409,15 @@ if (mission_on) {
 if (health <= 0) {
     alive = false;
     alarm[0] = 90;
+    var lost_cash = cash - floor(cash * 0.5);
     cash = floor(cash * 0.5);
+    // The lost money stays on the ground and can be picked up again.
+    if (lost_cash > 0) {
+        var lost = instance_create_layer(px, py, "Instances", obj_pickup);
+        lost.weapon = "cash";
+        lost.sprite_index = spr_pick_cash;
+        lost.cash_value = lost_cash;
+    }
     lives = max(0, lives - 1);
     if (lives <= 0) {
         alarm[0] = -1;
