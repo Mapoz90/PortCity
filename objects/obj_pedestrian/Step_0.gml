@@ -3,6 +3,7 @@ if (health <= 0) {
         if (obj_player.mission_on && obj_player.mission_kind == "frenzy") obj_player.frenzy_left--;
         obj_player.multiplier = min(10, obj_player.multiplier + 1);
         obj_player.mult_timer = 0;
+        obj_player.kills++;
         // Killing gang members lowers that gang's respect.
         if (!is_target) {
             if (gang == "west") obj_player.respect_a = max(-100, obj_player.respect_a - 2);

@@ -56,3 +56,4 @@ raining = false;
 rain_timer = 60 * 40;
 rain_drops = [];
 for (var i = 0; i < 90; i++) rain_drops[i] = [irandom(1280), irandom(720), 10 + irandom(8)];
+kills = 0;

@@ -44,6 +44,8 @@ for (var l = 0; l < lives; l++) lifes += "*";
 draw_text(gw - 16, 46, "Vite " + string(lives) + "  " + lifes);
 draw_set_color(c_orange);
 draw_text(gw - 16, 66, "x" + string(multiplier));
+draw_set_color(c_white);
+draw_text(gw - 70, 66, "Uccisi " + string(kills));
 var wname = "Pistola";
 if (weapon == "smg") wname = "Mitraglietta";
 if (weapon == "shotgun") wname = "Fucile";
@@ -110,6 +112,7 @@ for (var d = 0; d < array_length(dots); d++) {
     for (var k = 0; k < instance_number(obj); k++) {
         var inst = instance_find(obj, k);
         if (obj == obj_car && inst.driver == id) continue;
+        if (obj == obj_pickup && !inst.visible) continue;
         var dx = (inst.x - px) * rscale;
         var dy = (inst.y - py) * rscale;
         if (point_distance(0, 0, dx, dy) > rr - 3) continue;
