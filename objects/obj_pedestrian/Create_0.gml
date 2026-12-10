@@ -15,3 +15,4 @@ knock = 0;
 knock_dir = 0;
 shoot_cd = irandom(60);
 choose_col = choose(c_red, c_blue, make_color_rgb(240, 200, 40), make_color_rgb(40, 160, 90), make_color_rgb(150, 60, 180));
+on_fire = 0;

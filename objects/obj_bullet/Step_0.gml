@@ -48,7 +48,7 @@ if (solid_hit || ped != noone || car != noone) {
     }
     if (kind == "flame") {
         // Flames pass through and keep burning what they touch.
-        if (ped != noone) ped.health -= damage;
+        if (ped != noone) { ped.health -= damage; ped.on_fire = 150; }
         if (car != noone) car.health -= damage;
         if (solid_hit) { instance_destroy(); exit; }
     } else {
