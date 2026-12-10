@@ -307,6 +307,11 @@ if (mission_on) {
             if (mission_gang == "east") { respect_b = min(100, respect_b + 12); respect_a = max(-100, respect_a - 6); }
             if (mission_gang == "centre") { respect_c = min(100, respect_c + 12); }
             mission_text = "Lavoro chiuso. +$" + string(pay);
+            var pay_pop = instance_create_layer(px, py - 20, "Instances", obj_fx);
+            pay_pop.fx_text = "+$" + string(pay);
+            pay_pop.fx_life = 70;
+            pay_pop.fx_rise = 0.5;
+            pay_pop.fx_fade = true;
             audio_play_sound(snd_pickup, 4, false);
         } else {
             if (mission_gang == "west") respect_a = max(-100, respect_a - 8);
