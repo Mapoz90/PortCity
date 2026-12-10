@@ -203,7 +203,10 @@ if (mission_on && mission_kind == "steal" && instance_exists(steal_target) && !(
     draw_circle(rcx + sdx, rcy + sdy, 4, true);
 }
 draw_set_color(c_yellow);
-draw_circle(rcx, rcy, 3, false);
+var pdir = (in_vehicle && instance_exists(current_vehicle)) ? current_vehicle.image_angle : image_angle;
+draw_triangle(rcx + lengthdir_x(6, pdir), rcy + lengthdir_y(6, pdir),
+    rcx + lengthdir_x(4, pdir + 140), rcy + lengthdir_y(4, pdir + 140),
+    rcx + lengthdir_x(4, pdir - 140), rcy + lengthdir_y(4, pdir - 140), false);
 draw_set_color(c_white);
 draw_circle(rcx, rcy, rr + 4, true);
 draw_set_halign(fa_center);
