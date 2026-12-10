@@ -32,6 +32,7 @@ var solid_hit = place_meeting(x, y, obj_building) || x < 0 || y < 0 || x > room_
 var ped = solid_hit ? noone : instance_place(x, y, obj_pedestrian);
 var car = (solid_hit || ped != noone) ? noone : instance_place(x, y, obj_car);
 if (car != noone && car == owner) car = noone;
+if (car != noone && instance_exists(obj_player) && owner == obj_player.id && obj_player.current_vehicle == car) car = noone;
 
 if (solid_hit || ped != noone || car != noone) {
     if (kind == "rocket") {

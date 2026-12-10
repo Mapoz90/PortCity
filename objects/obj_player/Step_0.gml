@@ -204,6 +204,25 @@ if (!in_vehicle) {
         scare_timer = 30;
     }
 } else {
+    if (fire_cd > 0) fire_cd--;
+    // Drive-by: shoot the pistol out of the car window towards the mouse.
+    if (alive && instance_exists(current_vehicle) && mouse_check_button(mb_left) && fire_cd <= 0 && ammo_pistol > 0) {
+        var daim = point_direction(px, py, mouse_x, mouse_y);
+        var db = instance_create_layer(px + lengthdir_x(22, daim), py + lengthdir_y(22, daim), "Instances", obj_bullet);
+        db.direction = daim + random_range(-4, 4);
+        db.image_angle = db.direction;
+        db.owner = id;
+        db.kind = "bullet";
+        ammo_pistol--;
+        fire_cd = 9;
+        audio_play_sound(snd_pistol, 4, false);
+        var dflash = instance_create_layer(db.x, db.y, "Instances", obj_fx);
+        dflash.sprite_index = spr_spark;
+        dflash.image_angle = daim;
+        dflash.fx_life = 3;
+        wanted_level = min(6, wanted_level + 1);
+        wanted_cool = 0;
+    }
     if (keyboard_check_pressed(vk_enter) && instance_exists(current_vehicle)) {
         var leave = current_vehicle;
         in_vehicle = false;
