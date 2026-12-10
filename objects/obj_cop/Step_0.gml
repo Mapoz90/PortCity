@@ -9,6 +9,12 @@ if (health <= 0) {
         obj_player.wanted_level = min(6, obj_player.wanted_level + 1);
         obj_player.wanted_cool = 0;
     }
+    // Officers sometimes drop pistol ammo.
+    if (irandom(1) == 0) {
+        var ammo_drop = instance_create_layer(x + 10, y, "Instances", obj_pickup);
+        ammo_drop.weapon = "pistol";
+        ammo_drop.sprite_index = spr_pick_pistol;
+    }
     var body = instance_create_layer(x, y, "Instances", obj_fx);
     body.sprite_index = sprite_index;
     body.image_index = image_index;
