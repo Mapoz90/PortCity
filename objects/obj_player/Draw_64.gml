@@ -81,6 +81,15 @@ draw_set_color(c_white);
 for (var i = 0; i < 6; i++) {
     draw_sprite(i < wanted_level ? spr_star : spr_star_off, 0, gw - 150 + i * 24, 124);
 }
+// Player health bar under the wanted stars.
+var hp = clamp(health / 100, 0, 1);
+draw_set_color(c_dkgray);
+draw_rectangle(gw - 116, 152, gw - 16, 162, false);
+draw_set_color(merge_color(c_red, c_lime, hp));
+draw_rectangle(gw - 116, 152, gw - 116 + 100 * hp, 162, false);
+draw_set_color(c_white);
+draw_rectangle(gw - 116, 152, gw - 16, 162, true);
+
 if (in_vehicle && instance_exists(current_vehicle)) {
     var kmh = round(abs(current_vehicle.vel) * 18);
     draw_set_halign(fa_right);
