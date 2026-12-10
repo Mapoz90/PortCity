@@ -22,3 +22,5 @@ prev_mark_x = x;
 prev_mark_y = y;
 engine_snd = -1;
 siren_snd = -1;
+prev_vel = 0;
+braking = false;

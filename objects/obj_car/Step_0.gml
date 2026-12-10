@@ -227,3 +227,7 @@ if (is_police && instance_exists(obj_player) && obj_player.wanted_level > 0 && p
     audio_stop_sound(siren_snd);
     siren_snd = -1;
 }
+
+// Brake lights: slowing down, reversing, or the handbrake.
+braking = (vel < prev_vel - 0.02 && vel > 0) || vel < -0.3 || (driven && keyboard_check(vk_space));
+prev_vel = vel;

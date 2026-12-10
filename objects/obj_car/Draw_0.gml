@@ -39,3 +39,14 @@ if (is_police && instance_exists(obj_player) && obj_player.wanted_level > 0) {
     draw_circle(rx, ry, 3, false);
     draw_set_color(c_white);
 }
+
+// Red brake lights at the rear.
+if (braking) {
+    var bx = x - lengthdir_x(22, image_angle);
+    var by = y - lengthdir_y(22, image_angle);
+    draw_set_color(make_color_rgb(255, 40, 30));
+    for (var side = -1; side <= 1; side += 2) {
+        draw_circle(bx + lengthdir_x(6 * side, image_angle + 90), by + lengthdir_y(6 * side, image_angle + 90), 2.2, false);
+    }
+    draw_set_color(c_white);
+}
