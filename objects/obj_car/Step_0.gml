@@ -304,3 +304,17 @@ if (vel > vel_before + 0.02 && abs(vel) > 0.5 && exhaust_cd <= 0) {
     ex.depth = 60;
 }
 
+
+// Spray kicked up from wet roads while it rains.
+if (instance_exists(obj_player) && obj_player.raining && abs(vel) > 3 && irandom(2) == 0) {
+    var spray = instance_create_layer(x - lengthdir_x(20, image_angle) + irandom_range(-8, 8), y - lengthdir_y(20, image_angle) + irandom_range(-8, 8), "Instances", obj_fx);
+    spray.sprite_index = spr_smoke;
+    spray.image_blend = make_color_rgb(170, 190, 210);
+    spray.image_xscale = 0.25;
+    spray.image_yscale = 0.25;
+    spray.image_alpha = 0.5;
+    spray.fx_life = 12;
+    spray.fx_grow = 0.03;
+    spray.fx_fade = true;
+    spray.depth = 70;
+}
