@@ -169,6 +169,14 @@ for (var k = 0; k < array_length(kits); k++) {
     kit.sprite_index = spr_pick_health;
 }
 
+// Extra lives, one per district.
+var life_spots = [[0, 4], [2, 0], [4, 4]];
+for (var lf = 0; lf < array_length(life_spots); lf++) {
+    var life = instance_create_layer(127 + life_spots[lf][0] * stride + 30, 371 + life_spots[lf][1] * stride + 18, "Instances", obj_pickup);
+    life.weapon = "life";
+    life.sprite_index = spr_pick_life;
+}
+
 // Parked cars along the kerbs, empty so they can be taken freely.
 var parked = [[spr_car_sedan_white, 0], [spr_car_van, 1], [spr_car_taxi, 0], [spr_car_sports, 2], [spr_car_sedan_blue, 1], [spr_car_truck, 0]];
 for (var q = 0; q < 12; q++) {

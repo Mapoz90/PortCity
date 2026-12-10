@@ -69,8 +69,20 @@
   "resources":[
     {
       "id":{
+        "name":"spr_pick_life",
+        "path":"sprites/spr_pick_life/spr_pick_life.yy",
+      },
+    },
+    {
+      "id":{
         "name":"spr_pick_repair",
         "path":"sprites/spr_pick_repair/spr_pick_repair.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"spr_pick_life",
+        "path":"sprites/spr_pick_life/spr_pick_life.yy",
       },
     },
     {

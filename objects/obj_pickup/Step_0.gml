@@ -38,6 +38,7 @@ if (point_distance(x, y, px, py) < 26) {
                 paid.fx_rise = 0.6;
                 paid.fx_fade = true;
                 break;
+            case "life": lives++; break;
             case "repair": if (in_vehicle && instance_exists(current_vehicle)) current_vehicle.health = current_vehicle.max_health; break;
         }
     }
@@ -51,7 +52,7 @@ if (point_distance(x, y, px, py) < 26) {
         exit;
     }
     if (weapon != "cash" && weapon != "bribe") {
-        var names = { pistol: "Munizioni pistola", smg: "Mitraglietta", shotgun: "Fucile", flame: "Lanciafiamme", rocket: "Lanciarazzi", health: "Salute +50", armor: "Giubbotto", repair: "Auto riparata" };
+        var names = { pistol: "Munizioni pistola", smg: "Mitraglietta", shotgun: "Fucile", flame: "Lanciafiamme", rocket: "Lanciarazzi", health: "Salute +50", armor: "Giubbotto", repair: "Auto riparata", life: "Vita extra" };
         if (variable_struct_exists(names, weapon)) {
             var np = instance_create_layer(x, y - 16, "Instances", obj_fx);
             np.fx_text = variable_struct_get(names, weapon);
