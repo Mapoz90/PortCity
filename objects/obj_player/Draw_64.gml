@@ -290,7 +290,7 @@ if (game_over) {
 }
 draw_set_halign(fa_left);
 draw_set_color(c_white);
-draw_text(16, gh - 28, "Frecce muovi/guida   Invio auto   Mouse spara   Tab arma   Ctrl pugno   Spazio freno a mano   F telefono   H clacson   Shift corri   C radio   P pausa   F11 schermo intero");
+draw_text(16, gh - 28, "Frecce muovi/guida   Invio auto   Mouse spara   Tab arma   Ctrl pugno   Spazio freno a mano   F telefono   H clacson   Shift corri   C radio   P pausa   F11 schermo intero   M audio");
 
 // Lightning flash.
 if (lightning > 0) {
@@ -365,4 +365,11 @@ if (paused) {
     draw_text(pw / 2, ph / 2 + 36, "Premi P per riprendere");
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
+}
+
+if (muted) {
+    draw_set_halign(fa_center);
+    draw_set_color(c_white);
+    draw_text(display_get_gui_width() / 2, 34, "Audio disattivato");
+    draw_set_halign(fa_left);
 }

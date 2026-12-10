@@ -15,6 +15,12 @@ if (keyboard_check_pressed(ord("P")) && !game_over) {
 // F11 switches between window and fullscreen.
 if (keyboard_check_pressed(vk_f11)) window_set_fullscreen(!window_get_fullscreen());
 
+// M mutes or unmutes all sound.
+if (keyboard_check_pressed(ord("M"))) {
+    muted = !muted;
+    audio_master_gain(muted ? 0 : 1);
+}
+
 if (paused) exit;
 if (runover_cd > 0) runover_cd--;
 if (!alive) {

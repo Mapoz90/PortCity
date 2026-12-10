@@ -74,3 +74,5 @@ runover_cd = 0;
 boom_flash = 0;
 
 paused = false;
+muted = false;
+audio_master_gain(1);
