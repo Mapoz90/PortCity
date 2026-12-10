@@ -71,8 +71,8 @@ if (instance_exists(obj_player) && obj_player.alive && instance_number(obj_pedes
 // Replace destroyed traffic with new cars on the roads, away from the player's view.
 if (instance_exists(obj_player) && obj_player.alive && irandom(120) == 0) {
     var traffic = 0;
-    with (obj_car) if (ai && !is_police) traffic++;
-    if (traffic < 26) {
+    with (obj_car) if (!is_police) traffic++;
+    if (traffic < 38) {
         var stride = 520;
         var origin = 180;
         var street_c = irandom(5);
