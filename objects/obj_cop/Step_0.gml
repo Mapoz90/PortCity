@@ -5,6 +5,10 @@ if (health <= 0) {
     stain.depth = 80;
     stain.fx_life = 60 * 12;
     stain.fx_fade = true;
+    if (instance_exists(obj_player)) {
+        obj_player.wanted_level = min(6, obj_player.wanted_level + 1);
+        obj_player.wanted_cool = 0;
+    }
     instance_destroy();
     exit;
 }
