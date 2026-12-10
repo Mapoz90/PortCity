@@ -196,6 +196,13 @@ if (!in_vehicle) {
     if (weapon == "flame") ammo = ammo_flame;
     if (weapon == "rocket") ammo = ammo_rocket;
 
+    // Empty click when pulling the trigger with no ammo.
+    if (mouse_check_button_pressed(mb_left) && ammo <= 0 && dry_cd <= 0) {
+        dry_cd = 20;
+        var dry = audio_play_sound(snd_punch, 2, false);
+        audio_sound_pitch(dry, 2.2);
+    }
+    if (dry_cd > 0) dry_cd--;
     if (mouse_check_button(mb_left) && fire_cd <= 0 && ammo > 0) {
         var aim = point_direction(x, y, mouse_x, mouse_y);
         var mx = x + lengthdir_x(16, aim);
