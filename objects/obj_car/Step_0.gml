@@ -47,6 +47,15 @@ if (health <= 0) {
         puff.fx_fade = true;
         puff.depth = -40;
     }
+    // Burnt-out wreck stays for a while.
+    var wreck = instance_create_layer(x, y, "Instances", obj_fx);
+    wreck.sprite_index = sprite_index;
+    wreck.image_angle = image_angle;
+    wreck.image_blend = make_color_rgb(55, 50, 48);
+    wreck.image_speed = 0;
+    wreck.depth = 80;
+    wreck.fx_life = 60 * 20;
+    wreck.fx_fade = true;
     instance_destroy();
     exit;
 }
