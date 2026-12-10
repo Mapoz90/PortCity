@@ -552,7 +552,7 @@ if (wanted_level >= 3 && alive && roadblock_cd <= 0 && instance_number(obj_barri
 if (arrest_timer >= 45 && alive) {
     health = 0;
     arrested = true;
-    cash = floor(cash * 0.5);
+    // The money loss happens once, in the death block below.
 }
 if (arrest_timer > 0 && !keyboard_check(vk_left) && !keyboard_check(vk_right) && !keyboard_check(vk_up) && !keyboard_check(vk_down)) {
     // stays counting while still
