@@ -91,3 +91,26 @@ if (instance_exists(obj_player)) {
 image_speed = (point_distance(prev_x, prev_y, x, y) > 0.1) ? 1 : 0;
 prev_x = x;
 prev_y = y;
+
+// Very hostile gangs shoot at the player.
+if (shoot_cd > 0) shoot_cd--;
+if (instance_exists(obj_player) && obj_player.alive && !is_target) {
+    var grep_ = (gang == "west") ? obj_player.respect_a : ((gang == "centre") ? obj_player.respect_c : obj_player.respect_b);
+    var gpx = obj_player.x;
+    var gpy = obj_player.y;
+    if (obj_player.in_vehicle && instance_exists(obj_player.current_vehicle)) {
+        gpx = obj_player.current_vehicle.x;
+        gpy = obj_player.current_vehicle.y;
+    }
+    var gd = point_distance(x, y, gpx, gpy);
+    if (grep_ <= -50 && gd < 240 && shoot_cd <= 0 && !collision_line(x, y, gpx, gpy, obj_building, false, true)) {
+        var gdir = point_direction(x, y, gpx, gpy);
+        var gb = instance_create_layer(x + lengthdir_x(12, gdir), y + lengthdir_y(12, gdir), "Instances", obj_bullet);
+        gb.direction = gdir + random_range(-8, 8);
+        gb.image_angle = gb.direction;
+        gb.owner = id;
+        gb.damage = 6;
+        shoot_cd = 70 + irandom(40);
+        audio_play_sound(snd_pistol, 2, false);
+    }
+}

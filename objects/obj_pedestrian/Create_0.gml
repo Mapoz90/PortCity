@@ -13,3 +13,4 @@ prev_y = y;
 scared = 0;
 knock = 0;
 knock_dir = 0;
+shoot_cd = irandom(60);
