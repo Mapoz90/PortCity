@@ -42,6 +42,9 @@ function scr_explode(_x, _y, _r) {
     with (obj_pedestrian) {
         if (point_distance(x, y, _x, _y) < _r) health -= 80;
     }
+    with (obj_cop) {
+        if (point_distance(x, y, _x, _y) < _r) health -= 80;
+    }
     with (obj_car) {
         if (point_distance(x, y, _x, _y) < _r + 10) health -= 70;
     }
