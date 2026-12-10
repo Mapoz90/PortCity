@@ -333,7 +333,8 @@ if (ai && instance_exists(obj_player) && obj_player.alive && !obj_player.in_vehi
 }
 
 // Running over the player on foot: damage and a knock away from the car.
-if (abs(vel) > 1.5 && instance_exists(obj_player) && obj_player.alive && !obj_player.in_vehicle && point_distance(x, y, obj_player.x, obj_player.y) < 24) {
+if (abs(vel) > 1.5 && instance_exists(obj_player) && obj_player.alive && !obj_player.in_vehicle && obj_player.runover_cd <= 0 && point_distance(x, y, obj_player.x, obj_player.y) < 24) {
+    obj_player.runover_cd = 30;
     obj_player.health -= abs(vel) * 3;
     var kdir = point_direction(x, y, obj_player.x, obj_player.y);
     var kx = obj_player.x + lengthdir_x(18, kdir);

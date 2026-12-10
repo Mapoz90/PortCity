@@ -70,3 +70,4 @@ invuln = 0;
 window_set_cursor(cr_none);
 lightning = 0;
 cam_zoom = 1;
+runover_cd = 0;

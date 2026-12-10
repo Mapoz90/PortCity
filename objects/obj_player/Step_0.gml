@@ -1,3 +1,4 @@
+if (runover_cd > 0) runover_cd--;
 if (!alive) {
     if (game_over && keyboard_check_pressed(ord("R"))) room_restart();
     exit;
