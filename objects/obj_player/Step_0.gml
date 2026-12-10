@@ -204,7 +204,6 @@ if (!in_vehicle) {
         scare_timer = 30;
     }
 } else {
-    if (fire_cd > 0) fire_cd--;
     // Drive-by: shoot the pistol out of the car window towards the mouse.
     if (alive && instance_exists(current_vehicle) && mouse_check_button(mb_left) && fire_cd <= 0 && ammo_pistol > 0) {
         var daim = point_direction(px, py, mouse_x, mouse_y);
