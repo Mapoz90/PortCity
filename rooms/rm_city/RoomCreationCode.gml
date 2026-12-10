@@ -111,7 +111,10 @@ var phones = [
     {xx: origin + 2 * stride - 70, yy: origin + 4 * stride + 40, kind: "survive", gang: "west", text: "Ovest: resta vivo mentre la polizia ti cerca.", gx: 0, gy: 0, limit: 60 * 25},
     {xx: origin + 2 * stride - 70, yy: origin + 1 * stride + 240, kind: "frenzy", gang: "centre", text: "Centro: Kill Frenzy! Elimina 10 persone prima dello scadere.", gx: 0, gy: 0, limit: 60 * 45},
     {xx: origin + 3 * stride - 70, yy: origin + 3 * stride + 240, kind: "steal", gang: "centre", text: "Centro: ruba l'auto gialla e portala al punto.", gx: origin + 0 * stride + 40, gy: origin + 4 * stride + 250, limit: 60 * 55},
-    {xx: origin + 4 * stride - 70, yy: origin + 0 * stride + 240, kind: "deliver", gang: "east", text: "Est: porta un'auto al punto giallo.", gx: origin + 1 * stride - 40, gy: origin + 0 * stride + 250, limit: 60 * 45}
+    {xx: origin + 4 * stride - 70, yy: origin + 0 * stride + 240, kind: "deliver", gang: "east", text: "Est: porta un'auto al punto giallo.", gx: origin + 1 * stride - 40, gy: origin + 0 * stride + 250, limit: 60 * 45},
+    {xx: origin + 0 * stride - 70, yy: origin + 3 * stride + 240, kind: "hit", gang: "west", text: "Ovest: elimina il bersaglio rosso.", gx: 0, gy: 0, limit: 60 * 40},
+    {xx: origin + 3 * stride - 70, yy: origin + 0 * stride + 240, kind: "survive", gang: "centre", text: "Centro: resta vivo mentre la polizia ti cerca.", gx: 0, gy: 0, limit: 60 * 30},
+    {xx: origin + 1 * stride - 70, yy: origin + 2 * stride + 240, kind: "frenzy", gang: "east", text: "Est: Kill Frenzy! Elimina 8 persone prima dello scadere.", gx: 0, gy: 0, limit: 60 * 40}
 ];
 
 for (var i = 0; i < array_length(phones); i++) {
@@ -123,9 +126,12 @@ for (var i = 0; i < array_length(phones); i++) {
     phone.goal_x = spec.gx;
     phone.goal_y = spec.gy;
     phone.limit = spec.limit;
+    if (spec.kind == "frenzy" && spec.gang == "east") phone.frenzy_count = 8;
     if (spec.kind == "hit") {
-        var mark = instance_create_layer(origin + 3 * stride + 90, origin + 1 * stride + 300, "Instances", obj_pedestrian);
-        mark.gang = "east";
+        var mark;
+        if (spec.gang == "west") mark = instance_create_layer(origin + 1 * stride + 90, origin + 4 * stride + 300, "Instances", obj_pedestrian);
+        else mark = instance_create_layer(origin + 3 * stride + 90, origin + 1 * stride + 300, "Instances", obj_pedestrian);
+        mark.gang = (spec.gang == "west") ? "east" : "west";
         phone.target = mark;
     }
 }
