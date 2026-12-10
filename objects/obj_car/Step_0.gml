@@ -231,3 +231,18 @@ if (is_police && instance_exists(obj_player) && obj_player.wanted_level > 0 && p
 // Brake lights: slowing down, reversing, or the handbrake.
 braking = (vel < prev_vel - 0.02 && vel > 0) || vel < -0.3 || (driven && keyboard_check(vk_space));
 prev_vel = vel;
+
+// Tyre smoke while skidding.
+if (tyre_smoke_cd > 0) tyre_smoke_cd--;
+if (skid && tyre_smoke_cd <= 0) {
+    tyre_smoke_cd = 4;
+    var puff = instance_create_layer(x - lengthdir_x(14, move_dir), y - lengthdir_y(14, move_dir), "Instances", obj_fx);
+    puff.sprite_index = spr_smoke;
+    puff.image_xscale = 0.45;
+    puff.image_yscale = 0.45;
+    puff.image_alpha = 0.6;
+    puff.fx_life = 22;
+    puff.fx_grow = 0.03;
+    puff.fx_fade = true;
+    puff.depth = 60;
+}

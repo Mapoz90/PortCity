@@ -24,3 +24,4 @@ engine_snd = -1;
 siren_snd = -1;
 prev_vel = 0;
 braking = false;
+tyre_smoke_cd = 0;
