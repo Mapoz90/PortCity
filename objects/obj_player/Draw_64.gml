@@ -54,6 +54,19 @@ draw_text(gw - 16, 86, wname + "  " + string(ammo));
 for (var i = 0; i < 6; i++) {
     draw_sprite(i < wanted_level ? spr_star : spr_star_off, 0, gw - 150 + i * 24, 124);
 }
+if (in_vehicle && instance_exists(current_vehicle)) {
+    var kmh = round(abs(current_vehicle.vel) * 18);
+    draw_set_halign(fa_right);
+    draw_set_color(c_white);
+    draw_text(gw - 16, 176, string(kmh) + " km/h");
+    var dmg = clamp(current_vehicle.health / current_vehicle.max_health, 0, 1);
+    draw_set_color(c_dkgray);
+    draw_rectangle(gw - 116, 198, gw - 16, 208, false);
+    draw_set_color(merge_color(c_red, c_lime, dmg));
+    draw_rectangle(gw - 116, 198, gw - 116 + 100 * dmg, 208, false);
+    draw_set_color(c_white);
+    draw_rectangle(gw - 116, 198, gw - 16, 208, true);
+}
 if (arrest_timer > 0) {
     draw_set_halign(fa_center);
     draw_set_color(c_red);
