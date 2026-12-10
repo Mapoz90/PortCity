@@ -117,6 +117,7 @@ if (!place_meeting(nx, ny, obj_building)) {
 } else direction += 90;
 
 // Hostile gang if respect is bad
+if (!is_target) image_blend = c_white;
 if (instance_exists(obj_player)) {
     var rep = (gang == "west") ? obj_player.respect_a : ((gang == "centre") ? obj_player.respect_c : obj_player.respect_b);
     if (rep <= -20 && point_distance(x, y, obj_player.x, obj_player.y) < 220 && !is_target) {
