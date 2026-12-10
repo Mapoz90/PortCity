@@ -72,3 +72,5 @@ lightning = 0;
 cam_zoom = 1;
 runover_cd = 0;
 boom_flash = 0;
+
+paused = false;

@@ -350,3 +350,19 @@ if (!alive && !game_over) {
     draw_set_halign(fa_left);
     draw_set_color(c_white);
 }
+
+if (paused) {
+    var pw = display_get_gui_width();
+    var ph = display_get_gui_height();
+    draw_set_alpha(0.55);
+    draw_set_color(c_black);
+    draw_rectangle(0, 0, pw, ph, false);
+    draw_set_alpha(1);
+    draw_set_halign(fa_center);
+    draw_set_valign(fa_middle);
+    draw_set_color(c_white);
+    draw_text_transformed(pw / 2, ph / 2 - 10, "PAUSA", 3, 3, 0);
+    draw_text(pw / 2, ph / 2 + 36, "Premi P per riprendere");
+    draw_set_halign(fa_left);
+    draw_set_valign(fa_top);
+}

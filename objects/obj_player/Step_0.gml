@@ -1,4 +1,17 @@
 if (boom_flash > 0) boom_flash--;
+
+// Pause (P). Other instances are deactivated while paused, so the player must stay active to read the key.
+if (keyboard_check_pressed(ord("P")) && !game_over) {
+    paused = !paused;
+    if (paused) {
+        instance_deactivate_all(true);
+        audio_pause_all();
+    } else {
+        instance_activate_all();
+        audio_resume_all();
+    }
+}
+if (paused) exit;
 if (runover_cd > 0) runover_cd--;
 if (!alive) {
     if (game_over && keyboard_check_pressed(ord("R"))) room_restart();
