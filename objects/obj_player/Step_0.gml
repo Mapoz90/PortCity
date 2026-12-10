@@ -574,3 +574,17 @@ if (hurt_flash > 0) hurt_flash--;
 // Occasional lightning during rain.
 if (lightning > 0) lightning--;
 if (raining && irandom(500) == 0) lightning = 8;
+
+// Dust puffs while sprinting on foot.
+if (!in_vehicle && alive && keyboard_check(vk_shift) && (keyboard_check(vk_left) || keyboard_check(vk_right) || keyboard_check(vk_up) || keyboard_check(vk_down)) && irandom(5) == 0) {
+    var dust = instance_create_layer(x - lengthdir_x(8, image_angle), y - lengthdir_y(8, image_angle), "Instances", obj_fx);
+    dust.sprite_index = spr_smoke;
+    dust.image_blend = make_color_rgb(190, 180, 165);
+    dust.image_xscale = 0.2;
+    dust.image_yscale = 0.2;
+    dust.image_alpha = 0.45;
+    dust.fx_life = 14;
+    dust.fx_grow = 0.02;
+    dust.fx_fade = true;
+    dust.depth = 60;
+}
