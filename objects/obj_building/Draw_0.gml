@@ -34,6 +34,10 @@ if (sign_text != "") {
         var phase = obj_player.day_time / (60 * 240);
         night = clamp((0.5 - 0.5 * cos(phase * 2 * pi)) * 1.3 - 0.25, 0, 0.55);
     }
+    // Some neon signs flicker.
+    var flick = 1;
+    if ((floor(x / 100) + floor(y / 100)) mod 3 == 0 && (current_time div 90) mod 17 < 2) flick = 0.25;
+    draw_set_alpha(flick);
     draw_set_halign(fa_center);
     draw_set_valign(fa_middle);
     draw_set_color(c_black);
@@ -49,4 +53,5 @@ if (sign_text != "") {
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
     draw_set_color(c_white);
+    draw_set_alpha(1);
 }
