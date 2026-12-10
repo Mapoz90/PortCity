@@ -146,6 +146,7 @@ if (!surface_exists(city_surface)) {
         draw_circle(mx, my, 6, false);
         draw_set_color(make_color_rgb(78, 78, 82));
         draw_circle(mx, my, 6, true);
+        if (m mod 6 == 0) array_push(manholes, [mx, my]);
     }
 
     // Puddles on the roads.

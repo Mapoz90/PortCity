@@ -5,3 +5,5 @@ city_surface = -1;
 // Tyre marks are painted on a second surface that stays on the ground.
 skid_surface = -1;
 lamps = [];
+manholes = [];
+steam_cd = 0;
