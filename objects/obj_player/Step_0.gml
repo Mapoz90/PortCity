@@ -337,6 +337,11 @@ if (armor > 0 && health < prev_health) {
 
 if (mission_on) {
     mission_time--;
+    // Tick during the last 5 seconds of a timed job.
+    if (mission_on && mission_time > 0 && mission_time <= 60 * 5 && mission_time mod 60 == 0) {
+        var tick = audio_play_sound(snd_pickup, 3, false);
+        audio_sound_pitch(tick, 1.8);
+    }
     var done = false;
     var failed = false;
     if (mission_time <= 0 && mission_kind != "survive") failed = true;
