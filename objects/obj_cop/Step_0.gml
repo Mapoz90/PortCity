@@ -84,6 +84,10 @@ if (obj_player.wanted_level >= 3 && dist < 260 && shoot_cd <= 0 && !collision_li
     b.owner = id;
     audio_play_sound(snd_pistol, 4, false);
     b.damage = swat ? 8 : 5;
+    var cflash = instance_create_layer(b.x, b.y, "Instances", obj_fx);
+    cflash.sprite_index = spr_spark;
+    cflash.image_angle = b.direction;
+    cflash.fx_life = 3;
     b.life = 22;
     shoot_cd = swat ? 14 : 34;
 }
