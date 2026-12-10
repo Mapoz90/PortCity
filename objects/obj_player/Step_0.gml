@@ -1,3 +1,4 @@
+if (boom_flash > 0) boom_flash--;
 if (runover_cd > 0) runover_cd--;
 if (!alive) {
     if (game_over && keyboard_check_pressed(ord("R"))) room_restart();

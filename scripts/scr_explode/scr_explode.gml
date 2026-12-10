@@ -54,6 +54,7 @@ function scr_explode(_x, _y, _r) {
         var pd = point_distance(ppx, ppy, _x, _y);
         if (pd < _r) obj_player.health -= 50 * (1 - pd / _r) + 10;
         obj_player.shake = 14;
+        if (pd < _r * 2) obj_player.boom_flash = 6;
         obj_player.wanted_level = min(6, obj_player.wanted_level + 1);
         obj_player.wanted_cool = 0;
     }

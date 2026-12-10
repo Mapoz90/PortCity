@@ -8,7 +8,7 @@ if (health <= 0) {
         obj_player.current_vehicle = noone;
     }
     audio_play_sound(snd_explosion, 5, false);
-    if (instance_exists(obj_player)) obj_player.shake = max(obj_player.shake, 10);
+    if (instance_exists(obj_player)) { obj_player.shake = max(obj_player.shake, 10); if (point_distance(obj_player.x, obj_player.y, x, y) < 300) obj_player.boom_flash = 6; }
     if (engine_snd != -1) audio_stop_sound(engine_snd);
     if (siren_snd != -1) audio_stop_sound(siren_snd);
     // Scorch mark left on the road.

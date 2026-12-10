@@ -312,3 +312,11 @@ if (arrest_timer > 0 && alive && !game_over) {
     draw_set_color(c_white);
     draw_set_halign(fa_left);
 }
+
+// White flash from a nearby explosion.
+if (boom_flash > 0) {
+    draw_set_alpha(boom_flash / 6 * 0.35);
+    draw_set_color(c_white);
+    draw_rectangle(0, 0, display_get_gui_width(), display_get_gui_height(), false);
+    draw_set_alpha(1);
+}

@@ -71,3 +71,4 @@ window_set_cursor(cr_none);
 lightning = 0;
 cam_zoom = 1;
 runover_cd = 0;
+boom_flash = 0;
