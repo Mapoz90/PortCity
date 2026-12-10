@@ -1,0 +1,9 @@
+used = false;
+kind = "deliver";
+gang = "west";
+blurb = "";
+goal_x = x;
+goal_y = y;
+limit = 60 * 45;
+target = noone;
+image_speed = 0;

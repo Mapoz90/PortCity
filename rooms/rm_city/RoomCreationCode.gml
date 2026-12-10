@@ -1,0 +1,91 @@
+// District grid: blocks of buildings, streets between them.
+var origin = 180;
+var stride = 520;
+var cols = 5;
+var rows = 5;
+
+for (var c = 0; c < cols; c++) {
+    for (var r = 0; r < rows; r++) {
+        var bx = origin + c * stride;
+        var by = origin + r * stride;
+        var b1 = instance_create_layer(bx, by, "Instances", obj_building);
+        var b2 = instance_create_layer(bx + 140, by + 20, "Instances", obj_building);
+        var b3 = instance_create_layer(bx + 30, by + 150, "Instances", obj_building);
+        b1.image_xscale = 1.1;
+        b2.image_xscale = 0.9;
+        b3.image_yscale = 0.85;
+    }
+}
+
+// Traffic on the streets (the gaps between blocks).
+for (var i = 0; i < 18; i++) {
+    var street_c = irandom(cols);
+    var street_r = irandom(rows - 1);
+    var horizontal = (i mod 2 == 0);
+    var cx, cy, ang;
+    if (horizontal) {
+        cx = origin + street_c * stride + irandom(200);
+        cy = origin + street_r * stride + 250;
+        ang = 0;
+    } else {
+        cx = origin + street_c * stride - 70;
+        cy = origin + street_r * stride + irandom(200);
+        ang = 90;
+    }
+    var car = instance_create_layer(cx, cy, "Instances", obj_car);
+    car.image_angle = ang;
+    car.direction = ang;
+    if (i mod 5 == 0) {
+        car.sprite_index = spr_car_sports;
+        car.max_speed = 7;
+    }
+}
+
+// A few parked police cars. More spawn when you are wanted.
+for (var p = 0; p < 4; p++) {
+    var cop = instance_create_layer(origin + irandom(cols) * stride - 80, origin + irandom(rows) * stride + 260, "Instances", obj_car);
+    cop.sprite_index = spr_police;
+    cop.is_police = true;
+    cop.ai = false;
+    cop.max_speed = 6.4;
+    cop.image_angle = 90;
+}
+
+// Pedestrians on sidewalks.
+for (var n = 0; n < 28; n++) {
+    var pc = irandom(cols - 1);
+    var pr = irandom(rows - 1);
+    instance_create_layer(origin + pc * stride + 80 + irandom(80), origin + pr * stride + 300, "Instances", obj_pedestrian);
+}
+
+// Three phone jobs.
+var phones = [
+    {xx: origin + 0 * stride - 70, yy: origin + 240, kind: "deliver", gang: "west", text: "Ovest: ruba un'auto e portala al punto giallo.", gx: origin + 4 * stride - 40, gy: origin + 3 * stride + 250, limit: 60 * 50},
+    {xx: origin + 4 * stride - 70, yy: origin + 2 * stride + 240, kind: "hit", gang: "east", text: "Est: elimina il bersaglio rosso.", gx: 0, gy: 0, limit: 60 * 40},
+    {xx: origin + 2 * stride - 70, yy: origin + 4 * stride + 40, kind: "survive", gang: "west", text: "Ovest: resta vivo mentre la polizia ti cerca.", gx: 0, gy: 0, limit: 60 * 25}
+];
+
+for (var i = 0; i < 3; i++) {
+    var spec = phones[i];
+    var phone = instance_create_layer(spec.xx, spec.yy, "Instances", obj_phone);
+    phone.kind = spec.kind;
+    phone.gang = spec.gang;
+    phone.blurb = spec.text;
+    phone.goal_x = spec.gx;
+    phone.goal_y = spec.gy;
+    phone.limit = spec.limit;
+    if (spec.kind == "hit") {
+        var mark = instance_create_layer(origin + 3 * stride + 90, origin + 1 * stride + 300, "Instances", obj_pedestrian);
+        mark.gang = "east";
+        phone.target = mark;
+    }
+}
+
+if (!instance_exists(obj_player)) {
+    var hero = instance_create_layer(140, 260, "Instances", obj_player);
+    hero.respawn_x = hero.x;
+    hero.respawn_y = hero.y;
+} else {
+    obj_player.respawn_x = obj_player.x;
+    obj_player.respawn_y = obj_player.y;
+}

@@ -1,0 +1,23 @@
+// Player
+in_vehicle = false;
+current_vehicle = noone;
+wanted_level = 0;
+wanted_cool = 0;
+respect_a = 0;
+respect_b = 0;
+health = 100;
+armor = 0;
+cash = 0;
+ammo = 48;
+move_speed = 2.6;
+fire_cd = 0;
+alive = true;
+mission_on = false;
+mission_kind = "";
+mission_text = "Avvicinati a un telefono verde e premi F";
+mission_x = 0;
+mission_y = 0;
+mission_gang = "";
+mission_time = 0;
+respawn_x = x;
+respawn_y = y;

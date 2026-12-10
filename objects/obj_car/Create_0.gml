@@ -1,0 +1,10 @@
+driver = noone;
+max_speed = 5.5;
+accel = 0.12;
+handling = 2.4;
+health = 80;
+is_police = false;
+ai = true;
+vel = 0;
+image_angle = irandom(360);
+direction = image_angle;
