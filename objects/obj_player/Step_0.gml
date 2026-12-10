@@ -19,6 +19,7 @@ if (wanted_level > 0 && !seen) {
     if (wanted_cool > 60 * (8 + wanted_level * 4)) {
         wanted_level--;
         wanted_cool = 0;
+        if (wanted_level == 0 && !mission_on) mission_text = "La polizia ti ha perso di vista.";
     }
 } else wanted_cool = 0;
 
