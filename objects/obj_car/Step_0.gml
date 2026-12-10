@@ -96,6 +96,9 @@ if (driven) {
     if (ahead != noone && ahead != id) {
         vel *= 0.8; // keep distance from the car in front
     }
+    // Brake for someone crossing in front.
+    var ped_ahead = instance_place(x + lengthdir_x(40, image_angle), y + lengthdir_y(40, image_angle), obj_pedestrian);
+    if (ped_ahead != noone && panic <= 0) vel *= 0.6;
     // Stay on the road grid: drive straight along the lane, turn only at junctions.
     var head = (round(image_angle / 90) * 90 + 360) mod 360;
     image_angle = head;
