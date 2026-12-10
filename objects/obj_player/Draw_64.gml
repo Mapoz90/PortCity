@@ -206,6 +206,10 @@ draw_set_color(c_yellow);
 draw_circle(rcx, rcy, 3, false);
 draw_set_color(c_white);
 draw_circle(rcx, rcy, rr + 4, true);
+draw_set_halign(fa_center);
+draw_set_color(c_white);
+draw_text(rcx, rcy - rr - 2, "N");
+draw_set_halign(fa_left);
 
 // Objective arrow at the edge of the screen, pointing to the goal or the hit target.
 var ax_t = undefined;
