@@ -1,4 +1,9 @@
 bob = (bob + 4) mod 360;
+if (taken) {
+    respawn--;
+    if (respawn <= 0) { taken = false; visible = true; }
+    exit;
+}
 if (!instance_exists(obj_player) || !obj_player.alive) exit;
 var px = obj_player.x;
 var py = obj_player.y;
@@ -15,7 +20,10 @@ if (point_distance(x, y, px, py) < 26) {
             case "shotgun": ammo_shotgun += 16; have_shotgun = true; weapon = "shotgun"; break;
             case "flame": ammo_flame += 150; have_flame = true; weapon = "flame"; break;
             case "rocket": ammo_rocket += 5; have_rocket = true; weapon = "rocket"; break;
+            case "health": health = min(100, health + 50); break;
         }
     }
-    instance_destroy();
+    taken = true;
+    visible = false;
+    respawn = 60 * 30;
 }

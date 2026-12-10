@@ -69,6 +69,18 @@
   "resources":[
     {
       "id":{
+        "name":"spr_pick_health",
+        "path":"sprites/spr_pick_health/spr_pick_health.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"spr_pick_health",
+        "path":"sprites/spr_pick_health/spr_pick_health.yy",
+      },
+    },
+    {
+      "id":{
         "name":"snd_crash",
         "path":"sounds/snd_crash/snd_crash.yy",
       },

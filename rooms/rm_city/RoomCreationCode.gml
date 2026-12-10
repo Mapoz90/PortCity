@@ -139,3 +139,11 @@ for (var i = 0; i < array_length(picks); i++) {
     if (pk[0] == "flame") pick.sprite_index = spr_pick_flame;
     if (pk[0] == "rocket") pick.sprite_index = spr_pick_rocket;
 }
+
+// Health kits on sidewalks.
+var kits = [[0, 1], [2, 3], [4, 2], [3, 4], [1, 2]];
+for (var k = 0; k < array_length(kits); k++) {
+    var kit = instance_create_layer(127 + kits[k][0] * stride + 200, 371 + kits[k][1] * stride + 18, "Instances", obj_pickup);
+    kit.weapon = "health";
+    kit.sprite_index = spr_pick_health;
+}
