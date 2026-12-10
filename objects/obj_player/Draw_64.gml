@@ -303,6 +303,5 @@ if (arrest_timer > 0 && alive && !game_over) {
     draw_rectangle(ax, ay, ax + aw * clamp(arrest_timer / 45, 0, 1), ay + 12, false);
     draw_set_halign(fa_center);
     draw_set_color(c_white);
-    draw_text(gw * 0.5, ay - 18, "ARRESTO! Muoviti per liberarti");
     draw_set_halign(fa_left);
 }
