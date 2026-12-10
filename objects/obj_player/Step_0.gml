@@ -678,7 +678,11 @@ if (hurt_flash > 0) hurt_flash--;
 
 // Occasional lightning during rain.
 if (lightning > 0) lightning--;
-if (raining && irandom(500) == 0) lightning = 8;
+if (raining && irandom(500) == 0) {
+    lightning = 8;
+    var thunder = audio_play_sound(snd_explosion, 1, false);
+    audio_sound_pitch(thunder, 0.45);
+}
 
 // Dust puffs while sprinting on foot.
 if (!in_vehicle && alive && keyboard_check(vk_shift) && (keyboard_check(vk_left) || keyboard_check(vk_right) || keyboard_check(vk_up) || keyboard_check(vk_down)) && irandom(5) == 0) {
