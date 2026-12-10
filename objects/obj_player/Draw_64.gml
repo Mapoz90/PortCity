@@ -189,7 +189,7 @@ if (radio_timer > 0 && in_vehicle && !game_over) {
     draw_set_halign(fa_right);
     draw_set_alpha(min(1, radio_timer / 30));
     draw_set_color(c_yellow);
-    draw_text_transformed(gw - 16, 150, radio_text, 1.3, 1.3, 0);
+    draw_text_transformed(gw - 16, 222, radio_text, 1.3, 1.3, 0);
     draw_set_alpha(1);
 }
 if (game_over) {
