@@ -504,6 +504,7 @@ if (wanted_level >= 3 && alive && roadblock_cd <= 0 && instance_number(obj_barri
         if (abs(seg[j] - py) > 380 && abs(seg[j] - py) < 1000) ry = seg[j];
     }
     if (ry > 0) {
+        if (!mission_on) mission_text = "Posto di blocco in arrivo!";
         for (var k = -2; k <= 2; k++) {
             var bar = instance_create_layer(best_v + k * 20, ry, "Instances", obj_barrier);
             bar.image_angle = 90;
