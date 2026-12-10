@@ -23,3 +23,5 @@ respawn_x = x;
 respawn_y = y;
 prev_x = x;
 prev_y = y;
+punch_cd = 0;
+scare_timer = 0;

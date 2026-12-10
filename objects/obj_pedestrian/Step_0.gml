@@ -5,7 +5,30 @@ if (health <= 0) {
 
 var flee = false;
 if (instance_exists(obj_player) && obj_player.wanted_level > 0 && point_distance(x, y, obj_player.x, obj_player.y) < 180) flee = true;
+// Scared by a punch, a carjacking, or gunfire nearby.
+if (scared > 0) {
+    scared--;
+    flee = true;
+}
+if (instance_exists(obj_player) && obj_player.scare_timer > 0 && point_distance(x, y, obj_player.x, obj_player.y) < 260) flee = true;
+// Run from a fast car coming towards us.
+var threat = instance_nearest(x, y, obj_car);
+if (threat != noone && abs(threat.vel) > 2.5 && point_distance(x, y, threat.x, threat.y) < 90) {
+    flee = true;
+    direction = point_direction(threat.x, threat.y, x, y);
+}
 if (is_target) flee = false;
+
+// Knocked back by a punch.
+if (knock > 0) {
+    knock--;
+    var kx = x + lengthdir_x(3, knock_dir);
+    var ky = y + lengthdir_y(3, knock_dir);
+    if (!place_meeting(kx, ky, obj_building)) {
+        x = kx;
+        y = ky;
+    }
+}
 
 if (flee && instance_exists(obj_player)) {
     direction = point_direction(obj_player.x, obj_player.y, x, y);

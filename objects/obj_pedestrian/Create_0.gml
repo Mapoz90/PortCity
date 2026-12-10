@@ -9,3 +9,6 @@ sprite_index = choose(spr_pedestrian, spr_ped_2, spr_ped_3, spr_ped_4, spr_ped_5
 image_speed = 1;
 prev_x = x;
 prev_y = y;
+scared = 0;
+knock = 0;
+knock_dir = 0;

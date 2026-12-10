@@ -128,3 +128,21 @@ if (health < max_health * 0.2) {
 } else burning = 0;
 var wear = clamp(1 - health / max_health, 0, 1);
 image_blend = merge_color(c_white, make_color_rgb(70, 60, 55), wear * 0.75);
+
+// Run over pedestrians at speed.
+if (abs(vel) > 2) {
+    var ped_hit = instance_place(x + lengthdir_x(vel, direction), y + lengthdir_y(vel, direction), obj_pedestrian);
+    if (ped_hit != noone) {
+        ped_hit.health = 0;
+        var stain = instance_create_layer(ped_hit.x, ped_hit.y, "Instances", obj_fx);
+        stain.sprite_index = spr_blood;
+        stain.image_angle = irandom(360);
+        stain.depth = 80;
+        stain.fx_life = 60 * 12;
+        stain.fx_fade = true;
+        if (driven && instance_exists(obj_player)) {
+            obj_player.wanted_level = min(6, obj_player.wanted_level + 1);
+            obj_player.wanted_cool = 0;
+        }
+    }
+}

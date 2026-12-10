@@ -1,4 +1,5 @@
 if (!alive) exit;
+if (scare_timer > 0) scare_timer--;
 
 if (fire_cd > 0) fire_cd--;
 
@@ -42,8 +43,52 @@ if (!in_vehicle) {
             in_vehicle = true;
             current_vehicle = car;
             car.driver = id;
+            // Carjacking: a moving traffic car has a driver, who is pulled out and runs away.
+            if (car.ai) {
+                var victim = instance_create_layer(car.x + lengthdir_x(34, car.image_angle - 90), car.y + lengthdir_y(34, car.image_angle - 90), "Instances", obj_pedestrian);
+                victim.scared = 60 * 5;
+                victim.direction = point_direction(x, y, victim.x, victim.y);
+                wanted_level = min(6, wanted_level + 1);
+                wanted_cool = 0;
+            }
             car.ai = false;
+            car.vel = 0;
             visible = false;
+        }
+    }
+
+    // Punch (Ctrl): hits the closest pedestrian in front.
+    if (punch_cd > 0) punch_cd--;
+    if (keyboard_check_pressed(vk_control) && punch_cd <= 0) {
+        punch_cd = 20;
+        var aim = point_direction(x, y, mouse_x, mouse_y);
+        var best = noone;
+        var best_d = 40;
+        with (obj_pedestrian) {
+            var dd = point_distance(other.x, other.y, x, y);
+            if (dd < best_d && abs(angle_difference(point_direction(other.x, other.y, x, y), aim)) < 70) {
+                best = id;
+                best_d = dd;
+            }
+        }
+        if (best != noone) {
+            best.health -= 15;
+            best.knock = 10;
+            best.knock_dir = point_direction(x, y, best.x, best.y);
+            best.scared = 60 * 4;
+            var pf = instance_create_layer(best.x, best.y, "Instances", obj_fx);
+            pf.sprite_index = spr_spark;
+            pf.fx_life = 6;
+            if (best.health <= 0) {
+                var stain = instance_create_layer(best.x, best.y, "Instances", obj_fx);
+                stain.sprite_index = spr_blood;
+                stain.image_angle = irandom(360);
+                stain.depth = 80;
+                stain.fx_life = 60 * 12;
+                stain.fx_fade = true;
+                wanted_level = min(6, wanted_level + 1);
+                wanted_cool = 0;
+            }
         }
     }
 
@@ -54,6 +99,7 @@ if (!in_vehicle) {
         b.owner = id;
         ammo--;
         fire_cd = 8;
+        scare_timer = 30;
         wanted_level = min(6, wanted_level + 1);
         wanted_cool = 0;
     }
