@@ -36,6 +36,7 @@ if (ped != noone) {
 var car = instance_place(x, y, obj_car);
 if (car != noone && car != owner) {
     car.health -= damage;
+    if (car.ai) car.panic = 60 * 6;
     var spark = instance_create_layer(x, y, "Instances", obj_fx);
     spark.sprite_index = spr_spark;
     spark.image_angle = irandom(360);

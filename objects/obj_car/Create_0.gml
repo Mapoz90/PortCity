@@ -8,3 +8,13 @@ ai = true;
 vel = 0;
 image_angle = irandom(360);
 direction = image_angle;
+
+// Driving feel and damage state.
+move_dir = image_angle;
+move_ready = false;
+max_health = health;
+burning = 0;
+smoke_cd = 0;
+hit_cd = 0;
+panic = 0;
+skid = 0;
