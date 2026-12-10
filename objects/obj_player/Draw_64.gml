@@ -189,6 +189,7 @@ for (var d = 0; d < array_length(dots); d++) {
             if (inst.used) col = c_gray;
         }
         if (obj == obj_pedestrian && inst.is_target) col = c_red;
+        if (obj == obj_pickup && inst.weapon == "life") col = make_color_rgb(240, 196, 60);
         draw_set_color(col);
         draw_circle(rcx + dx, rcy + dy, dots[d][2], false);
     }
