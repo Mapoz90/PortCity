@@ -5,3 +5,4 @@ bob = irandom(360);
 taken = false;
 respawn = 0;
 cash_value = 10;
+is_drop = false;

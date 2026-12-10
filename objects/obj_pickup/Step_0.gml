@@ -40,6 +40,7 @@ if (point_distance(x, y, px, py) < 26) {
         instance_destroy();
         exit;
     }
+    if (is_drop) { instance_destroy(); exit; }
     taken = true;
     visible = false;
     respawn = 60 * 30;

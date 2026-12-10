@@ -14,6 +14,7 @@ if (health <= 0) {
         var ammo_drop = instance_create_layer(x + 10, y, "Instances", obj_pickup);
         ammo_drop.weapon = "pistol";
         ammo_drop.sprite_index = spr_pick_pistol;
+        ammo_drop.is_drop = true;
     }
     var body = instance_create_layer(x, y, "Instances", obj_fx);
     body.sprite_index = sprite_index;
