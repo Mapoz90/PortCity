@@ -36,3 +36,6 @@ have_shotgun = false;
 have_flame = false;
 have_rocket = false;
 shake = 0;
+arrest_timer = 0;
+arrested = false;
+roadblock_cd = 0;

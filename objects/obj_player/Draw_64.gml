@@ -12,12 +12,16 @@ if (weapon == "shotgun") wname = "Fucile";
 if (weapon == "flame") wname = "Lanciafiamme";
 if (weapon == "rocket") wname = "Lanciarazzi";
 draw_text(16, 70, wname + "  " + string(ammo));
-var stars = "";
-for (var i = 0; i < wanted_level; i++) stars += "*";
-if (stars == "") stars = "-";
-draw_set_color(wanted_level > 0 ? c_red : c_white);
-draw_text(16, 88, "Ricercato " + stars);
 draw_set_color(c_white);
+draw_text(16, 88, "Ricercato");
+for (var i = 0; i < 6; i++) {
+    draw_sprite(i < wanted_level ? spr_star : spr_star_off, 0, 104 + i * 24, 96);
+}
+if (arrest_timer > 0) {
+    draw_set_color(c_red);
+    draw_text(16, 190, "Ti stanno arrestando! Muoviti!");
+    draw_set_color(c_white);
+}
 draw_text(16, 108, "Rispetto  Ovest " + string(respect_a) + "  Est " + string(respect_b));
 
 draw_set_color(c_yellow);

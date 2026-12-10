@@ -262,7 +262,8 @@ if (health <= 0) {
     cash = floor(cash * 0.5);
     wanted_level = 0;
     mission_on = false;
-    mission_text = "Sei a terra. Respawnerai tra un attimo.";
+    mission_text = arrested ? "Arrestato! Respawnerai tra un attimo." : "Sei a terra. Respawnerai tra un attimo.";
+    arrested = false;
     if (in_vehicle && instance_exists(current_vehicle)) {
         current_vehicle.driver = noone;
         current_vehicle = noone;
@@ -271,6 +272,63 @@ if (health <= 0) {
     visible = true;
     speed = 0;
 }
+
+// Officers on foot leave their cars: from wanted 2, more at higher levels.
+if (wanted_level >= 2 && alive) {
+    var foot = instance_number(obj_cop);
+    if (foot < wanted_level * 2 && irandom(50) == 0) {
+        var fang = irandom(360);
+        var fx = clamp(px + lengthdir_x(460, fang), 40, room_width - 40);
+        var fy = clamp(py + lengthdir_y(460, fang), 40, room_height - 40);
+        if (!place_meeting(fx, fy, obj_building)) {
+            var officer = instance_create_layer(fx, fy, "Instances", obj_cop);
+            if (wanted_level >= 5) {
+                officer.swat = true;
+                officer.sprite_index = spr_swat_guy;
+                officer.health = 70;
+            }
+        }
+    }
+}
+
+// Roadblocks from wanted 3: barriers across a vertical road, with two police cars.
+if (roadblock_cd > 0) roadblock_cd--;
+if (wanted_level >= 3 && alive && roadblock_cd <= 0 && instance_number(obj_barrier) == 0) {
+    roadblock_cd = 60 * 12;
+    var vertical_roads = [565, 1085, 1605, 2125];
+    var best_v = vertical_roads[0];
+    for (var i = 1; i < array_length(vertical_roads); i++) if (abs(vertical_roads[i] - px) < abs(best_v - px)) best_v = vertical_roads[i];
+    // Middle of a road segment, away from intersections.
+    var seg = [770, 1290, 1810, 2330];
+    var ry = -1;
+    for (var j = 0; j < array_length(seg); j++) {
+        if (abs(seg[j] - py) > 380 && abs(seg[j] - py) < 1000) ry = seg[j];
+    }
+    if (ry > 0) {
+        for (var k = -2; k <= 2; k++) {
+            var bar = instance_create_layer(best_v + k * 20, ry, "Instances", obj_barrier);
+            bar.image_angle = 90;
+        }
+        for (var side = -1; side <= 1; side += 2) {
+            var blk = instance_create_layer(best_v + side * 40, ry + 70, "Instances", obj_car);
+            blk.sprite_index = spr_police;
+            blk.is_police = true;
+            blk.ai = false;
+            blk.image_angle = 90 + side * 30;
+            blk.max_speed = 6.4;
+        }
+    }
+}
+
+// Arrest: held by an officer for a moment.
+if (arrest_timer >= 45 && alive) {
+    health = 0;
+    arrested = true;
+    cash = floor(cash * 0.5);
+}
+if (arrest_timer > 0 && !keyboard_check(vk_left) && !keyboard_check(vk_right) && !keyboard_check(vk_up) && !keyboard_check(vk_down)) {
+    // stays counting while still
+} else if (arrest_timer > 0) arrest_timer = max(0, arrest_timer - 2);
 
 // Reinforcements
 if (wanted_level > 0 && alive) {
@@ -288,6 +346,13 @@ if (wanted_level > 0 && alive) {
             cop.is_police = true;
             cop.ai = false;
             cop.max_speed = 6.5;
+            // Wanted 5+: SWAT vans, tougher and faster.
+            if (wanted_level >= 5) {
+                cop.sprite_index = spr_car_swat;
+                cop.max_speed = 7;
+                cop.health = 160;
+                cop.max_health = 160;
+            }
             cop.image_angle = point_direction(sx, sy, x, y);
         }
     }

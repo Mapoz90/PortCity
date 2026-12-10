@@ -70,3 +70,24 @@ if (solid_hit || ped != noone || car != noone) {
 if (kind == "flame" && instance_exists(obj_player) && owner != obj_player.id) {
     if (point_distance(x, y, obj_player.x, obj_player.y) < 16 && !obj_player.in_vehicle) obj_player.health -= damage;
 }
+
+// Police bullets hurt the player; player bullets hurt officers.
+if (instance_exists(obj_player) && owner != obj_player.id && kind != "flame") {
+    var ppx = obj_player.x;
+    var ppy = obj_player.y;
+    if (!obj_player.in_vehicle && obj_player.alive && point_distance(x, y, ppx, ppy) < 16) {
+        obj_player.health -= damage;
+        instance_destroy();
+        exit;
+    }
+}
+if (owner != obj_player.id) {
+    // officer fire: handled above
+} else {
+    var cop_hit = instance_place(x, y, obj_cop);
+    if (cop_hit != noone) {
+        cop_hit.health -= damage;
+        instance_destroy();
+        exit;
+    }
+}
