@@ -13,7 +13,7 @@ La room di partenza è `rm_city` (cartella Rooms). C'è già un `obj_player` pia
 Serve GameMaker 2024.2 o successivo. Versioni più vecchie non leggono questo formato.
 
 ## Aggiunte in stile GTA2
-- Tab: cambia arma (pistola, mitraglietta, fucile, lanciafiamme, lanciarazzi). Le armi si raccolgono sui marciapiedi.
+- Tab o tasti 1-5: cambia arma (pistola, mitraglietta, fucile, lanciafiamme, lanciarazzi). Le armi si raccolgono sui marciapiedi.
 - Ctrl: pugno. Shift: corri. Spazio: freno a mano. H: clacson. C: cambia stazione radio in auto. R: ricomincia dopo il game over. P: pausa. M: audio on/off. F11: schermo intero.
 - Tre gang (Ovest, Centro, Est) con rispetto proprio. Telefoni colorati per gang: verde, viola, blu.
 - Lavori dai telefoni: consegna, bersaglio, sopravvivenza, Kill Frenzy, furto d'auto.
