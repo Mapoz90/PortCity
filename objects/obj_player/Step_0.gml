@@ -273,6 +273,13 @@ if (!in_vehicle) {
 if (keyboard_check_pressed(ord("F")) && !mission_on) {
     var phone = instance_nearest(px, py, obj_phone);
     if (phone != noone && point_distance(px, py, phone.x, phone.y) < 56 && !phone.used) {
+        var prep = (phone.gang == "west") ? respect_a : ((phone.gang == "centre") ? respect_c : respect_b);
+        if (prep <= -30) {
+            mission_text = "Questa gang non si fida piu' di te.";
+            phone = noone;
+        }
+    }
+    if (phone != noone && point_distance(px, py, phone.x, phone.y) < 56 && !phone.used) {
         phone.used = true;
         mission_on = true;
         mission_kind = phone.kind;
