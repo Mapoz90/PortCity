@@ -194,7 +194,7 @@ for (var rp = 0; rp < array_length(reps); rp++) {
 // Bribes: pay $500 to clear the wanted level.
 var bribes = [[1, 0], [3, 1], [0, 3], [4, 4]];
 for (var br = 0; br < array_length(bribes); br++) {
-    var bribe = instance_create_layer(127 + bribes[br][0] * stride + 40, 132 + bribes[br][1] * stride + 40, "Instances", obj_pickup);
+    var bribe = instance_create_layer(127 + bribes[br][0] * stride + 60, 371 + bribes[br][1] * stride + 18, "Instances", obj_pickup);
     bribe.weapon = "bribe";
     bribe.sprite_index = spr_star;
 }
