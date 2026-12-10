@@ -235,6 +235,12 @@ if (in_vehicle && instance_exists(current_vehicle) && current_vehicle.burning > 
     draw_set_color((current_time div 200) mod 2 == 0 ? c_red : c_orange);
     draw_text_transformed(gw / 2, 120, "L'auto sta per esplodere! Esci!", 1.5, 1.5, 0);
 }
+if (alive && health > 0 && health < 25 && !game_over) {
+    draw_set_alpha(0.12 + 0.1 * (0.5 + 0.5 * sin(current_time / 150)));
+    draw_set_color(c_red);
+    draw_rectangle(0, 0, gw, gh, false);
+    draw_set_alpha(1);
+}
 if (game_over) {
     draw_set_halign(fa_center);
     draw_set_color(c_red);
