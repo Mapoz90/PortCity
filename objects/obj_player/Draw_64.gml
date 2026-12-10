@@ -85,7 +85,9 @@ if (ammo <= 5) draw_set_color(make_color_rgb(255, 80, 70));
 draw_text(gw - 16, 86, wname + "  " + string(ammo));
 draw_set_color(c_white);
 for (var i = 0; i < 6; i++) {
-    draw_sprite(i < wanted_level ? spr_star : spr_star_off, 0, gw - 150 + i * 24, 124);
+    var lit = i < wanted_level;
+    if (wanted_flash > 0 && (wanted_flash div 6) mod 2 == 0) lit = false;
+    draw_sprite(lit ? spr_star : spr_star_off, 0, gw - 150 + i * 24, 124);
 }
 // Player health bar under the wanted stars.
 var hp = clamp(health / 100, 0, 1);
