@@ -295,3 +295,20 @@ if (vel > vel_before + 0.02 && abs(vel) > 0.5 && exhaust_cd <= 0) {
     ex.fx_fade = true;
     ex.depth = 60;
 }
+
+// Smoke from the bonnet when the car is badly damaged, flames when it is about to explode.
+if (health < max_health * 0.5 && irandom(health < max_health * 0.25 ? 4 : 9) == 0) {
+    var hood = instance_create_layer(x + lengthdir_x(16, image_angle), y + lengthdir_y(16, image_angle), "Instances", obj_fx);
+    if (health < max_health * 0.2) {
+        hood.sprite_index = spr_fire;
+        hood.fx_life = 12;
+    } else {
+        hood.sprite_index = spr_smoke;
+        hood.fx_life = 30 + irandom(15);
+        hood.fx_grow = 0.02;
+    }
+    hood.image_angle = irandom(360);
+    hood.fx_rise = 0.4;
+    hood.fx_fade = true;
+    hood.depth = -30;
+}
