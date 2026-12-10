@@ -56,7 +56,7 @@ if (!in_vehicle) {
             }
             car.ai = false;
             car.vel = 0;
-            radio_text = choose("Radio K-DST", "Futuro FM", "Porto Beats", "Head Radio", "Lo-Fi Docks") ;
+            radio_text = choose("Porto Beats", "Futuro FM", "Molo Radio", "Banchina FM", "Lo-Fi Docks") ;
             radio_timer = 150;
             visible = false;
         }

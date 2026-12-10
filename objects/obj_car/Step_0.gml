@@ -55,9 +55,49 @@ if (driven) {
     if (ahead != noone && ahead != id) {
         vel *= 0.8; // keep distance from the car in front
     }
-    if (place_meeting(x + lengthdir_x(56, image_angle), y + lengthdir_y(56, image_angle), obj_building) || irandom(160) == 0) {
-        image_angle += choose(-90, 90);
-        vel *= 0.5;
+    // Stay on the road grid: drive straight along the lane, turn only at junctions.
+    var head = (round(image_angle / 90) * 90 + 360) mod 360;
+    image_angle = head;
+    var horiz = (head == 0 || head == 180);
+    var lane_pos = horiz ? y : x;
+    var lane_base = horiz ? 511 : 45;
+    var lane_n = clamp(round((lane_pos - lane_base) / 520), 0, 5);
+    var lane_c = lane_base + lane_n * 520;
+    // Right-hand traffic: keep to the right side of the road centre.
+    var side = (head == 0 || head == 270) ? 26 : -26;
+    var target = lane_c + side;
+    if (abs(lane_pos - target) > 1.5) {
+        var fix = clamp(target - lane_pos, -1.2, 1.2);
+        if (horiz) y += fix; else x += fix;
+    }
+    var cross_base = horiz ? 45 : 511;
+    var cross_pos = horiz ? x : y;
+    var cross_n = clamp(round((cross_pos - cross_base) / 520), 0, 5);
+    var cross_c = cross_base + cross_n * 520;
+    var step_len = max(abs(vel), 1);
+    var passed = (head == 0 || head == 90) ? (cross_pos >= cross_c - step_len && cross_pos - step_len < cross_c) : (cross_pos <= cross_c + step_len && cross_pos + step_len > cross_c);
+    if (passed && irandom(2) == 0) {
+        var turn = choose(-90, 90);
+        var nh = (head + turn + 360) mod 360;
+        // Don't turn into the edge of the map.
+        var tx = cross_c;
+        var ty = lane_c;
+        var ok_turn = true;
+        if (horiz && ((nh == 90 && ty < 300) || (nh == 270 && ty > room_height - 300))) ok_turn = false;
+        if (!horiz && ((nh == 0 && tx < 300) || (nh == 180 && tx > room_width - 300))) ok_turn = false;
+        if (ok_turn) {
+            image_angle = nh;
+            move_dir = nh;
+            if (horiz) x = cross_c; else y = cross_c;
+            vel *= 0.7;
+        }
+    }
+    // Leaving the map: turn back.
+    if (x < -40 || y < -40 || x > room_width + 40 || y > room_height + 40) {
+        image_angle = (head + 180) mod 360;
+        move_dir = image_angle;
+        x = clamp(x, 0, room_width);
+        y = clamp(y, 0, room_height);
     }
 } else {
     vel *= 0.97;
