@@ -64,6 +64,7 @@ if (!in_vehicle) {
                 victim.direction = point_direction(x, y, victim.x, victim.y);
                 wanted_level = min(6, wanted_level + 1);
                 wanted_cool = 0;
+                if (!mission_on) mission_text = "Furto d'auto!";
             }
             // Stealing a police car is a serious crime.
             if (car.is_police) {
