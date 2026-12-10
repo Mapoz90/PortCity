@@ -41,7 +41,8 @@ if (flee && instance_exists(obj_player)) {
     direction = point_direction(x, y, obj_player.x, obj_player.y);
     if (point_distance(x, y, obj_player.x, obj_player.y) < 28) obj_player.health -= 0.4;
 } else if (irandom(50) == 0) {
-    direction += choose(-40, 40);
+    // Stroll along the pavements: mostly straight, with right-angle turns at corners.
+    direction = (round(direction / 90) * 90 + choose(0, 0, 0, 90, -90) + 360) mod 360;
 }
 
 image_angle = direction;

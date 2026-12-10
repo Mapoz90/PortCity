@@ -1,4 +1,4 @@
-direction = irandom(360);
+direction = irandom(3) * 90;
 walk = 0.7 + random(0.5);
 health = 40;
 is_target = false;

@@ -135,6 +135,15 @@ if (ax_t != undefined) {
     }
 }
 
+if (district_timer > 0 && !game_over) {
+    draw_set_halign(fa_center);
+    draw_set_alpha(min(1, district_timer / 30));
+    draw_set_color(c_black);
+    draw_text_transformed(gw / 2 + 2, gh - 112, district, 2, 2, 0);
+    draw_set_color(c_white);
+    draw_text_transformed(gw / 2, gh - 114, district, 2, 2, 0);
+    draw_set_alpha(1);
+}
 if (game_over) {
     draw_set_halign(fa_center);
     draw_set_color(c_red);

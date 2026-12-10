@@ -423,3 +423,12 @@ if (multiplier > 1) {
 
 // Horn (H) while driving.
 if (in_vehicle && keyboard_check_pressed(ord("H"))) audio_play_sound(snd_horn, 3, false);
+
+// District name banner when the player crosses into another district.
+var dpx = in_vehicle && instance_exists(current_vehicle) ? current_vehicle.x : x;
+var dname = (dpx < 1100) ? "Zona Industriale" : ((dpx < 2150) ? "Centro" : "Porto");
+if (dname != district) {
+    district = dname;
+    district_timer = 150;
+}
+if (district_timer > 0) district_timer--;

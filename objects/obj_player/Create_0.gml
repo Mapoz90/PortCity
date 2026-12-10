@@ -47,3 +47,5 @@ steal_target = noone;
 lives = 5;
 mult_timer = 0;
 game_over = false;
+district = "";
+district_timer = 0;
