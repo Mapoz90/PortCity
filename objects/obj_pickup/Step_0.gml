@@ -11,6 +11,8 @@ if (obj_player.in_vehicle && instance_exists(obj_player.current_vehicle)) {
     px = obj_player.current_vehicle.x;
     py = obj_player.current_vehicle.y;
 }
+// Repair only helps while driving a damaged car.
+if (weapon == "repair" && !(obj_player.in_vehicle && instance_exists(obj_player.current_vehicle) && obj_player.current_vehicle.health < obj_player.current_vehicle.max_health)) exit;
 if (point_distance(x, y, px, py) < 26) {
     audio_play_sound(snd_pickup, 4, false);
     with (obj_player) {
@@ -23,6 +25,7 @@ if (point_distance(x, y, px, py) < 26) {
             case "health": health = min(100, health + 50); break;
             case "cash": cash += other.cash_value; break;
             case "armor": armor = 100; break;
+            case "repair": if (in_vehicle && instance_exists(current_vehicle)) current_vehicle.health = current_vehicle.max_health; break;
         }
     }
     if (weapon == "cash") {

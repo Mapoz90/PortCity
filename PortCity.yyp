@@ -69,6 +69,12 @@
   "resources":[
     {
       "id":{
+        "name":"spr_pick_repair",
+        "path":"sprites/spr_pick_repair/spr_pick_repair.yy",
+      },
+    },
+    {
+      "id":{
         "name":"snd_door",
         "path":"sounds/snd_door/snd_door.yy",
       },

@@ -182,3 +182,11 @@ for (var v = 0; v < array_length(vests); v++) {
     vest.weapon = "armor";
     vest.sprite_index = spr_pick_armor;
 }
+
+// Repair pickups on the roads, useful while driving.
+var reps = [[0, 0], [2, 1], [4, 2], [1, 3], [3, 4]];
+for (var rp = 0; rp < array_length(reps); rp++) {
+    var rep_pick = instance_create_layer(45 + reps[rp][0] * stride + 26, 511 + reps[rp][1] * stride, "Instances", obj_pickup);
+    rep_pick.weapon = "repair";
+    rep_pick.sprite_index = spr_pick_repair;
+}
