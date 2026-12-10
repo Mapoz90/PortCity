@@ -7,7 +7,7 @@ La room di partenza è `rm_city` (cartella Rooms). C'è già un `obj_player` pia
 ## Controlli
 - Frecce: cammina o guida
 - Invio: entra / esci dall'auto
-- Mouse sinistro: spara
+- Mouse sinistro: spara (anche dalla macchina, sparando dal finestrino)
 - F vicino al telefono verde: accetta il lavoro
 
 Serve GameMaker 2024.2 o successivo. Versioni più vecchie non leggono questo formato.
