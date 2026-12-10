@@ -116,3 +116,11 @@ if (is_police && instance_exists(obj_player) && obj_player.wanted_level > 0) {
         draw_set_color(c_white);
     }
 }
+
+// Yellow marker above the car wanted by a steal job.
+if (instance_exists(obj_player) && obj_player.mission_on && obj_player.mission_kind == "steal" && obj_player.steal_target == id && obj_player.current_vehicle != id) {
+    var bob = sin(current_time / 150) * 3;
+    draw_set_color(c_yellow);
+    draw_triangle(x - 7, y - 46 + bob, x + 7, y - 46 + bob, x, y - 34 + bob, false);
+    draw_set_color(c_white);
+}
