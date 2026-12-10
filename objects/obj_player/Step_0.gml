@@ -537,3 +537,7 @@ if (wanted_flash > 0) wanted_flash--;
 if (health < prev_health) hurt_flash = 12;
 prev_health = health;
 if (hurt_flash > 0) hurt_flash--;
+
+// Occasional lightning during rain.
+if (lightning > 0) lightning--;
+if (raining && irandom(500) == 0) lightning = 8;
