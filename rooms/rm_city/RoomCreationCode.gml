@@ -23,6 +23,12 @@ for (var c = 0; c < cols; c++) {
         b1.sprite_index = roofs[(c + r) mod 3];
         b2.sprite_index = roofs[(c + r + 1) mod 3];
         b3.sprite_index = roofs[(c + r + 2) mod 3];
+
+        // Rooftop signs in the downtown district.
+        if (c == 2 && r == 1) { b1.sign_text = "PORT CITY"; b1.sign_col = make_color_rgb(255, 80, 120); }
+        if (c == 2 && r == 3) { b2.sign_text = "HOTEL"; b2.sign_col = make_color_rgb(80, 220, 255); }
+        if (c == 1 && r == 2) { b3.sign_text = "BAR"; b3.sign_col = make_color_rgb(255, 210, 60); }
+        if (c == 3 && r == 2) { b1.sign_text = "DOCKS"; b1.sign_col = make_color_rgb(120, 255, 140); }
     }
 }
 
