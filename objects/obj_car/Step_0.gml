@@ -159,10 +159,21 @@ if (abs(angle_difference(image_angle, move_dir)) > 70) move_dir = image_angle + 
 direction = move_dir;
 var nx = x + lengthdir_x(vel, direction);
 var ny = y + lengthdir_y(vel, direction);
-if (place_meeting(nx, y, obj_building)) vel *= -0.4;
+var wall_hit = false;
+if (place_meeting(nx, y, obj_building)) { if (abs(vel) > 4) wall_hit = true; vel *= -0.4; }
 else x = nx;
-if (place_meeting(x, ny, obj_building)) vel *= -0.4;
+if (place_meeting(x, ny, obj_building)) { if (abs(vel) > 4) wall_hit = true; vel *= -0.4; }
 else y = ny;
+// Hard crashes into buildings damage the car.
+if (wall_hit && hit_cd <= 0) {
+    hit_cd = 15;
+    health -= 6;
+    if (!audio_is_playing(snd_crash)) audio_play_sound(snd_crash, 3, false);
+    var ws = instance_create_layer(x + lengthdir_x(20, image_angle), y + lengthdir_y(20, image_angle), "Instances", obj_fx);
+    ws.sprite_index = spr_spark;
+    ws.fx_life = 8;
+    if (driven && instance_exists(obj_player)) obj_player.shake = max(obj_player.shake, 5);
+}
 
 // Car against car: push apart, bounce, damage both.
 if (hit_cd > 0) hit_cd--;
