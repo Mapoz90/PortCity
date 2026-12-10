@@ -292,6 +292,11 @@ if (keyboard_check_pressed(ord("F")) && !mission_on) {
         mission_x = phone.goal_x;
         mission_y = phone.goal_y;
         mission_time = phone.limit;
+        if (phone.kind == "hit" && !instance_exists(phone.target)) {
+            var fresh = instance_create_layer(phone.x + 300, phone.y + 200, "Instances", obj_pedestrian);
+            if (place_meeting(fresh.x, fresh.y, obj_building)) { fresh.x = phone.x; fresh.y = phone.y + 60; }
+            phone.target = fresh;
+        }
         if (phone.kind == "hit" && instance_exists(phone.target)) {
             phone.target.is_target = true;
             phone.target.image_blend = c_red;
