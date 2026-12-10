@@ -471,3 +471,6 @@ if (raining) {
 if (wanted_level > prev_wanted) wanted_flash = 40;
 prev_wanted = wanted_level;
 if (wanted_flash > 0) wanted_flash--;
+if (health < prev_health) hurt_flash = 12;
+prev_health = health;
+if (hurt_flash > 0) hurt_flash--;

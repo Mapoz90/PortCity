@@ -62,3 +62,5 @@ day_time = 0;
 rain_snd = -1;
 prev_wanted = 0;
 wanted_flash = 0;
+prev_health = health;
+hurt_flash = 0;

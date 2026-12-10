@@ -1,3 +1,9 @@
+if (hurt_flash > 0) {
+    draw_set_alpha(hurt_flash / 12 * 0.35);
+    draw_set_color(c_red);
+    draw_rectangle(0, 0, display_get_gui_width(), display_get_gui_height(), false);
+    draw_set_alpha(1);
+}
 // Night tint: darkness follows a slow day cycle, strongest in the middle of the night.
 var phase = day_time / (60 * 240);
 var dark = clamp((0.5 - 0.5 * cos(phase * 2 * pi)) * 1.3 - 0.25, 0, 0.55);
