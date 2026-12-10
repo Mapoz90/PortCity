@@ -149,6 +149,10 @@ if (instance_exists(obj_player) && obj_player.alive && !is_target) {
         gb.image_angle = gb.direction;
         gb.owner = id;
         gb.damage = 6;
+        var gflash = instance_create_layer(gb.x, gb.y, "Instances", obj_fx);
+        gflash.sprite_index = spr_spark;
+        gflash.image_angle = gb.direction;
+        gflash.fx_life = 3;
         shoot_cd = 70 + irandom(40);
         audio_play_sound(snd_pistol, 2, false);
     }
