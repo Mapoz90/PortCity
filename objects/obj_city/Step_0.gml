@@ -50,3 +50,20 @@ if (instance_exists(obj_player) && obj_player.raining && irandom(1) == 0) {
     splash.fx_fade = true;
     splash.depth = 75;
 }
+
+// Keep the streets populated: replace pedestrians who died, away from the player's view.
+if (instance_exists(obj_player) && obj_player.alive && instance_number(obj_pedestrian) < 60 && irandom(90) == 0) {
+    var origin = 180;
+    var stride = 520;
+    var pc = irandom(4);
+    var pr = irandom(4);
+    var side = irandom(3);
+    var pedx, pedy;
+    if (side == 0) { pedx = origin + pc * stride + irandom(230); pedy = 371 + pr * stride + 18; }
+    else if (side == 1) { pedx = origin + pc * stride + irandom(230); pedy = 371 + pr * stride - 258; }
+    else if (side == 2) { pedx = origin + pc * stride - 72; pedy = 371 + pr * stride - 240 + irandom(240); }
+    else { pedx = origin + pc * stride + 202; pedy = 371 + pr * stride - 240 + irandom(240); }
+    var vcam = view_camera[0];
+    var on_screen = pedx > camera_get_view_x(vcam) - 40 && pedx < camera_get_view_x(vcam) + camera_get_view_width(vcam) + 40 && pedy > camera_get_view_y(vcam) - 40 && pedy < camera_get_view_y(vcam) + camera_get_view_height(vcam) + 40;
+    if (!on_screen && !position_meeting(pedx, pedy, obj_building)) instance_create_layer(pedx, pedy, "Instances", obj_pedestrian);
+}
