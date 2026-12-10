@@ -14,8 +14,20 @@ for (var c = 0; c < cols; c++) {
         b1.image_xscale = 1.1;
         b2.image_xscale = 0.9;
         b3.image_yscale = 0.85;
+
+        // Roof style by district: west industrial, centre downtown, east docks.
+        var roofs;
+        if (c <= 1) roofs = [spr_roof_brick, spr_roof_warehouse, spr_roof_tar];
+        else if (c == 2) roofs = [spr_roof_tower, spr_roof_concrete, spr_roof_tar];
+        else roofs = [spr_roof_warehouse, spr_roof_garden, spr_roof_concrete];
+        b1.sprite_index = roofs[(c + r) mod 3];
+        b2.sprite_index = roofs[(c + r + 1) mod 3];
+        b3.sprite_index = roofs[(c + r + 2) mod 3];
     }
 }
+
+// Ground: roads, sidewalks, markings, props and building shadows.
+instance_create_layer(0, 0, "Instances", obj_city);
 
 // Traffic on the streets (the gaps between blocks).
 for (var i = 0; i < 18; i++) {
@@ -23,12 +35,14 @@ for (var i = 0; i < 18; i++) {
     var street_r = irandom(rows - 1);
     var horizontal = (i mod 2 == 0);
     var cx, cy, ang;
+    // Road centres: vertical roads at 45 + n*520, horizontal roads at 511 + n*520.
+    // Each direction keeps to its right lane.
     if (horizontal) {
         cx = origin + street_c * stride + irandom(200);
-        cy = origin + street_r * stride + 250;
+        cy = 511 + street_r * stride + 26;
         ang = 0;
     } else {
-        cx = origin + street_c * stride - 70;
+        cx = 45 + street_c * stride - 26;
         cy = origin + street_r * stride + irandom(200);
         ang = 90;
     }
@@ -43,7 +57,7 @@ for (var i = 0; i < 18; i++) {
 
 // A few parked police cars. More spawn when you are wanted.
 for (var p = 0; p < 4; p++) {
-    var cop = instance_create_layer(origin + irandom(cols) * stride - 80, origin + irandom(rows) * stride + 260, "Instances", obj_car);
+    var cop = instance_create_layer(45 + irandom(cols) * stride + 70, 511 + irandom(rows) * stride - 60, "Instances", obj_car);
     cop.sprite_index = spr_police;
     cop.is_police = true;
     cop.ai = false;
@@ -55,7 +69,7 @@ for (var p = 0; p < 4; p++) {
 for (var n = 0; n < 28; n++) {
     var pc = irandom(cols - 1);
     var pr = irandom(rows - 1);
-    instance_create_layer(origin + pc * stride + 80 + irandom(80), origin + pr * stride + 300, "Instances", obj_pedestrian);
+    instance_create_layer(origin + pc * stride + 80 + irandom(80), by1 + pr * stride + 18, "Instances", obj_pedestrian); // sidewalk south of the block
 }
 
 // Three phone jobs.
