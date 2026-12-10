@@ -11,6 +11,11 @@ if (health <= 0) {
     if (instance_exists(obj_player)) { obj_player.shake = max(obj_player.shake, 10); if (point_distance(obj_player.x, obj_player.y, x, y) < 300) obj_player.boom_flash = 6; }
     if (engine_snd != -1) audio_stop_sound(engine_snd);
     if (siren_snd != -1) audio_stop_sound(siren_snd);
+    // Blowing up a police car is a crime if the player is close enough to be blamed.
+    if (is_police && instance_exists(obj_player) && obj_player.alive && point_distance(obj_player.x, obj_player.y, x, y) < 400) {
+        obj_player.wanted_level = min(6, obj_player.wanted_level + 1);
+        obj_player.wanted_cool = 0;
+    }
     // Scorch mark left on the road.
     if (instance_exists(obj_city) && surface_exists(obj_city.skid_surface)) {
         surface_set_target(obj_city.skid_surface);
