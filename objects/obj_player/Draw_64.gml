@@ -295,7 +295,7 @@ if (game_over) {
 }
 draw_set_halign(fa_left);
 draw_set_color(c_white);
-draw_text(16, gh - 28, "Frecce muovi/guida   Invio auto   Mouse spara   Tab arma   Ctrl pugno   Spazio freno a mano   F telefono   H clacson   Shift corri   C radio   P pausa   F11 schermo intero   M audio");
+draw_text(16, gh - 28, "Frecce muovi/guida   Invio auto   Mouse spara   Tab o 1-5 arma   Ctrl pugno   Spazio freno a mano   F telefono   H clacson   Shift corri   C radio   P pausa   F11 schermo intero   M audio");
 
 // Lightning flash.
 if (lightning > 0) {

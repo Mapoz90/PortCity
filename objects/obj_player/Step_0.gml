@@ -174,6 +174,19 @@ if (!in_vehicle) {
             if (owned) { weapon = cand; break; }
         }
     }
+    // Number keys 1-5 pick a weapon directly, if you own it.
+    var pick = -1;
+    if (keyboard_check_pressed(ord("1"))) pick = 0;
+    if (keyboard_check_pressed(ord("2"))) pick = 1;
+    if (keyboard_check_pressed(ord("3"))) pick = 2;
+    if (keyboard_check_pressed(ord("4"))) pick = 3;
+    if (keyboard_check_pressed(ord("5"))) pick = 4;
+    if (pick >= 0) {
+        var keys = ["pistol", "smg", "shotgun", "flame", "rocket"];
+        var want = keys[pick];
+        var owns = (want == "pistol") || (want == "smg" && have_smg) || (want == "shotgun" && have_shotgun) || (want == "flame" && have_flame) || (want == "rocket" && have_rocket);
+        if (owns) weapon = want;
+    }
     // Out of ammo: fall back to the pistol.
     if ((weapon == "smg" && ammo_smg <= 0) || (weapon == "shotgun" && ammo_shotgun <= 0) || (weapon == "flame" && ammo_flame <= 0) || (weapon == "rocket" && ammo_rocket <= 0)) weapon = "pistol";
     ammo = ammo_pistol;
