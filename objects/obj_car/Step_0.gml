@@ -169,6 +169,7 @@ if (other != noone && other != id) {
             spark.image_angle = irandom(360);
             spark.fx_life = 8;
             if (!audio_is_playing(snd_crash)) audio_play_sound(snd_crash, 3, false);
+            if (instance_exists(obj_player) && (driven || other.driver == obj_player.id)) obj_player.shake = max(obj_player.shake, min(8, impact));
         }
         // Ramming someone is a crime.
         if (driven && instance_exists(obj_player)) {
