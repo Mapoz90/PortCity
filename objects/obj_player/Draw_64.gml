@@ -116,6 +116,11 @@ if (in_vehicle && instance_exists(current_vehicle)) {
     draw_set_halign(fa_right);
     draw_set_color(c_white);
     draw_text(gw - 16, 176, string(kmh) + " km/h");
+    if (current_vehicle.vel < -0.3) {
+        draw_set_color(c_yellow);
+        draw_text(gw - 16, 212, "R");
+        draw_set_color(c_white);
+    }
     var dmg = clamp(current_vehicle.health / current_vehicle.max_health, 0, 1);
     draw_set_color(c_dkgray);
     draw_rectangle(gw - 116, 198, gw - 16, 208, false);
