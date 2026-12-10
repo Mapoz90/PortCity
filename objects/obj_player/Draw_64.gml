@@ -91,13 +91,16 @@ if (multiplier > 1) {
 }
 draw_text(gw - 70, 66, "Uccisi " + string(kills));
 var wname = "Pistola";
-if (weapon == "smg") wname = "Mitraglietta";
-if (weapon == "shotgun") wname = "Fucile";
-if (weapon == "flame") wname = "Lanciafiamme";
-if (weapon == "rocket") wname = "Lanciarazzi";
+// Drive-by shots use the pistol, so show pistol ammo while driving.
+var hud_weapon = in_vehicle ? "pistol" : weapon;
+var hud_ammo = in_vehicle ? ammo_pistol : ammo;
+if (hud_weapon == "smg") wname = "Mitraglietta";
+if (hud_weapon == "shotgun") wname = "Fucile";
+if (hud_weapon == "flame") wname = "Lanciafiamme";
+if (hud_weapon == "rocket") wname = "Lanciarazzi";
 draw_set_color(c_white);
-if (ammo <= 5) draw_set_color(make_color_rgb(255, 80, 70));
-draw_text(gw - 16, 86, wname + "  " + string(ammo));
+if (hud_ammo <= 5) draw_set_color(make_color_rgb(255, 80, 70));
+draw_text(gw - 16, 86, wname + "  " + string(hud_ammo));
 draw_set_color(c_white);
 for (var i = 0; i < 6; i++) {
     var lit = i < wanted_level;
