@@ -12,6 +12,8 @@ if (obj_player.in_vehicle && instance_exists(obj_player.current_vehicle)) {
     py = obj_player.current_vehicle.y;
 }
 // Repair only helps while driving a damaged car.
+// A bribe only matters while wanted, and costs $500.
+if (weapon == "bribe" && (obj_player.wanted_level <= 0 || obj_player.cash < 500)) exit;
 if (weapon == "repair" && !(obj_player.in_vehicle && instance_exists(obj_player.current_vehicle) && obj_player.current_vehicle.health < obj_player.current_vehicle.max_health)) exit;
 if (point_distance(x, y, px, py) < 26) {
     audio_play_sound(snd_pickup, 4, false);
@@ -25,6 +27,7 @@ if (point_distance(x, y, px, py) < 26) {
             case "health": health = min(100, health + 50); break;
             case "cash": cash += other.cash_value; break;
             case "armor": armor = 100; break;
+            case "bribe": cash -= 500; wanted_level = 0; wanted_cool = 0; break;
             case "repair": if (in_vehicle && instance_exists(current_vehicle)) current_vehicle.health = current_vehicle.max_health; break;
         }
     }

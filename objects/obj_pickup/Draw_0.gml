@@ -25,6 +25,7 @@ if (instance_exists(obj_player) && obj_player.alive) {
         if (weapon == "armor") label = "Giubbotto";
         if (weapon == "cash") label = "$" + string(cash_value);
         if (weapon == "repair") label = "Riparazione";
+        if (weapon == "bribe") label = "Tangente $500";
         draw_set_halign(fa_center);
         draw_set_color(c_black);
         draw_text(x + 1, y - 31, label);
