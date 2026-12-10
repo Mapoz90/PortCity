@@ -121,3 +121,18 @@ if (!instance_exists(obj_player)) {
     obj_player.respawn_x = obj_player.x;
     obj_player.respawn_y = obj_player.y;
 }
+
+// Weapon pickups on sidewalks.
+var picks = [
+    ["smg", 1, 0], ["shotgun", 3, 1], ["flame", 0, 3], ["rocket", 4, 4],
+    ["smg", 2, 2], ["shotgun", 1, 4], ["pistol", 4, 0], ["rocket", 2, 0]
+];
+for (var i = 0; i < array_length(picks); i++) {
+    var pk = picks[i];
+    var pick = instance_create_layer(127 + pk[1] * stride - 18, 371 + pk[2] * stride + 18, "Instances", obj_pickup);
+    pick.weapon = pk[0];
+    if (pk[0] == "smg") pick.sprite_index = spr_pick_smg;
+    if (pk[0] == "shotgun") pick.sprite_index = spr_pick_shotgun;
+    if (pk[0] == "flame") pick.sprite_index = spr_pick_flame;
+    if (pk[0] == "rocket") pick.sprite_index = spr_pick_rocket;
+}

@@ -92,16 +92,96 @@ if (!in_vehicle) {
         }
     }
 
+    // Switch weapon: Tab cycles through the weapons you own.
+    if (keyboard_check_pressed(vk_tab)) {
+        var order = ["pistol", "smg", "shotgun", "flame", "rocket"];
+        var idx = 0;
+        for (var w = 0; w < 5; w++) if (order[w] == weapon) idx = w;
+        for (var k = 1; k <= 5; k++) {
+            var cand = order[(idx + k) mod 5];
+            var owned = (cand == "pistol") || (cand == "smg" && have_smg) || (cand == "shotgun" && have_shotgun) || (cand == "flame" && have_flame) || (cand == "rocket" && have_rocket);
+            if (owned) { weapon = cand; break; }
+        }
+    }
+    // Out of ammo: fall back to the pistol.
+    if ((weapon == "smg" && ammo_smg <= 0) || (weapon == "shotgun" && ammo_shotgun <= 0) || (weapon == "flame" && ammo_flame <= 0) || (weapon == "rocket" && ammo_rocket <= 0)) weapon = "pistol";
+    ammo = ammo_pistol;
+    if (weapon == "smg") ammo = ammo_smg;
+    if (weapon == "shotgun") ammo = ammo_shotgun;
+    if (weapon == "flame") ammo = ammo_flame;
+    if (weapon == "rocket") ammo = ammo_rocket;
+
     if (mouse_check_button(mb_left) && fire_cd <= 0 && ammo > 0) {
-        var b = instance_create_layer(x, y, "Instances", obj_bullet);
-        b.direction = point_direction(x, y, mouse_x, mouse_y);
-        b.image_angle = b.direction;
-        b.owner = id;
-        ammo--;
-        fire_cd = 8;
-        scare_timer = 30;
-        wanted_level = min(6, wanted_level + 1);
+        var aim = point_direction(x, y, mouse_x, mouse_y);
+        var mx = x + lengthdir_x(16, aim);
+        var my = y + lengthdir_y(16, aim);
+        if (weapon == "shotgun") {
+            for (var p = -2; p <= 2; p++) {
+                var b = instance_create_layer(mx, my, "Instances", obj_bullet);
+                b.direction = aim + p * 6 + random_range(-1.5, 1.5);
+                b.image_angle = b.direction;
+                b.owner = id;
+                b.kind = "pellet";
+                b.damage = 14;
+                b.life = 16;
+            }
+            ammo_shotgun--;
+            fire_cd = 32;
+        } else if (weapon == "flame") {
+            var f = instance_create_layer(mx, my, "Instances", obj_bullet);
+            f.direction = aim + random_range(-8, 8);
+            f.image_angle = f.direction;
+            f.owner = id;
+            f.kind = "flame";
+            f.sprite_index = spr_fire;
+            f.spd = 6;
+            f.damage = 3;
+            f.life = 22;
+            ammo_flame--;
+            fire_cd = 3;
+        } else if (weapon == "rocket") {
+            var r = instance_create_layer(mx, my, "Instances", obj_bullet);
+            r.direction = aim;
+            r.image_angle = aim;
+            r.owner = id;
+            r.kind = "rocket";
+            r.sprite_index = spr_rocket;
+            r.spd = 9;
+            r.life = 70;
+            ammo_rocket--;
+            fire_cd = 45;
+        } else {
+            var b = instance_create_layer(mx, my, "Instances", obj_bullet);
+            b.direction = aim + (weapon == "smg" ? random_range(-4, 4) : 0);
+            b.image_angle = b.direction;
+            b.owner = id;
+            if (weapon == "smg") {
+                b.damage = 14;
+                ammo_smg--;
+                fire_cd = 4;
+            } else {
+                ammo_pistol--;
+                fire_cd = 8;
+            }
+        }
+        // Muzzle flash and a casing.
+        var flash = instance_create_layer(mx, my, "Instances", obj_fx);
+        flash.sprite_index = (weapon == "flame") ? spr_fire : spr_spark;
+        flash.image_angle = aim;
+        flash.fx_life = 3;
+        if (weapon != "flame" && weapon != "rocket") {
+            var shell = instance_create_layer(x, y, "Instances", obj_fx);
+            shell.sprite_index = spr_spark;
+            shell.image_blend = make_color_rgb(220, 180, 70);
+            shell.image_xscale = 0.4;
+            shell.image_yscale = 0.4;
+            shell.depth = 80;
+            shell.fx_life = 60 * 3;
+            shell.fx_fade = true;
+        }
+        wanted_level = min(6, wanted_level + (weapon == "rocket" ? 0 : 1));
         wanted_cool = 0;
+        scare_timer = 30;
     }
 } else {
     if (keyboard_check_pressed(vk_enter) && instance_exists(current_vehicle)) {
@@ -213,7 +293,13 @@ if (wanted_level > 0 && alive) {
     }
 }
 
-camera_set_view_pos(view_camera[0], px - camera_get_view_width(view_camera[0]) / 2, py - camera_get_view_height(view_camera[0]) / 2);
+var shx = 0, shy = 0;
+if (shake > 0) {
+    shake--;
+    shx = random_range(-shake, shake) * 0.5;
+    shy = random_range(-shake, shake) * 0.5;
+}
+camera_set_view_pos(view_camera[0], px - camera_get_view_width(view_camera[0]) / 2 + shx, py - camera_get_view_height(view_camera[0]) / 2 + shy);
 
 // Walk animation only while walking on foot.
 image_speed = (!in_vehicle && point_distance(prev_x, prev_y, x, y) > 0.1) ? 1 : 0;

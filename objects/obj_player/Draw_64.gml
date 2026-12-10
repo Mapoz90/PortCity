@@ -6,7 +6,12 @@ draw_set_color(c_white);
 draw_text(16, 14, "PORT CITY");
 draw_text(16, 34, "Soldi  $" + string(cash));
 draw_text(16, 52, "Vita   " + string(max(0, health)));
-draw_text(16, 70, "Muniz. " + string(ammo));
+var wname = "Pistola";
+if (weapon == "smg") wname = "Mitraglietta";
+if (weapon == "shotgun") wname = "Fucile";
+if (weapon == "flame") wname = "Lanciafiamme";
+if (weapon == "rocket") wname = "Lanciarazzi";
+draw_text(16, 70, wname + "  " + string(ammo));
 var stars = "";
 for (var i = 0; i < wanted_level; i++) stars += "*";
 if (stars == "") stars = "-";
@@ -25,4 +30,4 @@ if (mission_on && mission_kind == "survive") {
 }
 
 draw_set_color(c_white);
-draw_text(16, display_get_gui_height() - 28, "Frecce muovi/guida   Invio auto   Mouse spara   F telefono");
+draw_text(16, display_get_gui_height() - 28, "Frecce muovi/guida   Invio auto   Mouse spara   Tab arma   Ctrl pugno   Spazio freno a mano   F telefono");

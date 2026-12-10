@@ -61,6 +61,54 @@
   "resources":[
     {
       "id":{
+        "name":"scr_explode",
+        "path":"scripts/scr_explode/scr_explode.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"obj_pickup",
+        "path":"objects/obj_pickup/obj_pickup.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"spr_rocket",
+        "path":"sprites/spr_rocket/spr_rocket.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"spr_pick_rocket",
+        "path":"sprites/spr_pick_rocket/spr_pick_rocket.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"spr_pick_flame",
+        "path":"sprites/spr_pick_flame/spr_pick_flame.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"spr_pick_shotgun",
+        "path":"sprites/spr_pick_shotgun/spr_pick_shotgun.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"spr_pick_smg",
+        "path":"sprites/spr_pick_smg/spr_pick_smg.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"spr_pick_pistol",
+        "path":"sprites/spr_pick_pistol/spr_pick_pistol.yy",
+      },
+    },
+    {
+      "id":{
         "name":"obj_fx",
         "path":"objects/obj_fx/obj_fx.yy",
       },

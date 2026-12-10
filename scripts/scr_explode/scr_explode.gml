@@ -1,0 +1,34 @@
+/// @function scr_explode(x, y, radius)
+/// Explosion: visual, damages pedestrians, cars and the player nearby.
+function scr_explode(_x, _y, _r) {
+    var boom = instance_create_layer(_x, _y, "Instances", obj_fx);
+    boom.sprite_index = spr_explosion;
+    boom.image_angle = irandom(360);
+    boom.image_xscale = _r / 40;
+    boom.image_yscale = _r / 40;
+    boom.fx_life = 28;
+    for (var sm = 0; sm < 4; sm++) {
+        var puff = instance_create_layer(_x + irandom_range(-14, 14), _y + irandom_range(-14, 14), "Instances", obj_fx);
+        puff.sprite_index = spr_smoke;
+        puff.fx_life = 40 + irandom(20);
+        puff.fx_rise = 0.3;
+        puff.fx_grow = 0.02;
+        puff.fx_fade = true;
+        puff.depth = -40;
+    }
+    with (obj_pedestrian) {
+        if (point_distance(x, y, _x, _y) < _r) health -= 80;
+    }
+    with (obj_car) {
+        if (point_distance(x, y, _x, _y) < _r + 10) health -= 70;
+    }
+    if (instance_exists(obj_player)) {
+        var ppx = obj_player.x;
+        var ppy = obj_player.y;
+        var pd = point_distance(ppx, ppy, _x, _y);
+        if (pd < _r) obj_player.health -= 50 * (1 - pd / _r) + 10;
+        obj_player.shake = 14;
+        obj_player.wanted_level = min(6, obj_player.wanted_level + 1);
+        obj_player.wanted_cool = 0;
+    }
+}
