@@ -336,6 +336,8 @@ if (keyboard_check_pressed(ord("F")) && !mission_on) {
     if (!refused && phone != noone && point_distance(px, py, phone.x, phone.y) < 56 && !phone.used) {
         phone.used = true;
         mission_on = true;
+        var ring = audio_play_sound(snd_pickup, 3, false);
+        audio_sound_pitch(ring, 0.8);
         mission_kind = phone.kind;
         mission_gang = phone.gang;
         mission_text = phone.blurb;
