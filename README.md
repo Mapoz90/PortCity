@@ -21,3 +21,7 @@ Serve GameMaker 2024.2 o successivo. Versioni più vecchie non leggono questo fo
 - HUD: radar in basso a sinistra, soldi, vite, moltiplicatore, arma, stelle, freccia verso l'obiettivo.
 - Effetti: segni di gomma, fumo gomme, lampeggianti, fari, luci di stop, pioggia, ciclo giorno-notte, lampioni notturni.
 - Suoni generati: armi, esplosioni, motore, sirena, clacson, pioggia.
+- Oggetti da raccogliere: pronto soccorso, giubbotto antiproiettile, soldi, chiave inglese (ripara l'auto), stella tangente (500 dollari per azzerare il ricercato).
+- Rispetto: sotto -30 la gang rifiuta i lavori e sotto -50 i suoi membri ti sparano; da 50 in su i suoi lavori pagano il 50% in più.
+- In auto: mouse sinistro per sparare dal finestrino. Rubare un'auto della polizia porta il ricercato almeno a 3.
+- Alla morte o all'arresto perdi metà dei soldi, che restano a terra e si possono recuperare.
