@@ -311,7 +311,8 @@ if (alive && !game_over) {
     var cy = mouse_y - camera_get_view_y(view_camera[0]);
     cx *= gw / camera_get_view_width(view_camera[0]);
     cy *= gh / camera_get_view_height(view_camera[0]);
-    draw_set_color(c_white);
+    var over_target = position_meeting(mouse_x, mouse_y, obj_pedestrian) || position_meeting(mouse_x, mouse_y, obj_cop);
+    draw_set_color(over_target ? c_red : c_white);
     draw_circle(cx, cy, 9, true);
     draw_line(cx - 13, cy, cx - 5, cy);
     draw_line(cx + 5, cy, cx + 13, cy);
