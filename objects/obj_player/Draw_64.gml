@@ -75,7 +75,9 @@ if (weapon == "shotgun") wname = "Fucile";
 if (weapon == "flame") wname = "Lanciafiamme";
 if (weapon == "rocket") wname = "Lanciarazzi";
 draw_set_color(c_white);
+if (ammo <= 5) draw_set_color(make_color_rgb(255, 80, 70));
 draw_text(gw - 16, 86, wname + "  " + string(ammo));
+draw_set_color(c_white);
 for (var i = 0; i < 6; i++) {
     draw_sprite(i < wanted_level ? spr_star : spr_star_off, 0, gw - 150 + i * 24, 124);
 }
