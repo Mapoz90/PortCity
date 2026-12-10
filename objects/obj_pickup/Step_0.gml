@@ -27,7 +27,17 @@ if (point_distance(x, y, px, py) < 26) {
             case "health": health = min(100, health + 50); break;
             case "cash": cash += other.cash_value; break;
             case "armor": armor = 100; break;
-            case "bribe": cash -= 500; wanted_level = 0; wanted_cool = 0; break;
+            case "bribe":
+                cash -= 500;
+                wanted_level = 0;
+                wanted_cool = 0;
+                var paid = instance_create_layer(other.x, other.y - 12, "Instances", obj_fx);
+                paid.fx_text = "-$500";
+                paid.image_blend = c_white;
+                paid.fx_life = 50;
+                paid.fx_rise = 0.6;
+                paid.fx_fade = true;
+                break;
             case "repair": if (in_vehicle && instance_exists(current_vehicle)) current_vehicle.health = current_vehicle.max_health; break;
         }
     }
