@@ -460,3 +460,4 @@ if (raining) {
         if (rain_drops[i][0] < 0) rain_drops[i][0] += 1280;
     }
 }
+day_time = (day_time + 1) mod (60 * 240);
