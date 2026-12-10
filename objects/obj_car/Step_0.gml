@@ -322,3 +322,12 @@ if (instance_exists(obj_player) && obj_player.raining && abs(vel) > 3 && irandom
     spray.fx_fade = true;
     spray.depth = 70;
 }
+
+// Traffic honks at the player standing in front of it.
+if (honk_cd > 0) honk_cd--;
+if (ai && instance_exists(obj_player) && obj_player.alive && !obj_player.in_vehicle && honk_cd <= 0) {
+    if (point_distance(x, y, obj_player.x, obj_player.y) < 70 && abs(angle_difference(point_direction(x, y, obj_player.x, obj_player.y), image_angle)) < 40) {
+        honk_cd = 60 * 4;
+        if (!audio_is_playing(snd_horn)) audio_play_sound(snd_horn, 2, false);
+    }
+}

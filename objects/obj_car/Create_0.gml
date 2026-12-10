@@ -27,3 +27,4 @@ braking = false;
 tyre_smoke_cd = 0;
 exhaust_cd = 0;
 signal = 0;
+honk_cd = 0;
