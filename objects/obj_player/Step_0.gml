@@ -46,6 +46,7 @@ if (!in_vehicle) {
         var car = instance_nearest(x, y, obj_car);
         if (car != noone && point_distance(x, y, car.x, car.y) < 48 && car.driver == noone && car.health > 0) {
             in_vehicle = true;
+            audio_play_sound(snd_door, 3, false);
             current_vehicle = car;
             car.driver = id;
             // Carjacking: a moving traffic car has a driver, who is pulled out and runs away.
@@ -200,6 +201,7 @@ if (!in_vehicle) {
     if (keyboard_check_pressed(vk_enter) && instance_exists(current_vehicle)) {
         var leave = current_vehicle;
         in_vehicle = false;
+        audio_play_sound(snd_door, 3, false);
         leave.driver = noone;
         leave.ai = !leave.is_police;
         x = leave.x + lengthdir_x(36, leave.image_angle + 90);

@@ -69,6 +69,12 @@
   "resources":[
     {
       "id":{
+        "name":"snd_door",
+        "path":"sounds/snd_door/snd_door.yy",
+      },
+    },
+    {
+      "id":{
         "name":"spr_pick_armor",
         "path":"sprites/spr_pick_armor/spr_pick_armor.yy",
       },
