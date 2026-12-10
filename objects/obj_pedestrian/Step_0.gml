@@ -18,6 +18,19 @@ if (health <= 0) {
         drop.sprite_index = spr_pick_cash;
         drop.cash_value = 10 * (instance_exists(obj_player) ? obj_player.multiplier : 1);
     }
+    // Blood spray.
+    for (var bs = 0; bs < 4; bs++) {
+        var drop = instance_create_layer(x, y, "Instances", obj_fx);
+        drop.sprite_index = spr_spark;
+        drop.image_blend = make_color_rgb(150, 10, 10);
+        drop.image_xscale = 0.5;
+        drop.image_yscale = 0.5;
+        drop.direction = irandom(360);
+        drop.speed = 1.5 + random(2);
+        drop.fx_life = 12;
+        drop.fx_fade = true;
+        drop.depth = 75;
+    }
     // Leave the body on the ground for a while.
     var body = instance_create_layer(x, y, "Instances", obj_fx);
     body.sprite_index = sprite_index;
