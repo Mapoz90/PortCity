@@ -84,6 +84,7 @@ for (var p = 0; p < 4; p++) {
 }
 
 // Pedestrians on sidewalks.
+var by1 = 371; // south edge of the first block row
 for (var n = 0; n < 60; n++) {
     var pc = irandom(cols - 1);
     var pr = irandom(rows - 1);
