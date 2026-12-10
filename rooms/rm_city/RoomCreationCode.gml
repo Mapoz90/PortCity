@@ -168,3 +168,11 @@ for (var q = 0; q < 12; q++) {
     pk_car.image_angle = 90;
     pk_car.direction = 90;
 }
+
+// Armor vests.
+var vests = [[1, 1], [3, 2], [0, 4], [4, 3]];
+for (var v = 0; v < array_length(vests); v++) {
+    var vest = instance_create_layer(127 + vests[v][0] * stride + 110, 132 + vests[v][1] * stride - 16, "Instances", obj_pickup);
+    vest.weapon = "armor";
+    vest.sprite_index = spr_pick_armor;
+}

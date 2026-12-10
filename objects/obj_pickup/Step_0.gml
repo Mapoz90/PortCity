@@ -22,6 +22,7 @@ if (point_distance(x, y, px, py) < 26) {
             case "rocket": ammo_rocket += 5; have_rocket = true; weapon = "rocket"; break;
             case "health": health = min(100, health + 50); break;
             case "cash": cash += other.cash_value; break;
+            case "armor": armor = 100; break;
         }
     }
     if (weapon == "cash") { instance_destroy(); exit; }

@@ -69,6 +69,18 @@
   "resources":[
     {
       "id":{
+        "name":"spr_pick_armor",
+        "path":"sprites/spr_pick_armor/spr_pick_armor.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"spr_pick_armor",
+        "path":"sprites/spr_pick_armor/spr_pick_armor.yy",
+      },
+    },
+    {
+      "id":{
         "name":"snd_rain",
         "path":"sounds/snd_rain/snd_rain.yy",
       },

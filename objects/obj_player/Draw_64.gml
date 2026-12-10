@@ -57,6 +57,10 @@ draw_set_color(c_white);
 var lifes = "";
 for (var l = 0; l < lives; l++) lifes += "*";
 draw_text(gw - 16, 46, "Vite " + string(lives) + "  " + lifes);
+if (armor > 0) {
+    draw_set_color(make_color_rgb(110, 160, 240));
+    draw_text(gw - 16, 230, "Giubbotto " + string(ceil(armor)));
+}
 draw_set_color(c_orange);
 draw_text(gw - 16, 66, "x" + string(multiplier));
 draw_set_color(c_white);

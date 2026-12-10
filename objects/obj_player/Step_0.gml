@@ -302,6 +302,14 @@ if (mission_on) {
     }
 }
 
+// Armor absorbs half of the damage taken since the previous frame.
+if (armor > 0 && health < prev_health) {
+    var lost = prev_health - health;
+    var absorbed = min(armor, lost * 0.5);
+    armor -= absorbed;
+    health += absorbed;
+}
+
 // Arrest / death
 if (health <= 0) {
     alive = false;
