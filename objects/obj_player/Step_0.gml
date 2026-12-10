@@ -461,3 +461,9 @@ if (raining) {
     }
 }
 day_time = (day_time + 1) mod (60 * 240);
+if (raining) {
+    if (rain_snd == -1 || !audio_is_playing(rain_snd)) rain_snd = audio_play_sound(snd_rain, 0, true);
+} else if (rain_snd != -1) {
+    audio_stop_sound(rain_snd);
+    rain_snd = -1;
+}

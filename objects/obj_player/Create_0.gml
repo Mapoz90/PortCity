@@ -59,3 +59,4 @@ for (var i = 0; i < 90; i++) rain_drops[i] = [irandom(1280), irandom(720), 10 + 
 kills = 0;
 // Day cycle: 0 day, rising toward night. Full cycle about 4 minutes.
 day_time = 0;
+rain_snd = -1;
