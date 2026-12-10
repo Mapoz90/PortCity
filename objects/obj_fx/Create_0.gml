@@ -5,3 +5,4 @@ fx_fade = false;
 fx_rise = 0;
 fx_grow = 0;
 depth = -50;
+fx_text = "";

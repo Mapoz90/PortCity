@@ -25,7 +25,15 @@ if (point_distance(x, y, px, py) < 26) {
             case "armor": armor = 100; break;
         }
     }
-    if (weapon == "cash") { instance_destroy(); exit; }
+    if (weapon == "cash") {
+        var pop = instance_create_layer(x, y - 12, "Instances", obj_fx);
+        pop.fx_text = "+$" + string(cash_value);
+        pop.fx_life = 45;
+        pop.fx_rise = 0.6;
+        pop.fx_fade = true;
+        instance_destroy();
+        exit;
+    }
     taken = true;
     visible = false;
     respawn = 60 * 30;
