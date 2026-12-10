@@ -1,3 +1,5 @@
+// Shadow, down and to the right like the buildings.
+draw_sprite_ext(sprite_index, image_index, x + 5, y + 6, image_xscale, image_yscale, image_angle, c_black, 0.3);
 draw_self();
 // Headlights on the car the player is driving.
 if (driver != noone && instance_exists(obj_player) && driver == obj_player.id) {

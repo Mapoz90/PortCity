@@ -1,4 +1,5 @@
 if (!visible) exit;
+draw_sprite_ext(sprite_index, image_index, x + 3, y + 4, image_xscale, image_yscale, image_angle, c_black, 0.3);
 draw_self();
 if (mission_on && (mission_kind == "deliver" || mission_kind == "steal")) {
     draw_set_color(c_yellow);
