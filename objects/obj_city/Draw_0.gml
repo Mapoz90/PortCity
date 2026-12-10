@@ -157,6 +157,8 @@ if (!surface_exists(city_surface)) {
             var k = (c * 3 + r * 5) mod 4;
             array_push(props, [spr_lamp, px0 - 18, py1 + 18]);
             array_push(props, [spr_lamp, px1 + 18, py0 - 18]);
+            array_push(lamps, [px0 - 18, py1 + 18]);
+            array_push(lamps, [px1 + 18, py0 - 18]);
             if (k != 2) array_push(props, [spr_dumpster, px1 + 18, py1 - 70]);
             if (k == 0 || k == 3) array_push(props, [spr_hydrant, px0 - 18, py0 + 60]);
             if (k == 1) array_push(props, [spr_bench, px0 + 118, py1 + 18]);
@@ -194,3 +196,22 @@ if (!surface_exists(skid_surface)) {
     surface_reset_target();
 }
 draw_surface(skid_surface, 0, 0);
+
+// Street lamps glow at night, drawn above the ground but under the night tint.
+if (instance_exists(obj_player)) {
+    var phase = obj_player.day_time / (60 * 240);
+    var dark = clamp((0.5 - 0.5 * cos(phase * 2 * pi)) * 1.3 - 0.25, 0, 0.55);
+    if (dark > 0.05) {
+        gpu_set_blendmode(bm_add);
+        draw_set_color(make_color_rgb(255, 220, 140));
+        for (var l = 0; l < array_length(lamps); l++) {
+            draw_set_alpha(dark * 0.5);
+            draw_circle(lamps[l][0], lamps[l][1], 46, false);
+            draw_set_alpha(dark * 0.6);
+            draw_circle(lamps[l][0], lamps[l][1], 22, false);
+        }
+        draw_set_alpha(1);
+        gpu_set_blendmode(bm_normal);
+        draw_set_color(c_white);
+    }
+}
