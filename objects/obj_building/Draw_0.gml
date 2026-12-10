@@ -1,4 +1,33 @@
 draw_self();
+if (sign_text == "") {
+    var hw = sprite_width * 0.5;
+    var hh = sprite_height * 0.5;
+    var ux = x - hw * 0.45 + (roof_seed mod 12);
+    var uy = y - hh * 0.4 + ((roof_seed div 5) mod 10);
+    draw_set_color(c_black);
+    draw_set_alpha(0.3);
+    draw_rectangle(ux - 9 + 3, uy - 7 + 4, ux + 9 + 3, uy + 7 + 4, false);
+    draw_set_alpha(1);
+    draw_set_color(make_color_rgb(150, 152, 156));
+    draw_rectangle(ux - 9, uy - 7, ux + 9, uy + 7, false);
+    draw_set_color(make_color_rgb(90, 92, 98));
+    draw_circle(ux, uy, 4, false);
+    draw_set_color(make_color_rgb(60, 60, 66));
+    draw_rectangle(ux - 9, uy - 7, ux + 9, uy + 7, true);
+    if (roof_seed mod 3 == 0) {
+        var tx = x + hw * 0.4;
+        var ty = y + hh * 0.35;
+        draw_set_color(c_black);
+        draw_set_alpha(0.3);
+        draw_circle(tx + 4, ty + 5, 11, false);
+        draw_set_alpha(1);
+        draw_set_color(make_color_rgb(120, 86, 60));
+        draw_circle(tx, ty, 11, false);
+        draw_set_color(make_color_rgb(160, 120, 84));
+        draw_circle(tx - 2, ty - 2, 6, false);
+    }
+    draw_set_color(c_white);
+}
 if (sign_text != "") {
     var night = 0;
     if (instance_exists(obj_player)) {
