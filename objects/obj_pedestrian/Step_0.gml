@@ -2,6 +2,13 @@ if (health <= 0) {
     if (instance_exists(obj_player)) {
         if (obj_player.mission_on && obj_player.mission_kind == "frenzy") obj_player.frenzy_left--;
         obj_player.multiplier = min(10, obj_player.multiplier + 1);
+        if (obj_player.multiplier == 5 || obj_player.multiplier == 10) {
+            var mp = instance_create_layer(obj_player.x, obj_player.y - 30, "Instances", obj_fx);
+            mp.fx_text = "x" + string(obj_player.multiplier) + "!";
+            mp.fx_life = 60;
+            mp.fx_rise = 0.5;
+            mp.fx_fade = true;
+        }
         obj_player.mult_timer = 0;
         obj_player.kills++;
         // Killing gang members lowers that gang's respect.
