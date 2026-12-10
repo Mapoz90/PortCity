@@ -294,7 +294,7 @@ if (keyboard_check_pressed(ord("F")) && !mission_on) {
         mission_time = phone.limit;
         if (phone.kind == "hit" && !instance_exists(phone.target)) {
             var fresh = instance_create_layer(phone.x + 300, phone.y + 200, "Instances", obj_pedestrian);
-            if (place_meeting(fresh.x, fresh.y, obj_building)) { fresh.x = phone.x; fresh.y = phone.y + 60; }
+            if (fresh.place_meeting(fresh.x, fresh.y, obj_building)) { fresh.x = phone.x; fresh.y = phone.y + 60; }
             phone.target = fresh;
         }
         if (phone.kind == "hit" && instance_exists(phone.target)) {
