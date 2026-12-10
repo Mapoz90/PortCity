@@ -173,6 +173,14 @@ if (mission_on && mission_kind == "hit") {
         draw_circle(rcx + tdx, rcy + tdy, 4, false);
     }
 }
+if (mission_on && mission_kind == "steal" && instance_exists(steal_target) && !(in_vehicle && current_vehicle == steal_target)) {
+    var sdx = (steal_target.x - px) * rscale;
+    var sdy = (steal_target.y - py) * rscale;
+    var sd = point_distance(0, 0, sdx, sdy);
+    if (sd > rr - 5) { sdx *= (rr - 5) / sd; sdy *= (rr - 5) / sd; }
+    draw_set_color(c_yellow);
+    draw_circle(rcx + sdx, rcy + sdy, 4, true);
+}
 draw_set_color(c_yellow);
 draw_circle(rcx, rcy, 3, false);
 draw_set_color(c_white);
