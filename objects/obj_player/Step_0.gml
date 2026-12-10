@@ -7,7 +7,13 @@ if (scare_timer > 0) scare_timer--;
 if (fire_cd > 0) fire_cd--;
 
 // Wanted decays if you stay quiet
-if (wanted_level > 0) {
+// Police nearby keep the wanted level from dropping.
+var seen = false;
+var sx0 = in_vehicle && instance_exists(current_vehicle) ? current_vehicle.x : x;
+var sy0 = in_vehicle && instance_exists(current_vehicle) ? current_vehicle.y : y;
+with (obj_cop) if (point_distance(x, y, sx0, sy0) < 320) seen = true;
+with (obj_car) if (is_police && point_distance(x, y, sx0, sy0) < 360) seen = true;
+if (wanted_level > 0 && !seen) {
     wanted_cool++;
     if (wanted_cool > 60 * (8 + wanted_level * 4)) {
         wanted_level--;
