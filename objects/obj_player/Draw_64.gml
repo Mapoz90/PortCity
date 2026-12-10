@@ -46,7 +46,7 @@ draw_set_color(make_color_rgb(80, 150, 255));
 draw_text(200, 30, "Est " + string(respect_b));
 draw_set_color(c_yellow);
 draw_text(16, 58, mission_text);
-if (mission_on && (mission_kind == "deliver" || mission_kind == "steal")) draw_text(16, 78, "Porta l'auto al punto giallo");
+if (mission_on && (mission_kind == "deliver" || mission_kind == "steal")) draw_text(110, 78, "Porta l'auto al punto giallo");
 if (mission_on && mission_kind == "survive") draw_text(16, 78, "Resisti  " + string(ceil(max(0, mission_time) / 60)) + "s");
 if (mission_on && mission_kind != "survive" && mission_kind != "frenzy") {
     draw_set_color(mission_time < 60 * 10 ? c_red : c_white);
