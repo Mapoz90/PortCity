@@ -243,6 +243,7 @@ if (abs(vel) > 2) {
     var ped_hit = instance_place(x + lengthdir_x(vel, direction), y + lengthdir_y(vel, direction), obj_pedestrian);
     if (ped_hit != noone) {
         ped_hit.health = 0;
+        if (driven && !audio_is_playing(snd_punch)) audio_play_sound(snd_punch, 3, false);
         var stain = instance_create_layer(ped_hit.x, ped_hit.y, "Instances", obj_fx);
         stain.sprite_index = spr_blood;
         stain.image_angle = irandom(360);
