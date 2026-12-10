@@ -22,6 +22,7 @@ if (health <= 0) {
     var body = instance_create_layer(x, y, "Instances", obj_fx);
     body.sprite_index = sprite_index;
     body.image_index = image_index;
+    body.image_speed = 0;
     body.image_angle = image_angle;
     body.image_blend = merge_color(c_white, c_black, 0.35);
     body.depth = 80;
