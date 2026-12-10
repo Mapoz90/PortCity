@@ -252,6 +252,7 @@ if (is_police && instance_exists(obj_player) && obj_player.wanted_level > 0 && p
 }
 
 // Brake lights: slowing down, reversing, or the handbrake.
+var vel_before = prev_vel;
 braking = (vel < prev_vel - 0.02 && vel > 0) || vel < -0.3 || (driven && keyboard_check(vk_space));
 prev_vel = vel;
 
@@ -272,7 +273,7 @@ if (skid && tyre_smoke_cd <= 0) {
 
 // Exhaust puffs while accelerating.
 if (exhaust_cd > 0) exhaust_cd--;
-if (vel > prev_vel + 0.02 && abs(vel) > 0.5 && exhaust_cd <= 0) {
+if (vel > vel_before + 0.02 && abs(vel) > 0.5 && exhaust_cd <= 0) {
     exhaust_cd = 10;
     var ex = instance_create_layer(x - lengthdir_x(24, image_angle), y - lengthdir_y(24, image_angle), "Instances", obj_fx);
     ex.sprite_index = spr_smoke;
