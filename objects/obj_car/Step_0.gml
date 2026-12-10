@@ -7,6 +7,10 @@ if (health <= 0) {
         obj_player.y = y;
         obj_player.current_vehicle = noone;
     }
+    audio_play_sound(snd_explosion, 5, false);
+    if (instance_exists(obj_player)) obj_player.shake = max(obj_player.shake, 10);
+    if (engine_snd != -1) audio_stop_sound(engine_snd);
+    if (siren_snd != -1) audio_stop_sound(siren_snd);
     var boom = instance_create_layer(x, y, "Instances", obj_fx);
     boom.sprite_index = spr_explosion;
     boom.image_angle = irandom(360);
@@ -101,6 +105,7 @@ if (other != noone && other != id) {
             spark.sprite_index = spr_spark;
             spark.image_angle = irandom(360);
             spark.fx_life = 8;
+            if (!audio_is_playing(snd_crash)) audio_play_sound(snd_crash, 3, false);
         }
         // Ramming someone is a crime.
         if (driven && instance_exists(obj_player)) {
@@ -145,4 +150,40 @@ if (abs(vel) > 2) {
             obj_player.wanted_cool = 0;
         }
     }
+}
+
+// Tyre marks behind the rear wheels while skidding or after a hard hit.
+if (skid && instance_exists(obj_city) && surface_exists(obj_city.skid_surface)) {
+    surface_set_target(obj_city.skid_surface);
+    draw_set_alpha(0.45);
+    draw_set_color(c_black);
+    for (var side = -1; side <= 1; side += 2) {
+        var ox = lengthdir_x(-12, move_dir) + lengthdir_x(7 * side, move_dir + 90);
+        var oy = lengthdir_y(-12, move_dir) + lengthdir_y(7 * side, move_dir + 90);
+        var px0 = prev_mark_x + lengthdir_x(-12, move_dir) + lengthdir_x(7 * side, move_dir + 90);
+        var py0 = prev_mark_y + lengthdir_y(-12, move_dir) + lengthdir_y(7 * side, move_dir + 90);
+        if (point_distance(prev_mark_x, prev_mark_y, x, y) < 40) draw_line_width(px0, py0, x + ox, y + oy, 3);
+    }
+    draw_set_alpha(1);
+    draw_set_color(c_white);
+    surface_reset_target();
+    if (driver != noone && driver == obj_player.id && !audio_is_playing(snd_skid)) audio_play_sound(snd_skid, 2, false);
+}
+prev_mark_x = x;
+prev_mark_y = y;
+
+// Engine sound while the player drives, pitched by speed.
+if (driver != noone && instance_exists(obj_player) && driver == obj_player.id) {
+    if (engine_snd == -1 || !audio_is_playing(engine_snd)) engine_snd = audio_play_sound(snd_engine, 1, true);
+    audio_sound_pitch(engine_snd, 0.7 + min(1.2, abs(vel) * 0.14));
+} else if (engine_snd != -1) {
+    audio_stop_sound(engine_snd);
+    engine_snd = -1;
+}
+// Siren on chasing police cars.
+if (is_police && instance_exists(obj_player) && obj_player.wanted_level > 0 && point_distance(x, y, obj_player.x, obj_player.y) < 900) {
+    if (siren_snd == -1 || !audio_is_playing(siren_snd)) siren_snd = audio_play_sound(snd_siren, 1, true);
+} else if (siren_snd != -1) {
+    audio_stop_sound(siren_snd);
+    siren_snd = -1;
 }

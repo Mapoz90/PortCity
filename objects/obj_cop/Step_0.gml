@@ -47,6 +47,7 @@ if (obj_player.wanted_level >= 3 && dist < 260 && shoot_cd <= 0 && !collision_li
     b.direction = to_player + random_range(-6, 6);
     b.image_angle = b.direction;
     b.owner = id;
+    audio_play_sound(snd_pistol, 4, false);
     b.damage = swat ? 8 : 5;
     b.life = 22;
     shoot_cd = swat ? 14 : 34;

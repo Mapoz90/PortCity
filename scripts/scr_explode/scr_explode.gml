@@ -1,6 +1,7 @@
 /// @function scr_explode(x, y, radius)
 /// Explosion: visual, damages pedestrians, cars and the player nearby.
 function scr_explode(_x, _y, _r) {
+    audio_play_sound(snd_explosion, 5, false);
     var boom = instance_create_layer(_x, _y, "Instances", obj_fx);
     boom.sprite_index = spr_explosion;
     boom.image_angle = irandom(360);

@@ -187,3 +187,10 @@ if (!surface_exists(city_surface)) {
     surface_reset_target();
 }
 draw_surface(city_surface, 0, 0);
+if (!surface_exists(skid_surface)) {
+    skid_surface = surface_create(room_width, room_height);
+    surface_set_target(skid_surface);
+    draw_clear_alpha(c_black, 0);
+    surface_reset_target();
+}
+draw_surface(skid_surface, 0, 0);

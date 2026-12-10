@@ -18,3 +18,7 @@ smoke_cd = 0;
 hit_cd = 0;
 panic = 0;
 skid = 0;
+prev_mark_x = x;
+prev_mark_y = y;
+engine_snd = -1;
+siren_snd = -1;

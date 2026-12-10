@@ -61,6 +61,7 @@ if (!in_vehicle) {
     if (punch_cd > 0) punch_cd--;
     if (keyboard_check_pressed(vk_control) && punch_cd <= 0) {
         punch_cd = 20;
+        audio_play_sound(snd_punch, 4, false);
         var aim = point_direction(x, y, mouse_x, mouse_y);
         var best = noone;
         var best_d = 40;
@@ -164,6 +165,11 @@ if (!in_vehicle) {
                 fire_cd = 8;
             }
         }
+        if (weapon == "shotgun") audio_play_sound(snd_shotgun, 4, false);
+        else if (weapon == "flame") { if (!audio_is_playing(snd_flame)) audio_play_sound(snd_flame, 4, false); }
+        else if (weapon == "rocket") audio_play_sound(snd_smg, 4, false);
+        else if (weapon == "smg") audio_play_sound(snd_smg, 4, false);
+        else audio_play_sound(snd_pistol, 4, false);
         // Muzzle flash and a casing.
         var flash = instance_create_layer(mx, my, "Instances", obj_fx);
         flash.sprite_index = (weapon == "flame") ? spr_fire : spr_spark;

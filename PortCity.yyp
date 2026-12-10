@@ -19,6 +19,14 @@
   "Folders":[
     {
       "$GMFolder":"",
+      "%Name":"Sounds",
+      "folderPath":"folders/Sounds.yy",
+      "name":"Sounds",
+      "resourceType":"GMFolder",
+      "resourceVersion":"2.0",
+    },
+    {
+      "$GMFolder":"",
       "%Name":"Sprites",
       "folderPath":"folders/Sprites.yy",
       "name":"Sprites",
@@ -59,6 +67,78 @@
   },
   "name":"PortCity",
   "resources":[
+    {
+      "id":{
+        "name":"snd_crash",
+        "path":"sounds/snd_crash/snd_crash.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"snd_engine",
+        "path":"sounds/snd_engine/snd_engine.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"snd_explosion",
+        "path":"sounds/snd_explosion/snd_explosion.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"snd_flame",
+        "path":"sounds/snd_flame/snd_flame.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"snd_horn",
+        "path":"sounds/snd_horn/snd_horn.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"snd_pickup",
+        "path":"sounds/snd_pickup/snd_pickup.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"snd_pistol",
+        "path":"sounds/snd_pistol/snd_pistol.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"snd_punch",
+        "path":"sounds/snd_punch/snd_punch.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"snd_shotgun",
+        "path":"sounds/snd_shotgun/snd_shotgun.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"snd_siren",
+        "path":"sounds/snd_siren/snd_siren.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"snd_skid",
+        "path":"sounds/snd_skid/snd_skid.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"snd_smg",
+        "path":"sounds/snd_smg/snd_smg.yy",
+      },
+    },
     {
       "id":{
         "name":"obj_barrier",

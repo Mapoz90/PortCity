@@ -7,6 +7,7 @@ if (obj_player.in_vehicle && instance_exists(obj_player.current_vehicle)) {
     py = obj_player.current_vehicle.y;
 }
 if (point_distance(x, y, px, py) < 26) {
+    audio_play_sound(snd_pickup, 4, false);
     with (obj_player) {
         switch (other.weapon) {
             case "pistol": ammo_pistol += 24; break;
