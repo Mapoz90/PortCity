@@ -56,6 +56,8 @@ if (!in_vehicle) {
             }
             car.ai = false;
             car.vel = 0;
+            radio_text = choose("Radio K-DST", "Futuro FM", "Porto Beats", "Head Radio", "Lo-Fi Docks") ;
+            radio_timer = 150;
             visible = false;
         }
     }
@@ -271,6 +273,7 @@ if (mission_on) {
             if (mission_kind == "frenzy") pay = 1000;
             if (mission_kind == "steal") pay = 700;
             cash += pay * multiplier;
+            pay = pay * multiplier;
             if (mission_gang == "west") { respect_a = min(100, respect_a + 12); respect_b = max(-100, respect_b - 6); }
             if (mission_gang == "east") { respect_b = min(100, respect_b + 12); respect_a = max(-100, respect_a - 6); }
             if (mission_gang == "centre") { respect_c = min(100, respect_c + 12); }
@@ -432,3 +435,5 @@ if (dname != district) {
     district_timer = 150;
 }
 if (district_timer > 0) district_timer--;
+
+if (radio_timer > 0) radio_timer--;

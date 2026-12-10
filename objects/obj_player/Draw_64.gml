@@ -144,6 +144,13 @@ if (district_timer > 0 && !game_over) {
     draw_text_transformed(gw / 2, gh - 114, district, 2, 2, 0);
     draw_set_alpha(1);
 }
+if (radio_timer > 0 && in_vehicle && !game_over) {
+    draw_set_halign(fa_right);
+    draw_set_alpha(min(1, radio_timer / 30));
+    draw_set_color(c_yellow);
+    draw_text_transformed(gw - 16, 150, radio_text, 1.3, 1.3, 0);
+    draw_set_alpha(1);
+}
 if (game_over) {
     draw_set_halign(fa_center);
     draw_set_color(c_red);
