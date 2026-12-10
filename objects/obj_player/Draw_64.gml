@@ -320,3 +320,18 @@ if (boom_flash > 0) {
     draw_rectangle(0, 0, display_get_gui_width(), display_get_gui_height(), false);
     draw_set_alpha(1);
 }
+
+// Grey overlay and message while dead or arrested, before respawning.
+if (!alive && !game_over) {
+    draw_set_alpha(0.35);
+    draw_set_color(c_black);
+    draw_rectangle(0, 0, display_get_gui_width(), display_get_gui_height(), false);
+    draw_set_alpha(1);
+    draw_set_halign(fa_center);
+    draw_set_color(c_black);
+    draw_text_transformed(gw / 2 + 2, gh / 2 - 28, "SEI A TERRA", 3, 3, 0);
+    draw_set_color(make_color_rgb(230, 60, 50));
+    draw_text_transformed(gw / 2, gh / 2 - 30, "SEI A TERRA", 3, 3, 0);
+    draw_set_halign(fa_left);
+    draw_set_color(c_white);
+}
