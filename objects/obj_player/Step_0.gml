@@ -171,7 +171,7 @@ if (!in_vehicle) {
         for (var k = 1; k <= 5; k++) {
             var cand = order[(idx + k) mod 5];
             var owned = (cand == "pistol") || (cand == "smg" && have_smg) || (cand == "shotgun" && have_shotgun) || (cand == "flame" && have_flame) || (cand == "rocket" && have_rocket);
-            if (owned) { weapon = cand; break; }
+            if (owned) { if (cand != weapon) { var wsnd = audio_play_sound(snd_pickup, 2, false); audio_sound_pitch(wsnd, 1.5); } weapon = cand; break; }
         }
     }
     // Number keys 1-5 pick a weapon directly, if you own it.
@@ -185,6 +185,7 @@ if (!in_vehicle) {
         var keys = ["pistol", "smg", "shotgun", "flame", "rocket"];
         var want = keys[pick];
         var owns = (want == "pistol") || (want == "smg" && have_smg) || (want == "shotgun" && have_shotgun) || (want == "flame" && have_flame) || (want == "rocket" && have_rocket);
+        if (owns && want != weapon) { var ksnd = audio_play_sound(snd_pickup, 2, false); audio_sound_pitch(ksnd, 1.5); }
         if (owns) weapon = want;
     }
     // Out of ammo: fall back to the pistol.
