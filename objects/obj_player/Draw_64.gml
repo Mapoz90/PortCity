@@ -192,6 +192,11 @@ if (radio_timer > 0 && in_vehicle && !game_over) {
     draw_text_transformed(gw - 16, 222, radio_text, 1.3, 1.3, 0);
     draw_set_alpha(1);
 }
+if (in_vehicle && instance_exists(current_vehicle) && current_vehicle.burning > 0 && !game_over) {
+    draw_set_halign(fa_center);
+    draw_set_color((current_time div 200) mod 2 == 0 ? c_red : c_orange);
+    draw_text_transformed(gw / 2, 120, "L'auto sta per esplodere! Esci!", 1.5, 1.5, 0);
+}
 if (game_over) {
     draw_set_halign(fa_center);
     draw_set_color(c_red);
