@@ -13,5 +13,8 @@ draw_self();
 if (mission_on && (mission_kind == "deliver" || mission_kind == "steal")) {
     draw_set_color(c_yellow);
     draw_circle(mission_x, mission_y, 28, true);
+    draw_set_alpha(0.18 + 0.1 * sin(current_time / 180));
+    draw_circle(mission_x, mission_y, 28, false);
+    draw_set_alpha(1);
     draw_line_width(x, y, mission_x, mission_y, 1);
 }
