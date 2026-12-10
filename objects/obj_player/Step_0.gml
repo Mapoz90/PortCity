@@ -375,6 +375,7 @@ if (armor > 0 && health < prev_health) {
     var absorbed = min(armor, lost * 0.5);
     armor -= absorbed;
     health += absorbed;
+    if (armor <= 0 && !mission_on) mission_text = "Giubbotto distrutto!";
 }
 
 if (mission_on) {
