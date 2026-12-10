@@ -400,8 +400,18 @@ if (mission_on) {
             pay_pop.fx_life = 70;
             pay_pop.fx_rise = 0.5;
             pay_pop.fx_fade = true;
+            var rep_pop = instance_create_layer(px, py - 40, "Instances", obj_fx);
+            rep_pop.fx_text = "Rispetto +12";
+            rep_pop.fx_life = 80;
+            rep_pop.fx_rise = 0.4;
+            rep_pop.fx_fade = true;
             audio_play_sound(snd_pickup, 4, false);
         } else {
+            var fail_pop = instance_create_layer(px, py - 30, "Instances", obj_fx);
+            fail_pop.fx_text = "Rispetto -8";
+            fail_pop.fx_life = 80;
+            fail_pop.fx_rise = 0.4;
+            fail_pop.fx_fade = true;
             if (mission_gang == "west") respect_a = max(-100, respect_a - 8);
             if (mission_gang == "east") respect_b = max(-100, respect_b - 8);
             if (mission_gang == "centre") respect_c = max(-100, respect_c - 8);
