@@ -33,3 +33,20 @@ if (litter_cd <= 0) {
     litter.fx_fade = true;
     litter.depth = 75;
 }
+
+// Rain splashes on the ground.
+if (instance_exists(obj_player) && obj_player.raining && irandom(1) == 0) {
+    var cam = view_camera[0];
+    var rx = camera_get_view_x(cam) + irandom(camera_get_view_width(cam));
+    var ry = camera_get_view_y(cam) + irandom(camera_get_view_height(cam));
+    var splash = instance_create_layer(rx, ry, "Instances", obj_fx);
+    splash.sprite_index = spr_spark;
+    splash.image_blend = make_color_rgb(180, 200, 230);
+    splash.image_xscale = 0.25;
+    splash.image_yscale = 0.25;
+    splash.image_alpha = 0.6;
+    splash.fx_life = 8;
+    splash.fx_grow = 0.06;
+    splash.fx_fade = true;
+    splash.depth = 75;
+}
