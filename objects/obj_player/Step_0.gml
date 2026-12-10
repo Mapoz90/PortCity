@@ -361,6 +361,8 @@ if (mission_on) {
             if (mission_kind == "survive") pay = 400;
             if (mission_kind == "frenzy") pay = 1000;
             if (mission_kind == "steal") pay = 700;
+            var bonus_rep = (mission_gang == "west") ? respect_a : ((mission_gang == "centre") ? respect_c : respect_b);
+            if (bonus_rep >= 50) pay = round(pay * 1.5);
             cash += pay * multiplier;
             pay = pay * multiplier;
             if (mission_gang == "west") { respect_a = min(100, respect_a + 12); respect_b = max(-100, respect_b - 6); }
