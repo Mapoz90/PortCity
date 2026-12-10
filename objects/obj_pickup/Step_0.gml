@@ -50,6 +50,16 @@ if (point_distance(x, y, px, py) < 26) {
         instance_destroy();
         exit;
     }
+    if (weapon != "cash" && weapon != "bribe") {
+        var names = { pistol: "Munizioni pistola", smg: "Mitraglietta", shotgun: "Fucile", flame: "Lanciafiamme", rocket: "Lanciarazzi", health: "Salute +50", armor: "Giubbotto", repair: "Auto riparata" };
+        if (variable_struct_exists(names, weapon)) {
+            var np = instance_create_layer(x, y - 16, "Instances", obj_fx);
+            np.fx_text = variable_struct_get(names, weapon);
+            np.fx_life = 50;
+            np.fx_rise = 0.6;
+            np.fx_fade = true;
+        }
+    }
     if (is_drop) { instance_destroy(); exit; }
     taken = true;
     visible = false;
