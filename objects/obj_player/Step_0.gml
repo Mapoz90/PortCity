@@ -426,7 +426,19 @@ if (shake > 0) {
     shx = random_range(-shake, shake) * 0.5;
     shy = random_range(-shake, shake) * 0.5;
 }
-camera_set_view_pos(view_camera[0], px - camera_get_view_width(view_camera[0]) / 2 + shx, py - camera_get_view_height(view_camera[0]) / 2 + shy);
+// Camera looks ahead: toward the mouse on foot, along the road while driving fast.
+var lead_x = 0;
+var lead_y = 0;
+if (in_vehicle && instance_exists(current_vehicle)) {
+    lead_x = lengthdir_x(current_vehicle.vel * 22, current_vehicle.direction);
+    lead_y = lengthdir_y(current_vehicle.vel * 22, current_vehicle.direction);
+} else {
+    lead_x = clamp((mouse_x - px) * 0.25, -140, 140);
+    lead_y = clamp((mouse_y - py) * 0.25, -110, 110);
+}
+cam_lead_x += (lead_x - cam_lead_x) * 0.08;
+cam_lead_y += (lead_y - cam_lead_y) * 0.08;
+camera_set_view_pos(view_camera[0], px + cam_lead_x - camera_get_view_width(view_camera[0]) / 2 + shx, py + cam_lead_y - camera_get_view_height(view_camera[0]) / 2 + shy);
 
 // Walk animation only while walking on foot.
 image_speed = (!in_vehicle && point_distance(prev_x, prev_y, x, y) > 0.1) ? 1 : 0;

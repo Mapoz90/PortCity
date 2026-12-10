@@ -64,3 +64,5 @@ prev_wanted = 0;
 wanted_flash = 0;
 prev_health = health;
 hurt_flash = 0;
+cam_lead_x = 0;
+cam_lead_y = 0;
