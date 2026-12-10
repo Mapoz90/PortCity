@@ -18,3 +18,13 @@ if (instance_exists(obj_player) && obj_player.raining) {
     draw_circle(x, y - 2, 9, true);
     draw_set_color(c_white);
 }
+
+// Hostile gang members (respect -50 or worse) carry a small red mark.
+if (instance_exists(obj_player)) {
+    var hrep = (gang == "west") ? obj_player.respect_a : ((gang == "centre") ? obj_player.respect_c : obj_player.respect_b);
+    if (hrep <= -50 && !is_target) {
+        draw_set_color(make_color_rgb(230, 40, 40));
+        draw_circle(x, y - 18, 2.5, false);
+        draw_set_color(c_white);
+    }
+}
