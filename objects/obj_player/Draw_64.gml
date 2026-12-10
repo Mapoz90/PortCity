@@ -68,6 +68,12 @@ if (armor > 0) {
 draw_set_color(c_orange);
 draw_text(gw - 16, 66, "x" + string(multiplier));
 draw_set_color(c_white);
+// Time left before the multiplier resets.
+if (multiplier > 1) {
+    draw_set_color(c_orange);
+    draw_rectangle(gw - 46, 82, gw - 46 + 30 * (1 - mult_timer / 600), 84, false);
+    draw_set_color(c_white);
+}
 draw_text(gw - 70, 66, "Uccisi " + string(kills));
 var wname = "Pistola";
 if (weapon == "smg") wname = "Mitraglietta";
