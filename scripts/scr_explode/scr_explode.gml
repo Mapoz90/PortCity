@@ -1,6 +1,18 @@
 /// @function scr_explode(x, y, radius)
 /// Explosion: visual, damages pedestrians, cars and the player nearby.
 function scr_explode(_x, _y, _r) {
+    // Scorch mark left on the road.
+    if (instance_exists(obj_city) && surface_exists(obj_city.skid_surface)) {
+        surface_set_target(obj_city.skid_surface);
+        draw_set_alpha(0.55);
+        draw_set_color(make_color_rgb(18, 16, 15));
+        draw_circle(_x, _y, 26, false);
+        draw_set_alpha(0.35);
+        draw_circle(_x, _y, 36, false);
+        draw_set_alpha(1);
+        draw_set_color(c_white);
+        surface_reset_target();
+    }
     audio_play_sound(snd_explosion, 5, false);
     for (var db = 0; db < 7; db++) {
         var bit = instance_create_layer(_x, _y, "Instances", obj_fx);

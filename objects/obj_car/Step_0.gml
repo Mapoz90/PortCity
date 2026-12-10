@@ -11,6 +11,18 @@ if (health <= 0) {
     if (instance_exists(obj_player)) obj_player.shake = max(obj_player.shake, 10);
     if (engine_snd != -1) audio_stop_sound(engine_snd);
     if (siren_snd != -1) audio_stop_sound(siren_snd);
+    // Scorch mark left on the road.
+    if (instance_exists(obj_city) && surface_exists(obj_city.skid_surface)) {
+        surface_set_target(obj_city.skid_surface);
+        draw_set_alpha(0.55);
+        draw_set_color(make_color_rgb(18, 16, 15));
+        draw_circle(x, y, 26, false);
+        draw_set_alpha(0.35);
+        draw_circle(x, y, 36, false);
+        draw_set_alpha(1);
+        draw_set_color(c_white);
+        surface_reset_target();
+    }
     // Debris and flames thrown out by the blast.
     for (var db = 0; db < 7; db++) {
         var bit = instance_create_layer(x, y, "Instances", obj_fx);
