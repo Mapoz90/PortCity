@@ -81,3 +81,10 @@ jobs_done = 0;
 dry_cd = 0;
 prev_cash = cash;
 cash_flash = 0;
+best_cash = 0;
+if (file_exists("portcity_best.ini")) {
+    ini_open("portcity_best.ini");
+    best_cash = ini_read_real("record", "cash", 0);
+    ini_close();
+}
+best_saved = false;

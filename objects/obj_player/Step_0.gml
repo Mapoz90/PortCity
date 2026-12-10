@@ -713,3 +713,11 @@ if (!in_vehicle && alive && keyboard_check(vk_shift) && (keyboard_check(vk_left)
 // Flash the money counter when cash changes.
 if (cash != prev_cash) { cash_flash = 20; prev_cash = cash; }
 if (cash_flash > 0) cash_flash--;
+
+// Save the best amount of money reached.
+if (cash > best_cash) {
+    best_cash = cash;
+    ini_open("portcity_best.ini");
+    ini_write_real("record", "cash", best_cash);
+    ini_close();
+}

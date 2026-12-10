@@ -298,6 +298,7 @@ if (game_over) {
     draw_set_color(c_white);
     draw_text_transformed(gw / 2, gh / 2 + 20, "Uccisioni: " + string(kills) + "    Soldi: $" + string(cash) + "    Lavori: " + string(jobs_done), 1.4, 1.4, 0);
     draw_text_transformed(gw / 2, gh / 2 + 50, "Premi R per ricominciare", 1.4, 1.4, 0);
+    draw_text(gw / 2, gh / 2 + 78, "Record: $" + string(best_cash));
 }
 draw_set_halign(fa_left);
 draw_set_color(c_white);
