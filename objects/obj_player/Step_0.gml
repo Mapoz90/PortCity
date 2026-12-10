@@ -439,3 +439,17 @@ if (dname != district) {
 if (district_timer > 0) district_timer--;
 
 if (radio_timer > 0) radio_timer--;
+
+rain_timer--;
+if (rain_timer <= 0) {
+    raining = !raining;
+    rain_timer = raining ? 60 * irandom_range(20, 40) : 60 * irandom_range(40, 80);
+}
+if (raining) {
+    for (var i = 0; i < array_length(rain_drops); i++) {
+        rain_drops[i][0] -= 2;
+        rain_drops[i][1] += rain_drops[i][2];
+        if (rain_drops[i][1] > 720) { rain_drops[i][1] = -10; rain_drops[i][0] = irandom(1280); }
+        if (rain_drops[i][0] < 0) rain_drops[i][0] += 1280;
+    }
+}

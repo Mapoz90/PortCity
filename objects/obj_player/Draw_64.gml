@@ -1,3 +1,14 @@
+if (raining) {
+    draw_set_alpha(0.12);
+    draw_set_color(make_color_rgb(40, 60, 90));
+    draw_rectangle(0, 0, display_get_gui_width(), display_get_gui_height(), false);
+    draw_set_alpha(0.45);
+    draw_set_color(make_color_rgb(190, 210, 235));
+    for (var i = 0; i < array_length(rain_drops); i++) {
+        draw_line_width(rain_drops[i][0], rain_drops[i][1], rain_drops[i][0] - 2, rain_drops[i][1] + 9, 1);
+    }
+    draw_set_alpha(1);
+}
 var gw = display_get_gui_width();
 var gh = display_get_gui_height();
 var px = in_vehicle && instance_exists(current_vehicle) ? current_vehicle.x : x;
