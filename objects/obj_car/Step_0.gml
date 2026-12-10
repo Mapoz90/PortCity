@@ -50,6 +50,7 @@ if (health <= 0) {
     // The blast hurts people, officers and other cars nearby.
     var ex = x, ey = y;
     with (obj_pedestrian) if (point_distance(x, y, ex, ey) < 70) health -= 80;
+    with (obj_pedestrian) if (point_distance(x, y, ex, ey) >= 70 && point_distance(x, y, ex, ey) < 280) scared = max(scared, 150);
     with (obj_cop) if (point_distance(x, y, ex, ey) < 70) health -= 80;
     with (obj_car) if (id != other.id && point_distance(x, y, ex, ey) < 80) health -= 50;
     if (instance_exists(obj_player) && !obj_player.in_vehicle && point_distance(obj_player.x, obj_player.y, x, y) < 70 && !(driver == obj_player.id)) {
