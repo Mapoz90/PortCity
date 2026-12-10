@@ -8,3 +8,13 @@ if (is_target) {
     draw_triangle(x - 6, bob_y - 8, x + 6, bob_y - 8, x, bob_y, false);
     draw_set_color(c_white);
 }
+
+// Umbrella while it rains.
+if (instance_exists(obj_player) && obj_player.raining) {
+    var ucol = choose_col;
+    draw_set_color(ucol);
+    draw_circle(x, y - 2, 9, false);
+    draw_set_color(c_black);
+    draw_circle(x, y - 2, 9, true);
+    draw_set_color(c_white);
+}
