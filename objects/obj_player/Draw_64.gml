@@ -54,6 +54,19 @@ if (mission_on && mission_kind != "survive" && mission_kind != "frenzy") {
 }
 
 // Top right: money, lives, multiplier, weapon, wanted stars.
+// Clock: a full day and night cycle takes four minutes, starting at noon.
+var clock_min = floor(((day_time / (60 * 240)) * 24 * 60 + 12 * 60)) mod (24 * 60);
+var clock_h = clock_min div 60;
+var clock_m = (clock_min mod 60) div 10 * 10;
+var clock_text = (clock_h < 10 ? "0" : "") + string(clock_h) + ":" + (clock_m < 10 ? "0" : "") + string(clock_m);
+draw_set_halign(fa_center);
+draw_set_alpha(0.6);
+draw_set_color(c_black);
+draw_rectangle(gw / 2 - 34, 8, gw / 2 + 34, 30, false);
+draw_set_alpha(1);
+draw_set_color(c_white);
+draw_text(gw / 2, 11, clock_text);
+
 draw_set_halign(fa_right);
 draw_set_color(c_lime);
 draw_text_transformed(gw - 16, 12, "$" + string_replace_all(string_format(max(0, cash), 8, 0), " ", "0"), 1.6, 1.6, 0);
