@@ -71,7 +71,7 @@ draw_set_color(c_white);
 // Time left before the multiplier resets.
 if (multiplier > 1) {
     draw_set_color(c_orange);
-    draw_rectangle(gw - 46, 82, gw - 46 + 30 * (1 - mult_timer / 600), 84, false);
+    draw_rectangle(gw - 76, 72, gw - 76 + 30 * (1 - mult_timer / 600), 74, false);
     draw_set_color(c_white);
 }
 draw_text(gw - 70, 66, "Uccisi " + string(kills));
