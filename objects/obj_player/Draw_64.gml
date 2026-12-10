@@ -146,7 +146,11 @@ for (var d = 0; d < array_length(dots); d++) {
         if (point_distance(0, 0, dx, dy) > rr - 3) continue;
         var col = dots[d][1];
         if (obj == obj_car && inst.is_police) col = (current_time div 200) mod 2 == 0 ? c_red : c_blue;
-        if (obj == obj_phone && inst.used) col = c_gray;
+        if (obj == obj_phone) {
+            if (inst.gang == "east") col = make_color_rgb(80, 150, 255);
+            if (inst.gang == "centre") col = make_color_rgb(230, 90, 220);
+            if (inst.used) col = c_gray;
+        }
         if (obj == obj_pedestrian && inst.is_target) col = c_red;
         draw_set_color(col);
         draw_circle(rcx + dx, rcy + dy, dots[d][2], false);
