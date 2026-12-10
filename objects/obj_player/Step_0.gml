@@ -298,6 +298,8 @@ if (!in_vehicle) {
         for (var st = 0; st < 5; st++) if (stations[st] == radio_text) si = st;
         radio_text = stations[(si + 1) mod 5];
         radio_timer = 150;
+        var click = audio_play_sound(snd_pickup, 2, false);
+        audio_sound_pitch(click, 2.4);
     }
     if (keyboard_check_pressed(vk_enter) && instance_exists(current_vehicle)) {
         var leave = current_vehicle;
