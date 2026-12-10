@@ -55,3 +55,25 @@ if (sign_text != "") {
     draw_set_color(c_white);
     draw_set_alpha(1);
 }
+
+// Blinking red warning light on some rooftops at night.
+if (roof_seed mod 4 == 1 && instance_exists(obj_player)) {
+    var phase = obj_player.day_time / (60 * 240);
+    var dark = clamp((0.5 - 0.5 * cos(phase * 2 * pi)) * 1.3 - 0.25, 0, 0.55);
+    if (dark > 0.1) {
+        var lx = x - sprite_width * 0.42;
+        var ly = y + sprite_height * 0.4;
+        var lit = ((current_time div 600) + roof_seed) mod 2 == 0;
+        draw_set_color(lit ? c_red : make_color_rgb(80, 20, 20));
+        draw_circle(lx, ly, 3, false);
+        if (lit) {
+            gpu_set_blendmode(bm_add);
+            draw_set_alpha(dark * 0.6);
+            draw_set_color(c_red);
+            draw_circle(lx, ly, 12, false);
+            draw_set_alpha(1);
+            gpu_set_blendmode(bm_normal);
+        }
+        draw_set_color(c_white);
+    }
+}
