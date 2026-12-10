@@ -148,6 +148,27 @@ if (!surface_exists(city_surface)) {
         draw_circle(mx, my, 6, true);
     }
 
+    // Puddles on the roads.
+    var puddle = make_color_rgb(70, 84, 104);
+    for (var q = 0; q < 70; q++) {
+        var qx = (q * 457) mod room_width;
+        var qy = (q * 811 + 130) mod room_height;
+        var on_v = false;
+        var on_h = false;
+        for (var n = 0; n < 6; n++) {
+            if (abs(qx - (45 + n * stride)) < 70) on_v = true;
+            if (abs(qy - (511 + n * stride)) < 70) on_h = true;
+        }
+        if (!on_v && !on_h) continue;
+        draw_set_alpha(0.45);
+        draw_set_color(puddle);
+        draw_ellipse(qx - 14 - (q mod 9), qy - 7, qx + 14 + (q mod 9), qy + 7, false);
+        draw_set_alpha(0.35);
+        draw_set_color(make_color_rgb(150, 170, 190));
+        draw_ellipse(qx - 6, qy - 3, qx + 2, qy, false);
+        draw_set_alpha(1);
+    }
+
     // Street props on the sidewalks: lamps at corners, dumpsters, hydrants, benches, crates.
     var props = [];
     for (var c = 0; c < cols; c++) {
