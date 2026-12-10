@@ -90,8 +90,11 @@ if (flee && instance_exists(obj_player)) {
 }
 
 image_angle = direction;
-var nx = x + lengthdir_x(flee ? 1.6 : walk, direction);
-var ny = y + lengthdir_y(flee ? 1.6 : walk, direction);
+// Pedestrians hurry a little in the rain.
+var pace = walk;
+if (!flee && instance_exists(obj_player) && obj_player.raining) pace = walk * 1.35;
+var nx = x + lengthdir_x(flee ? 1.6 : pace, direction);
+var ny = y + lengthdir_y(flee ? 1.6 : pace, direction);
 if (!place_meeting(nx, ny, obj_building)) {
     x = nx;
     y = ny;
