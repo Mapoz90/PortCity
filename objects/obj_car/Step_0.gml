@@ -257,6 +257,18 @@ if (abs(vel) > 2) {
     }
 }
 
+// Run over officers at speed.
+if (abs(vel) > 2) {
+    var cop_run = instance_place(x + lengthdir_x(vel, direction), y + lengthdir_y(vel, direction), obj_cop);
+    if (cop_run != noone) {
+        cop_run.health = 0;
+        if (driven && instance_exists(obj_player)) {
+            obj_player.wanted_level = min(6, obj_player.wanted_level + 2);
+            obj_player.wanted_cool = 0;
+        }
+    }
+}
+
 // Tyre marks behind the rear wheels while skidding or after a hard hit.
 if (skid && instance_exists(obj_city) && surface_exists(obj_city.skid_surface)) {
     surface_set_target(obj_city.skid_surface);
