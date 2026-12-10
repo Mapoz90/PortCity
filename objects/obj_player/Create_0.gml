@@ -76,3 +76,4 @@ boom_flash = 0;
 paused = false;
 muted = false;
 audio_master_gain(1);
+swat_seen = false;

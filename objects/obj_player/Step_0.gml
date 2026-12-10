@@ -32,6 +32,7 @@ if (scare_timer > 0) scare_timer--;
 if (fire_cd > 0) fire_cd--;
 
 // Wanted decays if you stay quiet
+if (wanted_level < 5) swat_seen = false;
 // Police nearby keep the wanted level from dropping.
 var seen = false;
 var sx0 = in_vehicle && instance_exists(current_vehicle) ? current_vehicle.x : x;
@@ -550,6 +551,7 @@ if (wanted_level > 0 && alive) {
                 cop.max_speed = 7;
                 cop.health = 160;
                 cop.max_health = 160;
+                if (!swat_seen && !mission_on) { mission_text = "Arriva la SWAT!"; swat_seen = true; }
             }
             cop.image_angle = point_direction(sx, sy, x, y);
         }
