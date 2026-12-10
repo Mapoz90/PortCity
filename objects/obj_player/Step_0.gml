@@ -427,7 +427,14 @@ if (multiplier > 1) {
 }
 
 // Horn (H) while driving.
-if (in_vehicle && keyboard_check_pressed(ord("H"))) audio_play_sound(snd_horn, 3, false);
+if (in_vehicle && keyboard_check_pressed(ord("H"))) {
+    audio_play_sound(snd_horn, 3, false);
+    // Nearby pedestrians and traffic react to the horn.
+    var hx = in_vehicle && instance_exists(current_vehicle) ? current_vehicle.x : x;
+    var hy = in_vehicle && instance_exists(current_vehicle) ? current_vehicle.y : y;
+    with (obj_pedestrian) if (point_distance(x, y, hx, hy) < 160) scared = max(scared, 60);
+    with (obj_car) if (ai && point_distance(x, y, hx, hy) < 140) panic = max(panic, 60);
+}
 
 // District name banner when the player crosses into another district.
 var dpx = in_vehicle && instance_exists(current_vehicle) ? current_vehicle.x : x;
