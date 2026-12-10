@@ -18,6 +18,15 @@ if (health <= 0) {
         drop.sprite_index = spr_pick_cash;
         drop.cash_value = 10 * (instance_exists(obj_player) ? obj_player.multiplier : 1);
     }
+    // Leave the body on the ground for a while.
+    var body = instance_create_layer(x, y, "Instances", obj_fx);
+    body.sprite_index = sprite_index;
+    body.image_index = image_index;
+    body.image_angle = image_angle;
+    body.image_blend = merge_color(c_white, c_black, 0.35);
+    body.depth = 80;
+    body.fx_life = 60 * 10;
+    body.fx_fade = true;
     instance_destroy();
     exit;
 }
