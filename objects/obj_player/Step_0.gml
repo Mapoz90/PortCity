@@ -33,8 +33,10 @@ if (!in_vehicle) {
         var dir = point_direction(0, 0, h, v);
         image_angle = dir;
         direction = dir;
-        nx = x + lengthdir_x(move_speed, dir);
-        ny = y + lengthdir_y(move_speed, dir);
+        // Shift: sprint.
+        var spd = keyboard_check(vk_shift) ? move_speed * 1.7 : move_speed;
+        nx = x + lengthdir_x(spd, dir);
+        ny = y + lengthdir_y(spd, dir);
     }
     if (!place_meeting(nx, y, obj_building)) x = nx;
     if (!place_meeting(x, ny, obj_building)) y = ny;
