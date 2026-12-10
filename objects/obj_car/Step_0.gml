@@ -338,7 +338,7 @@ if (abs(vel) > 1.5 && instance_exists(obj_player) && obj_player.alive && !obj_pl
     var kdir = point_direction(x, y, obj_player.x, obj_player.y);
     var kx = obj_player.x + lengthdir_x(18, kdir);
     var ky = obj_player.y + lengthdir_y(18, kdir);
-    if (!place_meeting(kx, ky, obj_building)) {
+    if (!obj_player.place_meeting(kx, ky, obj_building)) {
         obj_player.x = kx;
         obj_player.y = ky;
     }
