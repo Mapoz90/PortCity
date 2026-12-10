@@ -226,6 +226,10 @@ if (keyboard_check_pressed(ord("F")) && !mission_on) {
             phone.target.image_blend = c_red;
         }
         if (phone.kind == "frenzy") frenzy_left = phone.frenzy_count;
+        if (phone.kind == "survive") {
+            wanted_level = max(wanted_level, 3);
+            wanted_cool = 0;
+        }
         if (phone.kind == "steal") {
             // Mark the nearest traffic car: get in it and bring it to the goal.
             var loot = noone;
@@ -264,6 +268,7 @@ if (mission_on) {
         if (!instance_exists(steal_target)) failed = true;
     }
     if (mission_kind == "survive") {
+        if (wanted_level < 2) { wanted_level = 2; wanted_cool = 0; }
         if (health <= 0) failed = true;
         else if (mission_time <= 0) done = true;
     }
