@@ -1,6 +1,6 @@
 if (!visible) exit;
 draw_self();
-if (mission_on && mission_kind == "deliver") {
+if (mission_on && (mission_kind == "deliver" || mission_kind == "steal")) {
     draw_set_color(c_yellow);
     draw_circle(mission_x, mission_y, 28, true);
     draw_line_width(x, y, mission_x, mission_y, 1);

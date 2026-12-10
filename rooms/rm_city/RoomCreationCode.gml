@@ -94,10 +94,13 @@ for (var n = 0; n < 28; n++) {
 var phones = [
     {xx: origin + 0 * stride - 70, yy: origin + 240, kind: "deliver", gang: "west", text: "Ovest: ruba un'auto e portala al punto giallo.", gx: origin + 4 * stride - 40, gy: origin + 3 * stride + 250, limit: 60 * 50},
     {xx: origin + 4 * stride - 70, yy: origin + 2 * stride + 240, kind: "hit", gang: "east", text: "Est: elimina il bersaglio rosso.", gx: 0, gy: 0, limit: 60 * 40},
-    {xx: origin + 2 * stride - 70, yy: origin + 4 * stride + 40, kind: "survive", gang: "west", text: "Ovest: resta vivo mentre la polizia ti cerca.", gx: 0, gy: 0, limit: 60 * 25}
+    {xx: origin + 2 * stride - 70, yy: origin + 4 * stride + 40, kind: "survive", gang: "west", text: "Ovest: resta vivo mentre la polizia ti cerca.", gx: 0, gy: 0, limit: 60 * 25},
+    {xx: origin + 2 * stride - 70, yy: origin + 1 * stride + 240, kind: "frenzy", gang: "centre", text: "Centro: Kill Frenzy! Elimina 10 persone prima dello scadere.", gx: 0, gy: 0, limit: 60 * 45},
+    {xx: origin + 3 * stride - 70, yy: origin + 3 * stride + 240, kind: "steal", gang: "centre", text: "Centro: ruba l'auto gialla e portala al punto.", gx: origin + 0 * stride + 40, gy: origin + 4 * stride + 250, limit: 60 * 55},
+    {xx: origin + 4 * stride - 70, yy: origin + 0 * stride + 240, kind: "deliver", gang: "east", text: "Est: porta un'auto al punto giallo.", gx: origin + 1 * stride - 40, gy: origin + 0 * stride + 250, limit: 60 * 45}
 ];
 
-for (var i = 0; i < 3; i++) {
+for (var i = 0; i < array_length(phones); i++) {
     var spec = phones[i];
     var phone = instance_create_layer(spec.xx, spec.yy, "Instances", obj_phone);
     phone.kind = spec.kind;

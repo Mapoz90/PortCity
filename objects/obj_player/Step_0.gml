@@ -212,6 +212,19 @@ if (keyboard_check_pressed(ord("F")) && !mission_on) {
             phone.target.is_target = true;
             phone.target.image_blend = c_red;
         }
+        if (phone.kind == "frenzy") frenzy_left = phone.frenzy_count;
+        if (phone.kind == "steal") {
+            // Mark the nearest traffic car: get in it and bring it to the goal.
+            var loot = noone;
+            var loot_d = 100000;
+            with (obj_car) {
+                if (!is_police && driver == noone) {
+                    var dd = point_distance(x, y, other.x, other.y);
+                    if (dd < loot_d) { loot_d = dd; loot = id; }
+                }
+            }
+            steal_target = loot;
+        }
     }
 }
 
@@ -228,6 +241,15 @@ if (mission_on) {
         with (obj_pedestrian) if (is_target) still = true;
         if (!still) done = true;
     }
+    if (mission_kind == "frenzy") {
+        mission_text = "Kill Frenzy: ancora " + string(max(0, frenzy_left)) + "  " + string(ceil(max(0, mission_time) / 60)) + "s";
+        if (frenzy_left <= 0) done = true;
+    }
+    if (mission_kind == "steal") {
+        if (instance_exists(steal_target)) steal_target.image_blend = merge_color(c_white, c_yellow, 0.5 + 0.5 * sin(current_time / 120));
+        if (in_vehicle && current_vehicle == steal_target && point_distance(px, py, mission_x, mission_y) < 70) done = true;
+        if (!instance_exists(steal_target)) failed = true;
+    }
     if (mission_kind == "survive") {
         if (health <= 0) failed = true;
         else if (mission_time <= 0) done = true;
@@ -237,13 +259,17 @@ if (mission_on) {
             var pay = 500;
             if (mission_kind == "hit") pay = 800;
             if (mission_kind == "survive") pay = 400;
+            if (mission_kind == "frenzy") pay = 1000;
+            if (mission_kind == "steal") pay = 700;
             cash += pay;
             if (mission_gang == "west") { respect_a = min(100, respect_a + 12); respect_b = max(-100, respect_b - 6); }
             if (mission_gang == "east") { respect_b = min(100, respect_b + 12); respect_a = max(-100, respect_a - 6); }
+            if (mission_gang == "centre") { respect_c = min(100, respect_c + 12); }
             mission_text = "Lavoro chiuso. +$" + string(pay);
         } else {
             if (mission_gang == "west") respect_a = max(-100, respect_a - 8);
             if (mission_gang == "east") respect_b = max(-100, respect_b - 8);
+            if (mission_gang == "centre") respect_c = max(-100, respect_c - 8);
             mission_text = "Lavoro fallito.";
         }
         mission_on = false;
@@ -251,6 +277,8 @@ if (mission_on) {
             is_target = false;
             image_blend = c_white;
         }
+        if (instance_exists(steal_target)) steal_target.image_blend = c_white;
+        steal_target = noone;
         with (obj_phone) if (used && point_distance(x, y, other.x, other.y) < 4000) used = false;
     }
 }

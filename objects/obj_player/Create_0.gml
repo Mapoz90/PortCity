@@ -39,3 +39,7 @@ shake = 0;
 arrest_timer = 0;
 arrested = false;
 roadblock_cd = 0;
+respect_c = 0;
+frenzy_left = 0;
+multiplier = 1;
+steal_target = noone;

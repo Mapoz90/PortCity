@@ -7,3 +7,4 @@ goal_y = y;
 limit = 60 * 45;
 target = noone;
 image_speed = 0;
+frenzy_count = 10;

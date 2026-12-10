@@ -22,7 +22,7 @@ if (arrest_timer > 0) {
     draw_text(16, 190, "Ti stanno arrestando! Muoviti!");
     draw_set_color(c_white);
 }
-draw_text(16, 108, "Rispetto  Ovest " + string(respect_a) + "  Est " + string(respect_b));
+draw_text(16, 108, "Rispetto  Ovest " + string(respect_a) + "  Centro " + string(respect_c) + "  Est " + string(respect_b));
 
 draw_set_color(c_yellow);
 draw_text(16, 150, mission_text);

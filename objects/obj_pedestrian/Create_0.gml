@@ -2,7 +2,8 @@ direction = irandom(360);
 walk = 0.7 + random(0.5);
 health = 40;
 is_target = false;
-gang = (x < room_width * 0.5) ? "west" : "east";
+// Three districts: west gang, centre gang, east gang.
+gang = (x < 1100) ? "west" : ((x < 2150) ? "centre" : "east");
 image_angle = direction;
 
 sprite_index = choose(spr_pedestrian, spr_ped_2, spr_ped_3, spr_ped_4, spr_ped_5, spr_ped_6);

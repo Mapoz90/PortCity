@@ -1,4 +1,8 @@
 if (health <= 0) {
+    if (instance_exists(obj_player)) {
+        if (obj_player.mission_on && obj_player.mission_kind == "frenzy") obj_player.frenzy_left--;
+        obj_player.multiplier = min(10, obj_player.multiplier + 1);
+    }
     instance_destroy();
     exit;
 }
@@ -49,7 +53,7 @@ if (!place_meeting(nx, ny, obj_building)) {
 
 // Hostile gang if respect is bad
 if (instance_exists(obj_player)) {
-    var rep = (gang == "west") ? obj_player.respect_a : obj_player.respect_b;
+    var rep = (gang == "west") ? obj_player.respect_a : ((gang == "centre") ? obj_player.respect_c : obj_player.respect_b);
     if (rep <= -20 && point_distance(x, y, obj_player.x, obj_player.y) < 220 && !is_target) {
         direction = point_direction(x, y, obj_player.x, obj_player.y);
         if (point_distance(x, y, obj_player.x, obj_player.y) < 26) obj_player.health -= 0.25;
