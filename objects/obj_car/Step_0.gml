@@ -7,6 +7,19 @@ if (health <= 0) {
         obj_player.y = y;
         obj_player.current_vehicle = noone;
     }
+    var boom = instance_create_layer(x, y, "Instances", obj_fx);
+    boom.sprite_index = spr_explosion;
+    boom.image_angle = irandom(360);
+    boom.fx_life = 28;
+    for (var sm = 0; sm < 4; sm++) {
+        var puff = instance_create_layer(x + irandom_range(-14, 14), y + irandom_range(-14, 14), "Instances", obj_fx);
+        puff.sprite_index = spr_smoke;
+        puff.fx_life = 40 + irandom(20);
+        puff.fx_rise = 0.3;
+        puff.fx_grow = 0.02;
+        puff.fx_fade = true;
+        puff.depth = -40;
+    }
     instance_destroy();
     exit;
 }

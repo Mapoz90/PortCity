@@ -4,3 +4,8 @@ health = 40;
 is_target = false;
 gang = (x < room_width * 0.5) ? "west" : "east";
 image_angle = direction;
+
+sprite_index = choose(spr_pedestrian, spr_ped_2, spr_ped_3, spr_ped_4, spr_ped_5, spr_ped_6);
+image_speed = 1;
+prev_x = x;
+prev_y = y;

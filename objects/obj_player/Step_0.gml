@@ -168,3 +168,8 @@ if (wanted_level > 0 && alive) {
 }
 
 camera_set_view_pos(view_camera[0], px - camera_get_view_width(view_camera[0]) / 2, py - camera_get_view_height(view_camera[0]) / 2);
+
+// Walk animation only while walking on foot.
+image_speed = (!in_vehicle && point_distance(prev_x, prev_y, x, y) > 0.1) ? 1 : 0;
+prev_x = x;
+prev_y = y;

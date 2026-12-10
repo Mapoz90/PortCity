@@ -49,9 +49,27 @@ for (var i = 0; i < 18; i++) {
     var car = instance_create_layer(cx, cy, "Instances", obj_car);
     car.image_angle = ang;
     car.direction = ang;
-    if (i mod 5 == 0) {
+    // Traffic mix: sedans in three colours, sports cars, taxis, vans, trucks and buses.
+    var kind = i mod 9;
+    if (kind == 0) {
         car.sprite_index = spr_car_sports;
         car.max_speed = 7;
+    } else if (kind == 1 || kind == 6) {
+        car.sprite_index = spr_car_taxi;
+        car.max_speed = 6;
+    } else if (kind == 2) {
+        car.sprite_index = spr_car_van;
+        car.max_speed = 5;
+    } else if (kind == 4) {
+        car.sprite_index = spr_car_truck;
+        car.max_speed = 4.4;
+    } else if (kind == 7) {
+        car.sprite_index = spr_car_bus;
+        car.max_speed = 4.2;
+    } else if (kind == 3) {
+        car.sprite_index = spr_car_sedan_blue;
+    } else if (kind == 5) {
+        car.sprite_index = spr_car_sedan_white;
     }
 }
 

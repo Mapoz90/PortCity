@@ -21,3 +21,5 @@ mission_gang = "";
 mission_time = 0;
 respawn_x = x;
 respawn_y = y;
+prev_x = x;
+prev_y = y;

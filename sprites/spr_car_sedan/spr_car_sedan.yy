@@ -14,11 +14,11 @@
   "frames":[
     {
       "$GMSpriteFrame":"",
-      "%Name":"ed8b9d10-0795-41d4-a021-458948ab14bb",
-      "name":"ed8b9d10-0795-41d4-a021-458948ab14bb",
+      "%Name":"5163fa11-b2c0-4a2b-8e32-ef0c0533c56e",
+      "name":"5163fa11-b2c0-4a2b-8e32-ef0c0533c56e",
       "resourceType":"GMSpriteFrame",
       "resourceVersion":"2.0",
-    },
+    }
   ],
   "gridX":0,
   "gridY":0,
@@ -27,16 +27,16 @@
   "layers":[
     {
       "$GMImageLayer":"",
-      "%Name":"19cfcee0-d582-4040-80d0-8f13122f0d38",
+      "%Name":"a1f15aac-8ed8-4649-b489-3a2c11390c4b",
       "blendMode":0,
       "displayName":"default",
       "isLocked":false,
-      "name":"19cfcee0-d582-4040-80d0-8f13122f0d38",
+      "name":"a1f15aac-8ed8-4649-b489-3a2c11390c4b",
       "opacity":100.0,
       "resourceType":"GMImageLayer",
       "resourceVersion":"2.0",
       "visible":true,
-    },
+    }
   ],
   "name":"spr_car_sedan",
   "nineSlice":null,
@@ -77,7 +77,7 @@
     },
     "name":"spr_car_sedan",
     "playback":1,
-    "playbackSpeed":30.0,
+    "playbackSpeed":0.0,
     "playbackSpeedType":0,
     "resourceType":"GMSequence",
     "resourceVersion":"2.0",
@@ -101,7 +101,7 @@
                 "0":{
                   "$SpriteFrameKeyframe":"",
                   "Id":{
-                    "name":"ed8b9d10-0795-41d4-a021-458948ab14bb",
+                    "name":"5163fa11-b2c0-4a2b-8e32-ef0c0533c56e",
                     "path":"sprites/spr_car_sedan/spr_car_sedan.yy",
                   },
                   "resourceType":"SpriteFrameKeyframe",
@@ -109,14 +109,14 @@
                 },
               },
               "Disabled":false,
-              "id":"67e6db9d-86a3-4968-80d6-f02b10ded09b",
+              "id":"fbd689d2-147d-4a8d-b425-f388f12714dd",
               "IsCreationKey":false,
               "Key":0.0,
               "Length":1.0,
               "resourceType":"Keyframe<SpriteFrameKeyframe>",
               "resourceVersion":"2.0",
               "Stretch":false,
-            },
+            }
           ],
           "resourceType":"KeyframeStore<SpriteFrameKeyframe>",
           "resourceVersion":"2.0",

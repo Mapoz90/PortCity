@@ -14,11 +14,11 @@
   "frames":[
     {
       "$GMSpriteFrame":"",
-      "%Name":"94c8e80e-0ee4-4b31-99ed-b0212830cf69",
-      "name":"94c8e80e-0ee4-4b31-99ed-b0212830cf69",
+      "%Name":"223af267-8cd5-44be-bbcf-b8a0068be04c",
+      "name":"223af267-8cd5-44be-bbcf-b8a0068be04c",
       "resourceType":"GMSpriteFrame",
       "resourceVersion":"2.0",
-    },
+    }
   ],
   "gridX":0,
   "gridY":0,
@@ -27,16 +27,16 @@
   "layers":[
     {
       "$GMImageLayer":"",
-      "%Name":"ccddfa49-74e3-49b1-befc-abb601a0e747",
+      "%Name":"7328bc5e-174e-4db2-9a10-a8beaaa1c3a2",
       "blendMode":0,
       "displayName":"default",
       "isLocked":false,
-      "name":"ccddfa49-74e3-49b1-befc-abb601a0e747",
+      "name":"7328bc5e-174e-4db2-9a10-a8beaaa1c3a2",
       "opacity":100.0,
       "resourceType":"GMImageLayer",
       "resourceVersion":"2.0",
       "visible":true,
-    },
+    }
   ],
   "name":"spr_car_sports",
   "nineSlice":null,
@@ -77,7 +77,7 @@
     },
     "name":"spr_car_sports",
     "playback":1,
-    "playbackSpeed":30.0,
+    "playbackSpeed":0.0,
     "playbackSpeedType":0,
     "resourceType":"GMSequence",
     "resourceVersion":"2.0",
@@ -101,7 +101,7 @@
                 "0":{
                   "$SpriteFrameKeyframe":"",
                   "Id":{
-                    "name":"94c8e80e-0ee4-4b31-99ed-b0212830cf69",
+                    "name":"223af267-8cd5-44be-bbcf-b8a0068be04c",
                     "path":"sprites/spr_car_sports/spr_car_sports.yy",
                   },
                   "resourceType":"SpriteFrameKeyframe",
@@ -109,14 +109,14 @@
                 },
               },
               "Disabled":false,
-              "id":"21502ae3-125c-470f-91ff-871ab3d78a17",
+              "id":"7b4f4560-e92c-4633-abe7-7d901d713cbd",
               "IsCreationKey":false,
               "Key":0.0,
               "Length":1.0,
               "resourceType":"Keyframe<SpriteFrameKeyframe>",
               "resourceVersion":"2.0",
               "Stretch":false,
-            },
+            }
           ],
           "resourceType":"KeyframeStore<SpriteFrameKeyframe>",
           "resourceVersion":"2.0",

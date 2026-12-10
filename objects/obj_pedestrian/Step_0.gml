@@ -33,3 +33,8 @@ if (instance_exists(obj_player)) {
         image_blend = c_orange;
     }
 }
+
+// Walk animation only while moving.
+image_speed = (point_distance(prev_x, prev_y, x, y) > 0.1) ? 1 : 0;
+prev_x = x;
+prev_y = y;
