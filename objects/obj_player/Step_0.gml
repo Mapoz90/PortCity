@@ -311,6 +311,12 @@ if (mission_on) {
     }
 }
 
+// Short protection after respawning: undo damage taken during it.
+if (invuln > 0) {
+    invuln--;
+    if (health < prev_health) health = prev_health;
+}
+
 // Armor absorbs half of the damage taken since the previous frame.
 if (armor > 0 && health < prev_health) {
     var lost = prev_health - health;

@@ -66,3 +66,4 @@ prev_health = health;
 hurt_flash = 0;
 cam_lead_x = 0;
 cam_lead_y = 0;
+invuln = 0;
