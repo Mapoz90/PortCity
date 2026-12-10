@@ -14,3 +14,22 @@ if (steam_cd <= 0 && array_length(manholes) > 0) {
     puff.fx_fade = true;
     puff.depth = 70;
 }
+
+// Litter blown along the streets now and then.
+litter_cd--;
+if (litter_cd <= 0) {
+    litter_cd = 25 + irandom(30);
+    var cam = view_camera[0];
+    var lx = camera_get_view_x(cam) + irandom(camera_get_view_width(cam));
+    var ly = camera_get_view_y(cam) + irandom(camera_get_view_height(cam));
+    var litter = instance_create_layer(lx, ly, "Instances", obj_fx);
+    litter.sprite_index = spr_spark;
+    litter.image_blend = choose(make_color_rgb(220, 220, 210), make_color_rgb(180, 150, 90), make_color_rgb(150, 150, 150));
+    litter.image_xscale = 0.35;
+    litter.image_yscale = 0.25;
+    litter.direction = 200 + irandom(20);
+    litter.speed = 1 + random(1.5);
+    litter.fx_life = 90;
+    litter.fx_fade = true;
+    litter.depth = 75;
+}

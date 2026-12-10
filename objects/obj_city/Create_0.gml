@@ -7,3 +7,4 @@ skid_surface = -1;
 lamps = [];
 manholes = [];
 steam_cd = 0;
+litter_cd = 30;
