@@ -91,3 +91,23 @@ if (signal != 0 && driver != noone && (current_time div 250) mod 2 == 0) {
     draw_circle(fx2 + lengthdir_x(9 * signal, image_angle + 90), fy2 + lengthdir_y(9 * signal, image_angle + 90), 2.2, false);
     draw_set_color(c_white);
 }
+
+// Police cars sweep a searchlight at night while chasing.
+if (is_police && instance_exists(obj_player) && obj_player.wanted_level > 0) {
+    var phase = obj_player.day_time / (60 * 240);
+    var dark = clamp((0.5 - 0.5 * cos(phase * 2 * pi)) * 1.3 - 0.25, 0, 0.55);
+    if (dark > 0.15) {
+        var sweep = image_angle + sin(current_time / 400 + x) * 25;
+        var sx = x + lengthdir_x(24, image_angle);
+        var sy = y + lengthdir_y(24, image_angle);
+        gpu_set_blendmode(bm_add);
+        draw_set_alpha(dark * 0.45);
+        draw_set_color(make_color_rgb(220, 230, 255));
+        draw_triangle(sx, sy,
+            sx + lengthdir_x(150, sweep - 10), sy + lengthdir_y(150, sweep - 10),
+            sx + lengthdir_x(150, sweep + 10), sy + lengthdir_y(150, sweep + 10), false);
+        draw_set_alpha(1);
+        gpu_set_blendmode(bm_normal);
+        draw_set_color(c_white);
+    }
+}
