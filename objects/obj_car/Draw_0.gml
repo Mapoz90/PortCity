@@ -68,3 +68,14 @@ if (vel < -0.3) {
     }
     draw_set_color(c_white);
 }
+
+// Dim red tail lights on moving traffic at night.
+if (night && abs(vel) > 0.3 && !braking) {
+    var tx = x - lengthdir_x(22, image_angle);
+    var ty = y - lengthdir_y(22, image_angle);
+    draw_set_color(make_color_rgb(190, 30, 25));
+    for (var side = -1; side <= 1; side += 2) {
+        draw_circle(tx + lengthdir_x(6 * side, image_angle + 90), ty + lengthdir_y(6 * side, image_angle + 90), 1.6, false);
+    }
+    draw_set_color(c_white);
+}
