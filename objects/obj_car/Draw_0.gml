@@ -52,3 +52,14 @@ if (braking) {
     }
     draw_set_color(c_white);
 }
+
+// White reversing lights while backing up.
+if (vel < -0.3) {
+    var vx = x - lengthdir_x(22, image_angle);
+    var vy = y - lengthdir_y(22, image_angle);
+    draw_set_color(make_color_rgb(245, 245, 230));
+    for (var side = -1; side <= 1; side += 2) {
+        draw_circle(vx + lengthdir_x(9 * side, image_angle + 90), vy + lengthdir_y(9 * side, image_angle + 90), 2, false);
+    }
+    draw_set_color(c_white);
+}
