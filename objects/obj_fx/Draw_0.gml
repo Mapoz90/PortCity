@@ -7,6 +7,7 @@ if (fx_text != "") {
     if (string_char_at(fx_text, 1) == "x") tcol = c_orange;
     if (string_pos("Rispetto +", fx_text) == 1) tcol = make_color_rgb(120, 200, 255);
     if (string_pos("Rispetto -", fx_text) == 1) tcol = make_color_rgb(240, 80, 70);
+    if (string_pos("Moltiplicatore", fx_text) == 1) tcol = c_orange;
     draw_set_color(tcol);
     draw_text(x, y, fx_text);
     draw_set_color(c_white);

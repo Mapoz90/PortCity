@@ -626,7 +626,17 @@ prev_y = y;
 // Multiplier drops back to x1 after 10 seconds without a kill.
 if (multiplier > 1) {
     mult_timer++;
-    if (mult_timer > 600) { multiplier = 1; mult_timer = 0; }
+    if (mult_timer > 600) {
+        if (multiplier >= 3) {
+            var mr = instance_create_layer(px, py - 30, "Instances", obj_fx);
+            mr.fx_text = "Moltiplicatore perso";
+            mr.fx_life = 50;
+            mr.fx_rise = 0.4;
+            mr.fx_fade = true;
+        }
+        multiplier = 1;
+        mult_timer = 0;
+    }
 }
 
 // Horn (H) while driving.
