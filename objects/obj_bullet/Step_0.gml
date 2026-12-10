@@ -12,6 +12,19 @@ if (kind == "flame") {
     image_yscale += 0.05;
     image_alpha = min(1, life / 10);
 }
+if (kind == "rocket") {
+    trail_cd--;
+    if (trail_cd <= 0) {
+        trail_cd = 3;
+        var trail = instance_create_layer(x - lengthdir_x(10, direction), y - lengthdir_y(10, direction), "Instances", obj_fx);
+        trail.sprite_index = spr_smoke;
+        trail.image_xscale = 0.3;
+        trail.image_yscale = 0.3;
+        trail.fx_life = 16;
+        trail.fx_grow = 0.02;
+        trail.fx_fade = true;
+    }
+}
 x += lengthdir_x(spd, direction);
 y += lengthdir_y(spd, direction);
 
