@@ -1,3 +1,9 @@
+// Gunshots scare nearby pedestrians, once per shot. Owner is set right after creation.
+if (!scared_done && kind != "flame") {
+    scared_done = true;
+    var sx = x, sy = y;
+    with (obj_pedestrian) if (point_distance(x, y, sx, sy) < 220) scared = max(scared, 90);
+}
 life--;
 speed = 0;
 if (life <= 0) {
