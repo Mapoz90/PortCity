@@ -331,3 +331,17 @@ if (ai && instance_exists(obj_player) && obj_player.alive && !obj_player.in_vehi
         if (!audio_is_playing(snd_horn)) audio_play_sound(snd_horn, 2, false);
     }
 }
+
+// Running over the player on foot: damage and a knock away from the car.
+if (abs(vel) > 1.5 && instance_exists(obj_player) && obj_player.alive && !obj_player.in_vehicle && point_distance(x, y, obj_player.x, obj_player.y) < 24) {
+    obj_player.health -= abs(vel) * 3;
+    var kdir = point_direction(x, y, obj_player.x, obj_player.y);
+    var kx = obj_player.x + lengthdir_x(18, kdir);
+    var ky = obj_player.y + lengthdir_y(18, kdir);
+    if (!place_meeting(kx, ky, obj_building)) {
+        obj_player.x = kx;
+        obj_player.y = ky;
+    }
+    obj_player.shake = max(obj_player.shake, 6);
+    vel *= 0.6;
+}
