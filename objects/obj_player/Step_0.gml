@@ -11,10 +11,11 @@ if (keyboard_check_pressed(ord("P")) && !game_over) {
         audio_resume_all();
     }
 }
-if (paused) exit;
 
 // F11 switches between window and fullscreen.
 if (keyboard_check_pressed(vk_f11)) window_set_fullscreen(!window_get_fullscreen());
+
+if (paused) exit;
 if (runover_cd > 0) runover_cd--;
 if (!alive) {
     if (game_over && keyboard_check_pressed(ord("R"))) room_restart();
