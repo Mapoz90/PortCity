@@ -495,6 +495,8 @@ if (wanted_level > 0 && alive) {
             // Wanted 5+: SWAT vans, tougher and faster.
             if (wanted_level >= 5) {
                 cop.sprite_index = spr_car_swat;
+                cop.health = 160;
+                cop.max_health = 160;
                 cop.max_speed = 7;
                 cop.health = 160;
                 cop.max_health = 160;
