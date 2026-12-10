@@ -106,7 +106,7 @@ if (in_vehicle && instance_exists(current_vehicle)) {
 if (wanted_flash > 0 && (wanted_flash div 6) mod 2 == 0) {
     draw_set_halign(fa_right);
     draw_set_color(c_red);
-    draw_text(gw - 16, 140, "RICERCATO!");
+    draw_text(gw - 160, 118, "RICERCATO!");
 }
 if (arrest_timer > 0) {
     draw_set_halign(fa_center);
