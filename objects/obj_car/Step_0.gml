@@ -47,6 +47,14 @@ if (health <= 0) {
         puff.fx_fade = true;
         puff.depth = -40;
     }
+    // The blast hurts people, officers and other cars nearby.
+    var ex = x, ey = y;
+    with (obj_pedestrian) if (point_distance(x, y, ex, ey) < 70) health -= 80;
+    with (obj_cop) if (point_distance(x, y, ex, ey) < 70) health -= 80;
+    with (obj_car) if (id != other.id && point_distance(x, y, ex, ey) < 80) health -= 50;
+    if (instance_exists(obj_player) && !obj_player.in_vehicle && point_distance(obj_player.x, obj_player.y, x, y) < 70 && !(driver == obj_player.id)) {
+        obj_player.health -= 30;
+    }
     // Burnt-out wreck stays for a while.
     var wreck = instance_create_layer(x, y, "Instances", obj_fx);
     wreck.sprite_index = sprite_index;
