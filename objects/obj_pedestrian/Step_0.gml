@@ -3,6 +3,12 @@ if (health <= 0) {
         if (obj_player.mission_on && obj_player.mission_kind == "frenzy") obj_player.frenzy_left--;
         obj_player.multiplier = min(10, obj_player.multiplier + 1);
         obj_player.mult_timer = 0;
+        // Killing gang members lowers that gang's respect.
+        if (!is_target) {
+            if (gang == "west") obj_player.respect_a = max(-100, obj_player.respect_a - 2);
+            else if (gang == "centre") obj_player.respect_c = max(-100, obj_player.respect_c - 2);
+            else obj_player.respect_b = max(-100, obj_player.respect_b - 2);
+        }
     }
     // Some victims drop money.
     if (irandom(2) == 0) {
