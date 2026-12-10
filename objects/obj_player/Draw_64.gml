@@ -161,6 +161,18 @@ if (mission_on && (mission_kind == "deliver" || mission_kind == "steal")) {
     draw_set_color(c_yellow);
     draw_circle(rcx + gdx, rcy + gdy, 4, false);
 }
+if (mission_on && mission_kind == "hit") {
+    var rt = noone;
+    with (obj_pedestrian) if (is_target) rt = id;
+    if (rt != noone) {
+        var tdx = (rt.x - px) * rscale;
+        var tdy = (rt.y - py) * rscale;
+        var td = point_distance(0, 0, tdx, tdy);
+        if (td > rr - 5) { tdx *= (rr - 5) / td; tdy *= (rr - 5) / td; }
+        draw_set_color((current_time div 200) mod 2 == 0 ? c_red : c_white);
+        draw_circle(rcx + tdx, rcy + tdy, 4, false);
+    }
+}
 draw_set_color(c_yellow);
 draw_circle(rcx, rcy, 3, false);
 draw_set_color(c_white);
