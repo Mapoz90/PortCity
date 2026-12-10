@@ -265,3 +265,18 @@ if (alive && !game_over) {
     draw_line(cx, cy - 13, cx, cy - 5);
     draw_line(cx, cy + 5, cx, cy + 13);
 }
+
+// Arrest progress while an officer holds the player.
+if (arrest_timer > 0 && alive && !game_over) {
+    var aw = 160;
+    var ax = gw * 0.5 - aw * 0.5;
+    var ay = gh - 70;
+    draw_set_color(c_black);
+    draw_rectangle(ax - 2, ay - 2, ax + aw + 2, ay + 14, false);
+    draw_set_color(make_color_rgb(80, 140, 255));
+    draw_rectangle(ax, ay, ax + aw * clamp(arrest_timer / 45, 0, 1), ay + 12, false);
+    draw_set_halign(fa_center);
+    draw_set_color(c_white);
+    draw_text(gw * 0.5, ay - 18, "ARRESTO! Muoviti per liberarti");
+    draw_set_halign(fa_left);
+}
