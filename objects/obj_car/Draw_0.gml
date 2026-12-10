@@ -1,6 +1,11 @@
 // Shadow, down and to the right like the buildings.
 draw_sprite_ext(sprite_index, image_index, x + 5, y + 6, image_xscale, image_yscale, image_angle, c_black, 0.3);
+// Damaged cars look darker and dirtier.
+var dmg_tint = clamp(health / max_health, 0, 1);
+if (dmg_tint < 0.7) image_blend = merge_color(make_color_rgb(120, 105, 95), c_white, dmg_tint / 0.7);
+else image_blend = c_white;
 draw_self();
+image_blend = c_white;
 // Headlights on the car the player is driving, and on moving traffic at night.
 var night = false;
 if (instance_exists(obj_player)) {
