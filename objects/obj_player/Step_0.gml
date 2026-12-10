@@ -253,6 +253,20 @@ if (keyboard_check_pressed(ord("F")) && !mission_on) {
     }
 }
 
+// Short protection after respawning: undo damage taken during it.
+if (invuln > 0) {
+    invuln--;
+    if (health < prev_health) health = prev_health;
+}
+
+// Armor absorbs half of the damage taken since the previous frame.
+if (armor > 0 && health < prev_health) {
+    var lost = prev_health - health;
+    var absorbed = min(armor, lost * 0.5);
+    armor -= absorbed;
+    health += absorbed;
+}
+
 if (mission_on) {
     mission_time--;
     var done = false;
@@ -309,20 +323,6 @@ if (mission_on) {
         steal_target = noone;
         with (obj_phone) if (used && point_distance(x, y, other.x, other.y) < 4000) used = false;
     }
-}
-
-// Short protection after respawning: undo damage taken during it.
-if (invuln > 0) {
-    invuln--;
-    if (health < prev_health) health = prev_health;
-}
-
-// Armor absorbs half of the damage taken since the previous frame.
-if (armor > 0 && health < prev_health) {
-    var lost = prev_health - health;
-    var absorbed = min(armor, lost * 0.5);
-    armor -= absorbed;
-    health += absorbed;
 }
 
 // Arrest / death
