@@ -546,7 +546,11 @@ var zoom_target = 1;
 if (in_vehicle && instance_exists(current_vehicle)) zoom_target = 1 + min(0.25, abs(current_vehicle.vel) * 0.03);
 cam_zoom += (zoom_target - cam_zoom) * 0.05;
 camera_set_view_size(view_camera[0], 1280 * cam_zoom, 720 * cam_zoom);
-camera_set_view_pos(view_camera[0], px + cam_lead_x - camera_get_view_width(view_camera[0]) / 2 + shx, py + cam_lead_y - camera_get_view_height(view_camera[0]) / 2 + shy);
+var cam_w = camera_get_view_width(view_camera[0]);
+var cam_h = camera_get_view_height(view_camera[0]);
+var cam_x = clamp(px + cam_lead_x - cam_w / 2 + shx, 0, max(0, room_width - cam_w));
+var cam_y = clamp(py + cam_lead_y - cam_h / 2 + shy, 0, max(0, room_height - cam_h));
+camera_set_view_pos(view_camera[0], cam_x, cam_y);
 
 // Walk animation only while walking on foot.
 image_speed = (!in_vehicle && point_distance(prev_x, prev_y, x, y) > 0.1) ? 1 : 0;
