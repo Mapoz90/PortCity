@@ -690,7 +690,7 @@ if (raining && irandom(500) == 0) {
 if (!in_vehicle && alive && keyboard_check(vk_shift) && (keyboard_check(vk_left) || keyboard_check(vk_right) || keyboard_check(vk_up) || keyboard_check(vk_down)) && irandom(5) == 0) {
     var dust = instance_create_layer(x - lengthdir_x(8, image_angle), y - lengthdir_y(8, image_angle), "Instances", obj_fx);
     dust.sprite_index = spr_smoke;
-    dust.image_blend = make_color_rgb(190, 180, 165);
+    dust.image_blend = raining ? make_color_rgb(170, 195, 225) : make_color_rgb(190, 180, 165);
     dust.image_xscale = 0.2;
     dust.image_yscale = 0.2;
     dust.image_alpha = 0.45;
