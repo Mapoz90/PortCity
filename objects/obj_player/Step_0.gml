@@ -6,6 +6,8 @@ if (keyboard_check_pressed(ord("P")) && !game_over) {
     if (paused) {
         instance_deactivate_all(true);
         instance_activate_object(obj_city);
+        instance_activate_object(obj_building);
+        instance_activate_object(obj_barrier);
         audio_pause_all();
     } else {
         instance_activate_all();
