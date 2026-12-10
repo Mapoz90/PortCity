@@ -154,6 +154,8 @@ if (!move_ready) {
     move_ready = true;
 }
 var grip = skid ? 0.07 : 0.3;
+// Wet roads are a bit more slippery.
+if (instance_exists(obj_player) && obj_player.raining) grip *= 0.7;
 move_dir += angle_difference(image_angle, move_dir) * grip;
 if (abs(angle_difference(image_angle, move_dir)) > 70) move_dir = image_angle + 70 * sign(angle_difference(move_dir, image_angle));
 direction = move_dir;
