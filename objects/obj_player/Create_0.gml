@@ -43,3 +43,6 @@ respect_c = 0;
 frenzy_left = 0;
 multiplier = 1;
 steal_target = noone;
+
+lives = 5;
+mult_timer = 0;

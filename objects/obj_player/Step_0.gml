@@ -261,7 +261,7 @@ if (mission_on) {
             if (mission_kind == "survive") pay = 400;
             if (mission_kind == "frenzy") pay = 1000;
             if (mission_kind == "steal") pay = 700;
-            cash += pay;
+            cash += pay * multiplier;
             if (mission_gang == "west") { respect_a = min(100, respect_a + 12); respect_b = max(-100, respect_b - 6); }
             if (mission_gang == "east") { respect_b = min(100, respect_b + 12); respect_a = max(-100, respect_a - 6); }
             if (mission_gang == "centre") { respect_c = min(100, respect_c + 12); }
@@ -288,6 +288,8 @@ if (health <= 0) {
     alive = false;
     alarm[0] = 90;
     cash = floor(cash * 0.5);
+    lives = max(0, lives - 1);
+    multiplier = 1;
     wanted_level = 0;
     mission_on = false;
     mission_text = arrested ? "Arrestato! Respawnerai tra un attimo." : "Sei a terra. Respawnerai tra un attimo.";
@@ -398,3 +400,9 @@ camera_set_view_pos(view_camera[0], px - camera_get_view_width(view_camera[0]) /
 image_speed = (!in_vehicle && point_distance(prev_x, prev_y, x, y) > 0.1) ? 1 : 0;
 prev_x = x;
 prev_y = y;
+
+// Multiplier drops back to x1 after 10 seconds without a kill.
+if (multiplier > 1) {
+    mult_timer++;
+    if (mult_timer > 600) { multiplier = 1; mult_timer = 0; }
+}

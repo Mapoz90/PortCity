@@ -2,6 +2,7 @@ if (health <= 0) {
     if (instance_exists(obj_player)) {
         if (obj_player.mission_on && obj_player.mission_kind == "frenzy") obj_player.frenzy_left--;
         obj_player.multiplier = min(10, obj_player.multiplier + 1);
+        obj_player.mult_timer = 0;
     }
     instance_destroy();
     exit;

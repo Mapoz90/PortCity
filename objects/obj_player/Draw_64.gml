@@ -1,37 +1,140 @@
+var gw = display_get_gui_width();
+var gh = display_get_gui_height();
+var px = in_vehicle && instance_exists(current_vehicle) ? current_vehicle.x : x;
+var py = in_vehicle && instance_exists(current_vehicle) ? current_vehicle.y : y;
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);
+
+// Top left: respect and mission text.
+draw_set_alpha(0.6);
 draw_set_color(c_black);
-draw_rectangle(8, 8, 280, 132, false);
+draw_rectangle(8, 8, 330, 50, false);
+draw_set_alpha(1);
 draw_set_color(c_white);
-draw_text(16, 14, "PORT CITY");
-draw_text(16, 34, "Soldi  $" + string(cash));
-draw_text(16, 52, "Vita   " + string(max(0, health)));
+draw_text(16, 12, "PORT CITY");
+draw_set_color(c_lime);
+draw_text(16, 30, "Ovest " + string(respect_a));
+draw_set_color(make_color_rgb(230, 90, 220));
+draw_text(100, 30, "Centro " + string(respect_c));
+draw_set_color(make_color_rgb(80, 150, 255));
+draw_text(200, 30, "Est " + string(respect_b));
+draw_set_color(c_yellow);
+draw_text(16, 58, mission_text);
+if (mission_on && (mission_kind == "deliver" || mission_kind == "steal")) draw_text(16, 78, "Porta l'auto al punto giallo");
+if (mission_on && mission_kind == "survive") draw_text(16, 78, "Resisti  " + string(ceil(max(0, mission_time) / 60)) + "s");
+
+// Top right: money, lives, multiplier, weapon, wanted stars.
+draw_set_halign(fa_right);
+draw_set_color(c_lime);
+draw_text_transformed(gw - 16, 12, "$" + string_replace_all(string_format(max(0, cash), 8, 0), " ", "0"), 1.6, 1.6, 0);
+draw_set_color(c_white);
+var lifes = "";
+for (var l = 0; l < lives; l++) lifes += "*";
+draw_text(gw - 16, 46, "Vite " + string(lives) + "  " + lifes);
+draw_set_color(c_orange);
+draw_text(gw - 16, 66, "x" + string(multiplier));
 var wname = "Pistola";
 if (weapon == "smg") wname = "Mitraglietta";
 if (weapon == "shotgun") wname = "Fucile";
 if (weapon == "flame") wname = "Lanciafiamme";
 if (weapon == "rocket") wname = "Lanciarazzi";
-draw_text(16, 70, wname + "  " + string(ammo));
 draw_set_color(c_white);
-draw_text(16, 88, "Ricercato");
+draw_text(gw - 16, 86, wname + "  " + string(ammo));
 for (var i = 0; i < 6; i++) {
-    draw_sprite(i < wanted_level ? spr_star : spr_star_off, 0, 104 + i * 24, 96);
+    draw_sprite(i < wanted_level ? spr_star : spr_star_off, 0, gw - 150 + i * 24, 124);
 }
 if (arrest_timer > 0) {
+    draw_set_halign(fa_center);
     draw_set_color(c_red);
-    draw_text(16, 190, "Ti stanno arrestando! Muoviti!");
-    draw_set_color(c_white);
+    draw_text(gw / 2, 40, "Ti stanno arrestando! Muoviti!");
+    draw_set_halign(fa_right);
 }
-draw_text(16, 108, "Rispetto  Ovest " + string(respect_a) + "  Centro " + string(respect_c) + "  Est " + string(respect_b));
 
+// Bottom left radar: nearby roads, people, cars, police and objectives.
+var rr = 80;
+var rcx = 16 + rr;
+var rcy = gh - 40 - rr;
+var rscale = rr / 900;
+draw_set_color(c_black);
+draw_set_alpha(0.75);
+draw_circle(rcx, rcy, rr + 4, false);
+draw_set_alpha(1);
+draw_set_color(make_color_rgb(30, 34, 40));
+draw_circle(rcx, rcy, rr, false);
+draw_set_color(make_color_rgb(90, 90, 96));
+for (var n = 0; n < 6; n++) {
+    var vx = (45 + n * 520 - px) * rscale;
+    var hy = (511 + n * 520 - py) * rscale;
+    if (abs(vx) < rr) {
+        var half = sqrt(rr * rr - vx * vx);
+        draw_line_width(rcx + vx, rcy - half, rcx + vx, rcy + half, 4);
+    }
+    if (abs(hy) < rr) {
+        var half2 = sqrt(rr * rr - hy * hy);
+        draw_line_width(rcx - half2, rcy + hy, rcx + half2, rcy + hy, 4);
+    }
+}
+var dots = [
+    [obj_pedestrian, c_white, 1.5],
+    [obj_car, c_silver, 2.5],
+    [obj_cop, make_color_rgb(90, 140, 255), 2.5],
+    [obj_pickup, c_orange, 2.5],
+    [obj_phone, c_lime, 3]
+];
+for (var d = 0; d < array_length(dots); d++) {
+    var obj = dots[d][0];
+    for (var k = 0; k < instance_number(obj); k++) {
+        var inst = instance_find(obj, k);
+        if (obj == obj_car && inst.driver == id) continue;
+        var dx = (inst.x - px) * rscale;
+        var dy = (inst.y - py) * rscale;
+        if (point_distance(0, 0, dx, dy) > rr - 3) continue;
+        var col = dots[d][1];
+        if (obj == obj_car && inst.is_police) col = (current_time div 200) mod 2 == 0 ? c_red : c_blue;
+        if (obj == obj_phone && inst.used) col = c_gray;
+        if (obj == obj_pedestrian && inst.is_target) col = c_red;
+        draw_set_color(col);
+        draw_circle(rcx + dx, rcy + dy, dots[d][2], false);
+    }
+}
+// Mission goal on the radar, clamped to the edge.
+if (mission_on && (mission_kind == "deliver" || mission_kind == "steal")) {
+    var gdx = (mission_x - px) * rscale;
+    var gdy = (mission_y - py) * rscale;
+    var gd = point_distance(0, 0, gdx, gdy);
+    if (gd > rr - 5) { gdx *= (rr - 5) / gd; gdy *= (rr - 5) / gd; }
+    draw_set_color(c_yellow);
+    draw_circle(rcx + gdx, rcy + gdy, 4, false);
+}
 draw_set_color(c_yellow);
-draw_text(16, 150, mission_text);
-if (mission_on && mission_kind == "deliver") {
-    draw_text(16, 170, "Porta l'auto al punto giallo");
+draw_circle(rcx, rcy, 3, false);
+draw_set_color(c_white);
+draw_circle(rcx, rcy, rr + 4, true);
+
+// Objective arrow at the edge of the screen, pointing to the goal or the hit target.
+var ax_t = undefined;
+var ay_t = undefined;
+if (mission_on && (mission_kind == "deliver" || mission_kind == "steal")) { ax_t = mission_x; ay_t = mission_y; }
+if (mission_on && mission_kind == "hit") {
+    var tgt = noone;
+    with (obj_pedestrian) if (is_target) tgt = id;
+    if (tgt != noone) { ax_t = tgt.x; ay_t = tgt.y; }
 }
-if (mission_on && mission_kind == "survive") {
-    draw_text(16, 170, "Resisti  " + string(ceil(mission_time / 60)) + "s");
+if (ax_t != undefined) {
+    var cam = view_camera[0];
+    var sx = (ax_t - camera_get_view_x(cam)) * gw / camera_get_view_width(cam);
+    var sy = (ay_t - camera_get_view_y(cam)) * gh / camera_get_view_height(cam);
+    if (sx < 30 || sx > gw - 30 || sy < 30 || sy > gh - 30) {
+        var dir = point_direction(gw / 2, gh / 2, sx, sy);
+        var ex = clamp(sx, 40, gw - 40);
+        var ey = clamp(sy, 40, gh - 40);
+        draw_set_color(c_yellow);
+        draw_triangle(ex + lengthdir_x(16, dir), ey + lengthdir_y(16, dir),
+            ex + lengthdir_x(12, dir + 140), ey + lengthdir_y(12, dir + 140),
+            ex + lengthdir_x(12, dir - 140), ey + lengthdir_y(12, dir - 140), false);
+    }
 }
 
+draw_set_halign(fa_left);
 draw_set_color(c_white);
-draw_text(16, display_get_gui_height() - 28, "Frecce muovi/guida   Invio auto   Mouse spara   Tab arma   Ctrl pugno   Spazio freno a mano   F telefono");
+draw_text(16, gh - 28, "Frecce muovi/guida   Invio auto   Mouse spara   Tab arma   Ctrl pugno   Spazio freno a mano   F telefono");
