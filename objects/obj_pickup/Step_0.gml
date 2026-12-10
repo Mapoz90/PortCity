@@ -21,8 +21,10 @@ if (point_distance(x, y, px, py) < 26) {
             case "flame": ammo_flame += 150; have_flame = true; weapon = "flame"; break;
             case "rocket": ammo_rocket += 5; have_rocket = true; weapon = "rocket"; break;
             case "health": health = min(100, health + 50); break;
+            case "cash": cash += other.cash_value; break;
         }
     }
+    if (weapon == "cash") { instance_destroy(); exit; }
     taken = true;
     visible = false;
     respawn = 60 * 30;

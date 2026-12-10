@@ -4,6 +4,13 @@ if (health <= 0) {
         obj_player.multiplier = min(10, obj_player.multiplier + 1);
         obj_player.mult_timer = 0;
     }
+    // Some victims drop money.
+    if (irandom(2) == 0) {
+        var drop = instance_create_layer(x, y, "Instances", obj_pickup);
+        drop.weapon = "cash";
+        drop.sprite_index = spr_pick_cash;
+        drop.cash_value = 10 * (instance_exists(obj_player) ? obj_player.multiplier : 1);
+    }
     instance_destroy();
     exit;
 }

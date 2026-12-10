@@ -69,6 +69,18 @@
   "resources":[
     {
       "id":{
+        "name":"spr_pick_cash",
+        "path":"sprites/spr_pick_cash/spr_pick_cash.yy",
+      },
+    },
+    {
+      "id":{
+        "name":"spr_pick_cash",
+        "path":"sprites/spr_pick_cash/spr_pick_cash.yy",
+      },
+    },
+    {
+      "id":{
         "name":"spr_pick_health",
         "path":"sprites/spr_pick_health/spr_pick_health.yy",
       },
