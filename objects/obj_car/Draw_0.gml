@@ -1,4 +1,23 @@
 draw_self();
+// Headlights on the car the player is driving.
+if (driver != noone && instance_exists(obj_player) && driver == obj_player.id) {
+    var fx = x + lengthdir_x(24, image_angle);
+    var fy = y + lengthdir_y(24, image_angle);
+    gpu_set_blendmode(bm_add);
+    draw_set_alpha(0.18);
+    draw_set_color(make_color_rgb(255, 240, 180));
+    for (var side = -1; side <= 1; side += 2) {
+        var hx = fx + lengthdir_x(6 * side, image_angle + 90);
+        var hy = fy + lengthdir_y(6 * side, image_angle + 90);
+        draw_triangle(hx, hy,
+            hx + lengthdir_x(90, image_angle + 14 * side) + lengthdir_x(18, image_angle + 90 * side),
+            hy + lengthdir_y(90, image_angle + 14 * side) + lengthdir_y(18, image_angle + 90 * side),
+            hx + lengthdir_x(90, image_angle), hy + lengthdir_y(90, image_angle), false);
+    }
+    draw_set_alpha(1);
+    gpu_set_blendmode(bm_normal);
+    draw_set_color(c_white);
+}
 // Flashing roof lights on police cars while the player is wanted.
 if (is_police && instance_exists(obj_player) && obj_player.wanted_level > 0) {
     var red_on = ((current_time div 180) mod 2) == 0;

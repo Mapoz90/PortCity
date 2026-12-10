@@ -135,6 +135,13 @@ if (ax_t != undefined) {
     }
 }
 
+if (game_over) {
+    draw_set_halign(fa_center);
+    draw_set_color(c_red);
+    draw_text_transformed(gw / 2, gh / 2 - 30, "GAME OVER", 3, 3, 0);
+    draw_set_color(c_white);
+    draw_text_transformed(gw / 2, gh / 2 + 20, "Premi R per ricominciare", 1.4, 1.4, 0);
+}
 draw_set_halign(fa_left);
 draw_set_color(c_white);
-draw_text(16, gh - 28, "Frecce muovi/guida   Invio auto   Mouse spara   Tab arma   Ctrl pugno   Spazio freno a mano   F telefono");
+draw_text(16, gh - 28, "Frecce muovi/guida   Invio auto   Mouse spara   Tab arma   Ctrl pugno   Spazio freno a mano   F telefono   H clacson");

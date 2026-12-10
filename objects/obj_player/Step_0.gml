@@ -1,4 +1,7 @@
-if (!alive) exit;
+if (!alive) {
+    if (game_over && keyboard_check_pressed(ord("R"))) room_restart();
+    exit;
+}
 if (scare_timer > 0) scare_timer--;
 
 if (fire_cd > 0) fire_cd--;
@@ -295,10 +298,15 @@ if (health <= 0) {
     alarm[0] = 90;
     cash = floor(cash * 0.5);
     lives = max(0, lives - 1);
+    if (lives <= 0) {
+        alarm[0] = -1;
+        game_over = true;
+    }
     multiplier = 1;
     wanted_level = 0;
     mission_on = false;
     mission_text = arrested ? "Arrestato! Respawnerai tra un attimo." : "Sei a terra. Respawnerai tra un attimo.";
+    if (game_over) mission_text = "GAME OVER. Premi R per ricominciare.";
     arrested = false;
     if (in_vehicle && instance_exists(current_vehicle)) {
         current_vehicle.driver = noone;
@@ -412,3 +420,6 @@ if (multiplier > 1) {
     mult_timer++;
     if (mult_timer > 600) { multiplier = 1; mult_timer = 0; }
 }
+
+// Horn (H) while driving.
+if (in_vehicle && keyboard_check_pressed(ord("H"))) audio_play_sound(snd_horn, 3, false);
