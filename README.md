@@ -14,7 +14,7 @@ Serve GameMaker 2024.2 o successivo. Versioni più vecchie non leggono questo fo
 
 ## Aggiunte in stile GTA2
 - Tab: cambia arma (pistola, mitraglietta, fucile, lanciafiamme, lanciarazzi). Le armi si raccolgono sui marciapiedi.
-- Ctrl: pugno. Shift: corri. Spazio: freno a mano. H: clacson. R: ricomincia dopo il game over.
+- Ctrl: pugno. Shift: corri. Spazio: freno a mano. H: clacson. C: cambia stazione radio in auto. R: ricomincia dopo il game over.
 - Tre gang (Ovest, Centro, Est) con rispetto proprio. Telefoni colorati per gang: verde, viola, blu.
 - Lavori dai telefoni: consegna, bersaglio, sopravvivenza, Kill Frenzy, furto d'auto.
 - Polizia: stelle ricercato, agenti a piedi, posti di blocco, SWAT, arresto.
