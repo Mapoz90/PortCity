@@ -363,5 +363,6 @@ if (abs(vel) > 1.5 && instance_exists(obj_player) && obj_player.alive && !obj_pl
         obj_player.y = ky;
     }
     obj_player.shake = max(obj_player.shake, 6);
+    if (!audio_is_playing(snd_crash)) audio_play_sound(snd_crash, 3, false);
     vel *= 0.6;
 }
