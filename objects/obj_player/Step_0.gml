@@ -63,6 +63,11 @@ if (!in_vehicle) {
                 wanted_level = min(6, wanted_level + 1);
                 wanted_cool = 0;
             }
+            // Stealing a police car is a serious crime.
+            if (car.is_police) {
+                wanted_level = min(6, max(wanted_level + 1, 3));
+                wanted_cool = 0;
+            }
             car.ai = false;
             car.vel = 0;
             radio_text = choose("Porto Beats", "Futuro FM", "Molo Radio", "Banchina FM", "Lo-Fi Docks") ;
