@@ -242,6 +242,14 @@ if (!in_vehicle) {
         wanted_level = min(6, wanted_level + 1);
         wanted_cool = 0;
     }
+    // C: next radio station.
+    if (keyboard_check_pressed(ord("C")) && instance_exists(current_vehicle)) {
+        var stations = ["Porto Beats", "Futuro FM", "Molo Radio", "Banchina FM", "Lo-Fi Docks"];
+        var si = 0;
+        for (var st = 0; st < 5; st++) if (stations[st] == radio_text) si = st;
+        radio_text = stations[(si + 1) mod 5];
+        radio_timer = 150;
+    }
     if (keyboard_check_pressed(vk_enter) && instance_exists(current_vehicle)) {
         var leave = current_vehicle;
         in_vehicle = false;
