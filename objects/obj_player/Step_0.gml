@@ -709,3 +709,7 @@ if (!in_vehicle && alive && keyboard_check(vk_shift) && (keyboard_check(vk_left)
     dust.fx_fade = true;
     dust.depth = 60;
 }
+
+// Flash the money counter when cash changes.
+if (cash != prev_cash) { cash_flash = 20; prev_cash = cash; }
+if (cash_flash > 0) cash_flash--;

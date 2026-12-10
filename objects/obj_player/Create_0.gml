@@ -79,3 +79,5 @@ audio_master_gain(1);
 swat_seen = false;
 jobs_done = 0;
 dry_cd = 0;
+prev_cash = cash;
+cash_flash = 0;

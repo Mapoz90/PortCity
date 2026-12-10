@@ -69,7 +69,9 @@ draw_text(gw / 2, 11, clock_text);
 
 draw_set_halign(fa_right);
 draw_set_color(c_lime);
+if (cash_flash > 0) draw_set_color(c_white);
 draw_text_transformed(gw - 16, 12, "$" + string_replace_all(string_format(max(0, cash), 8, 0), " ", "0"), 1.6, 1.6, 0);
+draw_set_color(c_lime);
 draw_set_color(c_white);
 var lifes = "";
 for (var l = 0; l < lives; l++) lifes += "*";
